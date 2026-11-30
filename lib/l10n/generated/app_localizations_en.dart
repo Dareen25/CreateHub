@@ -102,4 +102,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get profilePlaceholderMessage =>
       'Your account details, orders, and saved items will appear here.';
+
+  @override
+  String get splashTag => 'Egypt Marketplace';
+
+  @override
+  String get splashTagline => 'Create • Build • Inspire';
+
+  @override
+  String get splashConnecting => 'Connecting Egyptian makers & artists';
 }

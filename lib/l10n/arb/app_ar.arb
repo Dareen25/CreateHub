@@ -29,5 +29,8 @@
   "profile": "حسابي",
   "searchPlaceholderMessage": "اعثر هنا على المنتجات الإبداعية والفنانين وأدوات الصنّاع.",
   "cartPlaceholderMessage": "ستظهر هنا المنتجات التي تضيفها إلى سلة التسوق.",
-  "profilePlaceholderMessage": "ستظهر هنا تفاصيل حسابك وطلباتك والعناصر المحفوظة."
+  "profilePlaceholderMessage": "ستظهر هنا تفاصيل حسابك وطلباتك والعناصر المحفوظة.",
+  "splashTag": "سوق مصر",
+  "splashTagline": "ابتكر • ابنِ • ألهم",
+  "splashConnecting": "نربط الصنّاع والفنانين المصريين"
 }
