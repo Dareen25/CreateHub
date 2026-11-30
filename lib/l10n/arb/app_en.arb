@@ -29,5 +29,37 @@
   "profile": "Profile",
   "searchPlaceholderMessage": "Find creative products, artists, and maker tools here.",
   "cartPlaceholderMessage": "Items you add to your cart will appear here.",
-  "profilePlaceholderMessage": "Your account details, orders, and saved items will appear here."
+  "profilePlaceholderMessage": "Your account details, orders, and saved items will appear here.",
+  "favorites": "Favorites",
+  "savedProducts": "{count} saved",
+  "@savedProducts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allCategories": "All",
+  "artSupplies": "Art Supplies",
+  "artworks": "Artworks",
+  "emptyFavorites": "Nothing here yet",
+  "emptyFavoritesCategory": "No favorites in this category",
+  "moveToCart": "Move to Cart",
+  "outOfStock": "Out of stock",
+  "productSeller": "by {name}",
+  "@productSeller": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productPrice": "EGP {price}",
+  "@productPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  }
 }

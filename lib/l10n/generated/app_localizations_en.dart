@@ -102,4 +102,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get profilePlaceholderMessage =>
       'Your account details, orders, and saved items will appear here.';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String savedProducts(int count) {
+    return '$count saved';
+  }
+
+  @override
+  String get allCategories => 'All';
+
+  @override
+  String get artSupplies => 'Art Supplies';
+
+  @override
+  String get artworks => 'Artworks';
+
+  @override
+  String get emptyFavorites => 'Nothing here yet';
+
+  @override
+  String get emptyFavoritesCategory => 'No favorites in this category';
+
+  @override
+  String get moveToCart => 'Move to Cart';
+
+  @override
+  String get outOfStock => 'Out of stock';
+
+  @override
+  String productSeller(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String productPrice(String price) {
+    return 'EGP $price';
+  }
 }

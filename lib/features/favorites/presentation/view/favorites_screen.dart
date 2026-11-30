@@ -6,13 +6,14 @@ import 'package:createhub/features/favorites/presentation/widgets/favorite_item_
 import 'package:createhub/mock/mock_products.dart';
 import 'package:createhub/mock/product.dart';
 import 'package:flutter/material.dart';
+import 'package:createhub/l10n/generated/app_localizations.dart';
 
-// TODO: Use the shared ProductModel when the Catalog feature is ready.
-// TODO: Replace mock favorites with FavoritesCubit and Firestore data.
-// TODO: Connect onMoveToCart when the Cart feature is ready.
-// TODO: Handle login requirements when Authentication is ready.
-// TODO: Add localization during integration.
-// TODO: Update navigation with the team during integration.
+// TO DO
+// Use the shared ProductModel when the Catalog feature is ready
+// Replace mock favorites with FavoritesCubit and Firestore data
+// Connect onMoveToCart when the Cart feature is ready
+// Handle login requirements when Authentication is ready
+// Update navigation with the team during integration
 
 class FavoritesScreen extends StatefulWidget {
   const FavoritesScreen({super.key});
@@ -31,8 +32,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
 
-    // Filter products by the selected category.
+    
     List<Product> favorites = allFavorites;
 
     if (selectedCategory != null) {
@@ -49,7 +51,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
             onPressed: () {
               Navigator.maybePop(context);
             },
-            icon: const Icon(Icons.arrow_back, size: 20),
+            icon: const BackButtonIcon(),
+            iconSize: 20,
             style: IconButton.styleFrom(
               side: BorderSide(
                 color: colors.outlineVariant,
@@ -58,7 +61,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           ),
         ),
         title: Text(
-          'Favorites',
+          l10n.favorites,
           style: getBoldStyle(
             fontFamily: FontConstants.balooThambi2,
             color: colors.onSurface,
@@ -66,7 +69,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           ),
         ),
         actions: [
-          // Total number of saved products.
+          
           Container(
             margin: const EdgeInsetsDirectional.only(end: 16),
             padding: const EdgeInsets.symmetric(
@@ -80,7 +83,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
-              '${allFavorites.length} saved',
+              l10n.savedProducts(allFavorites.length),
               style: getRegularStyle(
                 fontFamily: FontConstants.balooThambi2,
                 color: colors.onSurface,
@@ -99,10 +102,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               children: [
-                buildFilter('All', null),
-                buildFilter('Art Supplies', ProductCategory.artSupplies),
-                buildFilter('Artworks', ProductCategory.artworks),
-                buildFilter('Handmade', ProductCategory.handmade),
+                buildFilter(l10n.allCategories, null),
+                buildFilter(l10n.artSupplies, ProductCategory.artSupplies),
+                buildFilter(l10n.artworks, ProductCategory.artworks),
+                buildFilter(l10n.handmade, ProductCategory.handmade),
               ],
             ),
           ),
@@ -115,8 +118,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                 ? Center(
                     child: Text(
                       allFavorites.isEmpty
-                          ? 'Nothing here yet'
-                          : 'No favorites in this category',
+                          ? l10n.emptyFavorites
+                          : l10n.emptyFavoritesCategory,
                     ),
                   )
                 : ListView.builder(
@@ -132,7 +135,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                             allFavorites.remove(product);
                           });
                         },
-                        // TODO: Pass the Cart action here.
+                        
                       );
                     },
                   ),

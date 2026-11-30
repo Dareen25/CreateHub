@@ -29,5 +29,16 @@
   "profile": "حسابي",
   "searchPlaceholderMessage": "اعثر هنا على المنتجات الإبداعية والفنانين وأدوات الصنّاع.",
   "cartPlaceholderMessage": "ستظهر هنا المنتجات التي تضيفها إلى سلة التسوق.",
-  "profilePlaceholderMessage": "ستظهر هنا تفاصيل حسابك وطلباتك والعناصر المحفوظة."
+  "profilePlaceholderMessage": "ستظهر هنا تفاصيل حسابك وطلباتك والعناصر المحفوظة.",
+  "favorites": "المفضلة",
+  "savedProducts": "{count} محفوظ",
+  "allCategories": "الكل",
+  "artSupplies": "مستلزمات الفن",
+  "artworks": "أعمال فنية",
+  "emptyFavorites": "لا توجد منتجات محفوظة",
+  "emptyFavoritesCategory": "لا توجد منتجات محفوظة في هذا القسم",
+  "moveToCart": "نقل إلى السلة",
+  "outOfStock": "غير متوفر",
+  "productSeller": "بواسطة {name}",
+  "productPrice": "{price} ج.م."
 }

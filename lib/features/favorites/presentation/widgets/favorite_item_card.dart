@@ -4,12 +4,13 @@ import 'package:createhub/core/constants/style_manager.dart';
 import 'package:createhub/mock/product.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:createhub/l10n/generated/app_localizations.dart';
 
-//TO DO
+// TO DO
 // Replace the mock Product model when the shared ProductModel is ready.
+// Display the product name based on the selected language.
 // Connect onMoveToCart when the Cart feature is ready.
 // Pass the FavoritesCubit remove action from FavoritesScreen.
-// Replace hardcoded text with localization keys during integration.
 
 class FavoriteItemCard extends StatelessWidget {
   const FavoriteItemCard({
@@ -26,7 +27,13 @@ class FavoriteItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final price = NumberFormat('#,##0').format(product.price);
+    final l10n = AppLocalizations.of(context)!;
+
+    
+    final price = NumberFormat(
+      '#,##0',
+      Localizations.localeOf(context).toString(),
+    ).format(product.price);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -40,7 +47,7 @@ class FavoriteItemCard extends StatelessWidget {
         padding: const EdgeInsets.all(10),
         child: Row(
           children: [
-            // Product image with a fallback icon.
+           
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: SizedBox(
@@ -66,7 +73,7 @@ class FavoriteItemCard extends StatelessWidget {
 
             const SizedBox(width: 12),
 
-            // Product name, seller and price.
+            
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -83,7 +90,7 @@ class FavoriteItemCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    'by ${product.sellerName}',
+                    l10n.productSeller(product.sellerName),
                     style: getRegularStyle(
                       fontFamily: FontConstants.balooThambi2,
                       color: colors.onSurfaceVariant,
@@ -91,7 +98,7 @@ class FavoriteItemCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    'EGP $price',
+                    l10n.productPrice(price),
                     style: getBoldStyle(
                       fontFamily: FontConstants.balooThambi2,
                       color: colors.onSurface,
@@ -139,7 +146,9 @@ class FavoriteItemCard extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    product.inStock ? 'Move to Cart' : 'Out of stock',
+                    product.inStock
+                        ? l10n.moveToCart
+                        : l10n.outOfStock,
                   ),
                 ),
               ],

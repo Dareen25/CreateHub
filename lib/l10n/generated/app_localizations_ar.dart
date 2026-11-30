@@ -101,4 +101,43 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get profilePlaceholderMessage =>
       'ستظهر هنا تفاصيل حسابك وطلباتك والعناصر المحفوظة.';
+
+  @override
+  String get favorites => 'المفضلة';
+
+  @override
+  String savedProducts(int count) {
+    return '$count محفوظ';
+  }
+
+  @override
+  String get allCategories => 'الكل';
+
+  @override
+  String get artSupplies => 'مستلزمات الفن';
+
+  @override
+  String get artworks => 'أعمال فنية';
+
+  @override
+  String get emptyFavorites => 'لا توجد منتجات محفوظة';
+
+  @override
+  String get emptyFavoritesCategory => 'لا توجد منتجات محفوظة في هذا القسم';
+
+  @override
+  String get moveToCart => 'نقل إلى السلة';
+
+  @override
+  String get outOfStock => 'غير متوفر';
+
+  @override
+  String productSeller(String name) {
+    return 'بواسطة $name';
+  }
+
+  @override
+  String productPrice(String price) {
+    return '$price ج.م.';
+  }
 }
