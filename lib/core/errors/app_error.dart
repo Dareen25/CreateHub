@@ -117,3 +117,4 @@ class LocalStorageError extends AppError {
 
   final String? key;
 }
+

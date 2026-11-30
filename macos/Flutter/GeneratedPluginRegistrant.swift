@@ -4,11 +4,10 @@
 
 import FlutterMacOS
 import Foundation
-
-import cloud_firestore
-import file_selector_macos
-import firebase_auth
 import firebase_core
+import file_selector_macos
+import cloud_firestore
+import firebase_auth
 import firebase_storage
 import flutter_secure_storage_macos
 import shared_preferences_foundation

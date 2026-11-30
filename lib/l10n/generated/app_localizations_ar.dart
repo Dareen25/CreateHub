@@ -198,4 +198,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get resetEmailSent =>
       'إذا كان هناك حساب بهذا البريد، فقد أُرسل رابط إعادة تعيين كلمة المرور.';
+  String get splashTag => 'سوق مصر';
+
+  @override
+  String get splashTagline => 'ابتكر • ابنِ • ألهم';
+
+  @override
+  String get splashConnecting => 'نربط الصنّاع والفنانين المصريين';
 }

@@ -1,5 +1,5 @@
 abstract class RoutePath {
-  static const String splashRoute = '/';
+  static const String splashRoute = '/splash';
   static const String homeRoute = '/';
   static const String cartRoute = '/cart';
   static const String onBoardingRoute = '/onboarding';

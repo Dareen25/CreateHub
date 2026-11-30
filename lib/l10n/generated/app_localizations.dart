@@ -457,6 +457,23 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'If an account uses this email, a password reset link has been sent.'**
   String get resetEmailSent;
+  /// No description provided for @splashTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Egypt Marketplace'**
+  String get splashTag;
+
+  /// No description provided for @splashTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Create • Build • Inspire'**
+  String get splashTagline;
+
+  /// No description provided for @splashConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting Egyptian makers & artists'**
+  String get splashConnecting;
 }
 
 class _AppLocalizationsDelegate
