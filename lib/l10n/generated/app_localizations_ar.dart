@@ -207,4 +207,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get splashConnecting => 'نربط الصنّاع والفنانين المصريين';
+
+  @override
+  String get skip => 'تخطّي';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get getStarted => 'ابدأ الآن';
+
+  @override
+  String get onboarding1Title =>
+      'اكتشف مستلزمات الفن ومجموعات الأعمال اليدوية والهدايا المصنوعة يدويًا';
+
+  @override
+  String get onboarding1Description =>
+      'تصفّح ألوانًا مختارة بعناية ومجموعات أدوات الإلكترونيات ومنتجات يدوية فريدة من مبدعين في مختلف أنحاء مصر.';
+
+  @override
+  String get onboarding2Title => 'ادعم الفنانين المحليين وخصّص إبداعاتك بنفسك';
+
+  @override
+  String get onboarding2Description =>
+      'اطلب أعمالًا فنية أصلية مباشرة من استوديوهات مصرية أو خصّص الهدايا بألوان ونقش وملاحظات من اختيارك.';
 }

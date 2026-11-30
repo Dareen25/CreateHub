@@ -1,3 +1,4 @@
+import 'package:createhub/features/onboarding/presentation/view/onboarding_screen.dart';
 import 'package:createhub/features/splash/presentation/view/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -17,10 +18,14 @@ abstract class AppRouter {
   static final GoRouter goRouter = GoRouter(
     initialLocation: RoutePath.splashRoute,
     routes: [
+    GoRoute(
+        path: RoutePath.splashRoute,
+        builder: (context, state) => const SplashScreen(),
+      ),
       GoRoute(
-      path: RoutePath.splashRoute,
-      builder: (context, state) => const SplashScreen(),
-    ),
+        path: RoutePath.onBoardingRoute,
+        builder: (context, state) => const OnboardingScreen(),
+      ),
 
       ShellRoute(
         builder: (context, state, child) => Scaffold(

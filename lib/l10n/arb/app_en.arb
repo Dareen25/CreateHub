@@ -62,5 +62,12 @@
   "resetEmailSent": "If an account uses this email, a password reset link has been sent.",
   "splashTag": "Egypt Marketplace",
   "splashTagline": "Create • Build • Inspire",
-  "splashConnecting": "Connecting Egyptian makers & artists"
+  "splashConnecting": "Connecting Egyptian makers & artists",
+  "skip": "Skip",
+  "next": "Next",
+  "getStarted": "Get Started",
+  "onboarding1Title": "Discover Art Supplies, DIY Kits & Handmade Gifts",
+  "onboarding1Description": "Browse curated pigments, electronics maker kits, and one-of-a-kind crafts from creators across Egypt.",
+  "onboarding2Title": "Support Local Artists & Customize Your Own Creations",
+  "onboarding2Description": "Order original artworks directly from Egyptian studios or personalize gifts with custom colors, engraving, and notes."
 }
