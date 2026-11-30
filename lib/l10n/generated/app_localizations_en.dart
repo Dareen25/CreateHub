@@ -208,4 +208,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splashConnecting => 'Connecting Egyptian makers & artists';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get getStarted => 'Get Started';
+
+  @override
+  String get onboarding1Title =>
+      'Discover Art Supplies, DIY Kits & Handmade Gifts';
+
+  @override
+  String get onboarding1Description =>
+      'Browse curated pigments, electronics maker kits, and one-of-a-kind crafts from creators across Egypt.';
+
+  @override
+  String get onboarding2Title =>
+      'Support Local Artists & Customize Your Own Creations';
+
+  @override
+  String get onboarding2Description =>
+      'Order original artworks directly from Egyptian studios or personalize gifts with custom colors, engraving, and notes.';
 }
