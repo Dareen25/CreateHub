@@ -458,11 +458,11 @@ abstract class AppLocalizations {
   /// **'If an account uses this email, a password reset link has been sent.'**
   String get resetEmailSent;
 
-  /// No description provided for @splashTag.
+  /// No description provided for @splashMarketplace.
   ///
   /// In en, this message translates to:
   /// **'Egypt Marketplace'**
-  String get splashTag;
+  String get splashMarketplace;
 
   /// No description provided for @splashTagline.
   ///
@@ -470,11 +470,53 @@ abstract class AppLocalizations {
   /// **'Create • Build • Inspire'**
   String get splashTagline;
 
-  /// No description provided for @splashConnecting.
+  /// No description provided for @splashFooter.
   ///
   /// In en, this message translates to:
   /// **'Connecting Egyptian makers & artists'**
-  String get splashConnecting;
+  String get splashFooter;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStarted;
+
+  /// No description provided for @onboarding1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Art Supplies, DIY Kits & Handmade Gifts'**
+  String get onboarding1Title;
+
+  /// No description provided for @onboarding1Description.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse curated pigments, electronics maker kits, and one-of-a-kind crafts from creators across Egypt.'**
+  String get onboarding1Description;
+
+  /// No description provided for @onboarding2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Support Local Artists & Customize Your Own Creations'**
+  String get onboarding2Title;
+
+  /// No description provided for @onboarding2Description.
+  ///
+  /// In en, this message translates to:
+  /// **'Order original artworks directly from Egyptian studios or personalize gifts with custom colors, engraving, and notes.'**
+  String get onboarding2Description;
 }
 
 class _AppLocalizationsDelegate

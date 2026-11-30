@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/constants/color_manager.dart';
 import '../../../../core/constants/font_manager.dart';
-import '../../../../core/constants/style_manager.dart';
 import '../../../../core/router/route_path.dart';
 import '../../../../core/shared_widgets/blurred_background.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -15,46 +15,19 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _fade;
-  late final Animation<double> _scale;
-
+class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2400),
-    )..addStatusListener((status) {
-        if (status == AnimationStatus.completed) _goNext();
-      });
-
-    _fade = CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0, 0.35, curve: Curves.easeOut),
-    );
-    _scale = Tween<double>(begin: 0.85, end: 1).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0, 0.35, curve: Curves.easeOutBack),
-      ),
-    );
-
-    _controller.forward();
+    _navigate();
   }
 
-  // Later: check onboarding/login state here before choosing the route.
-  void _goNext() {
+  Future<void> _navigate() async {
+    final prefs = await SharedPreferences.getInstance();
+    final seen = prefs.getBool('onboarding_seen') ?? false;
+    await Future<void>.delayed(const Duration(seconds: 2));
     if (!mounted) return;
-    context.go(RoutePath.homeRoute);
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
+    context.go(seen ? RoutePath.homeRoute : RoutePath.onBoardingRoute);
   }
 
   @override
@@ -66,95 +39,41 @@ class _SplashScreenState extends State<SplashScreen>
       body: Stack(
         fit: StackFit.expand,
         children: [
-          const BlurredBackground(blurSigma: 14, overlayOpacity: 0.62),
+          const BlurredBackground(blurSigma: 8, overlayOpacity: 0.55),
           SafeArea(
             child: Stack(
+              fit: StackFit.expand,
               children: [
                 PositionedDirectional(
                   top: 16,
                   end: 20,
-                  child: _TagPill(label: l10n.splashTag),
+                  child: _MarketplacePill(label: l10n.splashMarketplace),
                 ),
                 Center(
-                  child: FadeTransition(
-                    opacity: _fade,
-                    child: ScaleTransition(
-                      scale: _scale,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 68,
-                            height: 68,
-                            decoration: BoxDecoration(
-                              color: AppColors.mint,
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                color: AppColors.white.withValues(alpha: 0.35),
-                              ),
-                            ),
-                            child: const Icon(
-                              Icons.palette_outlined,
-                              size: 32,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            l10n.appTitle,
-                            style: getBoldStyle(
-                              fontFamily: FontConstants.balooThambi2,
-                              color: AppColors.white,
-                              fontSize: FontSize.s33,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            l10n.splashTagline,
-                            style: getMediumStyle(
-                              fontFamily: FontConstants.balooThambi2,
-                              color: AppColors.peach,
-                              fontSize: FontSize.s16,
-                            ),
-                          ),
-                        ],
-                      ),
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0, end: 1),
+                    duration: const Duration(milliseconds: 800),
+                    curve: Curves.easeOut,
+                    builder: (context, value, child) =>
+                        Opacity(opacity: value, child: child),
+                    child: _Brand(
+                      title: l10n.appTitle,
+                      tagline: l10n.splashTagline,
                     ),
                   ),
                 ),
                 Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 24,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SizedBox(
-                        width: 110,
-                        child: AnimatedBuilder(
-                          animation: _controller,
-                          builder: (_, _) => ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: LinearProgressIndicator(
-                              value: _controller.value,
-                              minHeight: 5,
-                              color: AppColors.mint,
-                              backgroundColor:
-                                  AppColors.white.withValues(alpha: 0.12),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        l10n.splashConnecting,
-                        style: getRegularStyle(
-                          fontFamily: FontConstants.balooThambi2,
-                          color: AppColors.white.withValues(alpha: 0.85),
-                          fontSize: FontSize.s12,
-                        ),
-                      ),
-                    ],
+                  left: 24,
+                  right: 24,
+                  bottom: 28,
+                  child: Text(
+                    l10n.splashFooter,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: FontConstants.balooThambi2,
+                      fontSize: FontSize.s14,
+                      color: AppColors.white.withValues(alpha: 0.75),
+                    ),
                   ),
                 ),
               ],
@@ -166,25 +85,80 @@ class _SplashScreenState extends State<SplashScreen>
   }
 }
 
-class _TagPill extends StatelessWidget {
-  const _TagPill({required this.label});
+class _Brand extends StatelessWidget {
+  const _Brand({required this.title, required this.tagline});
+
+  final String title;
+  final String tagline;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 84,
+          height: 84,
+          decoration: BoxDecoration(
+            color: AppColors.mint,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(
+              color: AppColors.white.withValues(alpha: 0.35),
+            ),
+          ),
+          child: const Icon(
+            Icons.palette_outlined,
+            size: 40,
+            color: AppColors.black,
+          ),
+        ),
+        const SizedBox(height: 20),
+        Text(
+          title,
+          style: const TextStyle(
+            fontFamily: FontConstants.balooThambi2,
+            fontSize: FontSize.s35,
+            fontWeight: FontWeightManager.bold,
+            color: AppColors.white,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          tagline,
+          style: const TextStyle(
+            fontFamily: FontConstants.balooThambi2,
+            fontSize: FontSize.s17,
+            fontWeight: FontWeightManager.medium,
+            color: AppColors.peach,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _MarketplacePill extends StatelessWidget {
+  const _MarketplacePill({required this.label});
 
   final String label;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-    decoration: BoxDecoration(
-      color: AppColors.black.withValues(alpha: 0.45),
-      borderRadius: BorderRadius.circular(20),
-    ),
-    child: Text(
-      label,
-      style: getRegularStyle(
-        fontFamily: FontConstants.balooThambi2,
-        color: AppColors.white.withValues(alpha: 0.9),
-        fontSize: FontSize.s12,
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: AppColors.black.withValues(alpha: 0.45),
+        borderRadius: BorderRadius.circular(50),
+        border: Border.all(color: AppColors.white.withValues(alpha: 0.12)),
       ),
-    ),
-  );
+      child: Text(
+        label,
+        style: TextStyle(
+          fontFamily: FontConstants.balooThambi2,
+          fontSize: FontSize.s14,
+          color: AppColors.white.withValues(alpha: 0.8),
+        ),
+      ),
+    );
+  }
 }

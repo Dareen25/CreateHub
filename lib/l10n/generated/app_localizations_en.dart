@@ -201,11 +201,36 @@ class AppLocalizationsEn extends AppLocalizations {
       'If an account uses this email, a password reset link has been sent.';
 
   @override
-  String get splashTag => 'Egypt Marketplace';
+  String get splashMarketplace => 'Egypt Marketplace';
 
   @override
   String get splashTagline => 'Create • Build • Inspire';
 
   @override
-  String get splashConnecting => 'Connecting Egyptian makers & artists';
+  String get splashFooter => 'Connecting Egyptian makers & artists';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get getStarted => 'Get Started';
+
+  @override
+  String get onboarding1Title =>
+      'Discover Art Supplies, DIY Kits & Handmade Gifts';
+
+  @override
+  String get onboarding1Description =>
+      'Browse curated pigments, electronics maker kits, and one-of-a-kind crafts from creators across Egypt.';
+
+  @override
+  String get onboarding2Title =>
+      'Support Local Artists & Customize Your Own Creations';
+
+  @override
+  String get onboarding2Description =>
+      'Order original artworks directly from Egyptian studios or personalize gifts with custom colors, engraving, and notes.';
 }

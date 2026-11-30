@@ -200,11 +200,35 @@ class AppLocalizationsAr extends AppLocalizations {
       'إذا كان هناك حساب بهذا البريد، فقد أُرسل رابط إعادة تعيين كلمة المرور.';
 
   @override
-  String get splashTag => 'سوق مصر';
+  String get splashMarketplace => 'سوق مصر';
 
   @override
   String get splashTagline => 'ابتكر • ابنِ • ألهم';
 
   @override
-  String get splashConnecting => 'نربط الصنّاع والفنانين المصريين';
+  String get splashFooter => 'نربط الصنّاع والفنانين المصريين';
+
+  @override
+  String get skip => 'تخطّي';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get getStarted => 'ابدأ الآن';
+
+  @override
+  String get onboarding1Title =>
+      'اكتشف مستلزمات الفن ومجموعات الأعمال اليدوية والهدايا المصنوعة يدويًا';
+
+  @override
+  String get onboarding1Description =>
+      'تصفّح ألوانًا مختارة بعناية ومجموعات أدوات الإلكترونيات ومنتجات يدوية فريدة من مبدعين في مختلف أنحاء مصر.';
+
+  @override
+  String get onboarding2Title => 'ادعم الفنانين المحليين وخصّص إبداعاتك بنفسك';
+
+  @override
+  String get onboarding2Description =>
+      'اطلب أعمالًا فنية أصلية مباشرة من استوديوهات مصرية أو خصّص الهدايا بألوان ونقش وملاحظات من اختيارك.';
 }
