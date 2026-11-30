@@ -1,50 +1,85 @@
 
+import 'package:createhub/features/favorites/data/repositories/favorites_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:createhub/config/base_state/base_state.dart';
 import 'package:createhub/mock/product.dart';
-import 'package:createhub/mock/mock_products.dart';
 
 // TO DO
-// Use the shared ProductModel when it is ready
-// Replace mock data with FavoritesRepository
-// Connect favorites to the authenticated user
+// Use the shared ProductModel.
+// Connect the cubit to the team's authentication flow.
 
 class FavoritesCubit extends Cubit<BaseState<List<Product>>> {
-  FavoritesCubit() : super(BaseState(data: List.of(mockFavorites)));
+  FavoritesCubit(this.repository) : super(const BaseState());
 
-  // check if a product is already saved
+  final FavoritesRepository repository;
+
+  // Get saved products.
+  Future<void> getFavorites() async {
+    emit(BaseState(isLoading: true, data: state.data));
+
+    try {
+      final favorites = await repository.getFavorites();
+
+      emit(BaseState(data: favorites));
+    } catch (e) {
+      emit(BaseState(
+        data: state.data,
+        errorMessage: e.toString(),
+      ));
+    }
+  }
+
+  // Check if a product is saved.
   bool isFavorite(Product product) {
     final favorites = state.data ?? [];
 
     return favorites.any((item) => item.id == product.id);
   }
 
-  // add a product to favorites
-  void addFavorite(Product product) {
-    if (isFavorite(product)) {
+  // Add a product.
+  Future<void> addFavorite(Product product) async {
+    if (state.isLoading == true || isFavorite(product)) {
       return;
     }
 
-    final favorites = List<Product>.of(state.data ?? []);
-    favorites.add(product);
+    emit(BaseState(isLoading: true, data: state.data));
 
-    emit(BaseState(data: favorites));
+    try {
+      await repository.addFavorite(product);
+      await getFavorites();
+    } catch (e) {
+      emit(BaseState(
+        data: state.data,
+        errorMessage: e.toString(),
+      ));
+    }
   }
 
-  // remove a product from favorites
-  void removeFavorite(Product product) {
-    final favorites = List<Product>.of(state.data ?? []);
-    favorites.removeWhere((item) => item.id == product.id);
+  // Remove a product.
+  Future<void> removeFavorite(Product product) async {
+    if (state.isLoading == true) {
+      return;
+    }
 
-    emit(BaseState(data: favorites));
+    emit(BaseState(isLoading: true, data: state.data));
+
+    try {
+      await repository.removeFavorite(product);
+      await getFavorites();
+    } catch (e) {
+      emit(BaseState(
+        data: state.data,
+        errorMessage: e.toString(),
+      ));
+    }
   }
 
-  // add or remove product when the heart is pressed
-  void toggleFavorite(Product product) {
+  // Add or remove a product.
+  Future<void> toggleFavorite(Product product) async {
     if (isFavorite(product)) {
-      removeFavorite(product);
+      await removeFavorite(product);
     } else {
-      addFavorite(product);
+      await addFavorite(product);
     }
   }
 }

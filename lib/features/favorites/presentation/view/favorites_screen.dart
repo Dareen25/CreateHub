@@ -11,10 +11,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:createhub/l10n/generated/app_localizations.dart';
 
 // TO DO
-// Use the shared ProductModel when the Catalog feature is ready
-// Connect onMoveToCart when the Cart feature is ready
-// Handle login requirements when Authentication is ready
-// Update navigation with the team during integration
+// Use the shared ProductModel when the Catalog feature is ready.
+// Connect onMoveToCart when the Cart feature is ready.
+// Handle login requirements during integration.
+// Add error messages to the localization files.
+// Update navigation with the team during integration.
 
 class FavoritesScreen extends StatefulWidget {
   const FavoritesScreen({super.key});
@@ -31,12 +32,11 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
     final colors = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context)!;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     return BlocBuilder<FavoritesCubit, BaseState<List<Product>>>(
       builder: (context, state) {
         final allFavorites = state.data ?? [];
-
-       
         List<Product> favorites = allFavorites;
 
         if (selectedCategory != null) {
@@ -71,6 +71,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               ),
             ),
             actions: [
+              
               Container(
                 margin: const EdgeInsetsDirectional.only(end: 16),
                 padding: const EdgeInsets.symmetric(
@@ -96,7 +97,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           ),
           body: Column(
             children: [
-             
+              // Category filters.
               SizedBox(
                 height: 45,
                 child: ListView(
@@ -113,15 +114,45 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
               const SizedBox(height: 12),
 
-              
+              // Loading state.
+              if (state.isLoading == true)
+                const LinearProgressIndicator(),
+
+              // Error state.
+              if (state.errorMessage != null)
+                Column(
+                  children: [
+                    Text(
+                      isArabic
+                          ? 'حدث خطأ، حاول مرة أخرى'
+                          : 'Something went wrong',
+                      style: TextStyle(color: colors.error),
+                    ),
+                    TextButton(
+                      onPressed: state.isLoading == true
+                          ? null
+                          : () {
+                              context.read<FavoritesCubit>().getFavorites();
+                            },
+                      child: Text(
+                        isArabic ? 'إعادة المحاولة' : 'Retry',
+                      ),
+                    ),
+                  ],
+                ),
+
+             
               Expanded(
                 child: favorites.isEmpty
                     ? Center(
-                        child: Text(
-                          allFavorites.isEmpty
-                              ? l10n.emptyFavorites
-                              : l10n.emptyFavoritesCategory,
-                        ),
+                        child: state.isLoading == true ||
+                                state.errorMessage != null
+                            ? const SizedBox.shrink()
+                            : Text(
+                                allFavorites.isEmpty
+                                    ? l10n.emptyFavorites
+                                    : l10n.emptyFavoritesCategory,
+                              ),
                       )
                     : ListView.builder(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -136,6 +167,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                   .read<FavoritesCubit>()
                                   .removeFavorite(product);
                             },
+                            
                           );
                         },
                       ),
@@ -147,7 +179,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
     );
   }
 
-
+  
   Widget buildFilter(String title, ProductCategory? category) {
     final colors = Theme.of(context).colorScheme;
     final bool isSelected = selectedCategory == category;
