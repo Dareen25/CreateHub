@@ -3,14 +3,15 @@ import 'package:createhub/core/constants/color_manager.dart';
 import 'package:createhub/core/constants/font_manager.dart';
 import 'package:createhub/core/constants/style_manager.dart';
 import 'package:createhub/features/favorites/presentation/widgets/favorite_item_card.dart';
-import 'package:createhub/mock/mock_products.dart';
+import 'package:createhub/features/favorites/presentation/cubit/favorites_cubit.dart';
+import 'package:createhub/config/base_state/base_state.dart';
 import 'package:createhub/mock/product.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:createhub/l10n/generated/app_localizations.dart';
 
 // TO DO
 // Use the shared ProductModel when the Catalog feature is ready
-// Replace mock favorites with FavoritesCubit and Firestore data
 // Connect onMoveToCart when the Cart feature is ready
 // Handle login requirements when Authentication is ready
 // Update navigation with the team during integration
@@ -25,127 +26,128 @@ class FavoritesScreen extends StatefulWidget {
 class _FavoritesScreenState extends State<FavoritesScreen> {
   ProductCategory? selectedCategory;
 
-  // Temporary favorites data.
-  List<Product> allFavorites = List.of(mockFavorites);
-
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context)!;
 
-    
-    List<Product> favorites = allFavorites;
+    return BlocBuilder<FavoritesCubit, BaseState<List<Product>>>(
+      builder: (context, state) {
+        final allFavorites = state.data ?? [];
 
-    if (selectedCategory != null) {
-      favorites = allFavorites
-          .where((product) => product.category == selectedCategory)
-          .toList();
-    }
+       
+        List<Product> favorites = allFavorites;
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: Padding(
-          padding: const EdgeInsets.all(8),
-          child: IconButton.outlined(
-            onPressed: () {
-              Navigator.maybePop(context);
-            },
-            icon: const BackButtonIcon(),
-            iconSize: 20,
-            style: IconButton.styleFrom(
-              side: BorderSide(
-                color: colors.outlineVariant,
+        if (selectedCategory != null) {
+          favorites = allFavorites
+              .where((product) => product.category == selectedCategory)
+              .toList();
+        }
+
+        return Scaffold(
+          appBar: AppBar(
+            leading: Padding(
+              padding: const EdgeInsets.all(8),
+              child: IconButton.outlined(
+                onPressed: () {
+                  Navigator.maybePop(context);
+                },
+                icon: const BackButtonIcon(),
+                iconSize: 20,
+                style: IconButton.styleFrom(
+                  side: BorderSide(
+                    color: colors.outlineVariant,
+                  ),
+                ),
               ),
             ),
-          ),
-        ),
-        title: Text(
-          l10n.favorites,
-          style: getBoldStyle(
-            fontFamily: FontConstants.balooThambi2,
-            color: colors.onSurface,
-            fontSize: FontSize.s20,
-          ),
-        ),
-        actions: [
-          
-          Container(
-            margin: const EdgeInsetsDirectional.only(end: 16),
-            padding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 6,
-            ),
-            decoration: BoxDecoration(
-              color: isDark
-                  ? AppColors.neutral800
-                  : AppColors.cream,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Text(
-              l10n.savedProducts(allFavorites.length),
-              style: getRegularStyle(
+            title: Text(
+              l10n.favorites,
+              style: getBoldStyle(
                 fontFamily: FontConstants.balooThambi2,
                 color: colors.onSurface,
-                fontSize: FontSize.s11,
+                fontSize: FontSize.s20,
               ),
             ),
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          // Category filters.
-          SizedBox(
-            height: 45,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              children: [
-                buildFilter(l10n.allCategories, null),
-                buildFilter(l10n.artSupplies, ProductCategory.artSupplies),
-                buildFilter(l10n.artworks, ProductCategory.artworks),
-                buildFilter(l10n.handmade, ProductCategory.handmade),
-              ],
-            ),
-          ),
-
-          const SizedBox(height: 12),
-
-          // Favorites list and empty state.
-          Expanded(
-            child: favorites.isEmpty
-                ? Center(
-                    child: Text(
-                      allFavorites.isEmpty
-                          ? l10n.emptyFavorites
-                          : l10n.emptyFavoritesCategory,
-                    ),
-                  )
-                : ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    itemCount: favorites.length,
-                    itemBuilder: (context, index) {
-                      final product = favorites[index];
-
-                      return FavoriteItemCard(
-                        product: product,
-                        onRemove: () {
-                          setState(() {
-                            allFavorites.remove(product);
-                          });
-                        },
-                        
-                      );
-                    },
+            actions: [
+              Container(
+                margin: const EdgeInsetsDirectional.only(end: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: isDark
+                      ? AppColors.neutral800
+                      : AppColors.cream,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  l10n.savedProducts(allFavorites.length),
+                  style: getRegularStyle(
+                    fontFamily: FontConstants.balooThambi2,
+                    color: colors.onSurface,
+                    fontSize: FontSize.s11,
                   ),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+          body: Column(
+            children: [
+             
+              SizedBox(
+                height: 45,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  children: [
+                    buildFilter(l10n.allCategories, null),
+                    buildFilter(l10n.artSupplies, ProductCategory.artSupplies),
+                    buildFilter(l10n.artworks, ProductCategory.artworks),
+                    buildFilter(l10n.handmade, ProductCategory.handmade),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              
+              Expanded(
+                child: favorites.isEmpty
+                    ? Center(
+                        child: Text(
+                          allFavorites.isEmpty
+                              ? l10n.emptyFavorites
+                              : l10n.emptyFavoritesCategory,
+                        ),
+                      )
+                    : ListView.builder(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        itemCount: favorites.length,
+                        itemBuilder: (context, index) {
+                          final product = favorites[index];
+
+                          return FavoriteItemCard(
+                            product: product,
+                            onRemove: () {
+                              context
+                                  .read<FavoritesCubit>()
+                                  .removeFavorite(product);
+                            },
+                          );
+                        },
+                      ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
-  // Reusable category filter.
+
   Widget buildFilter(String title, ProductCategory? category) {
     final colors = Theme.of(context).colorScheme;
     final bool isSelected = selectedCategory == category;
