@@ -458,11 +458,11 @@ abstract class AppLocalizations {
   /// **'If an account uses this email, a password reset link has been sent.'**
   String get resetEmailSent;
 
-  /// No description provided for @splashTag.
+  /// No description provided for @splashMarketplace.
   ///
   /// In en, this message translates to:
   /// **'Egypt Marketplace'**
-  String get splashTag;
+  String get splashMarketplace;
 
   /// No description provided for @splashTagline.
   ///
@@ -470,11 +470,11 @@ abstract class AppLocalizations {
   /// **'Create • Build • Inspire'**
   String get splashTagline;
 
-  /// No description provided for @splashConnecting.
+  /// No description provided for @splashFooter.
   ///
   /// In en, this message translates to:
   /// **'Connecting Egyptian makers & artists'**
-  String get splashConnecting;
+  String get splashFooter;
 
   /// No description provided for @skip.
   ///

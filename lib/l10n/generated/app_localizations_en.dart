@@ -201,13 +201,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'If an account uses this email, a password reset link has been sent.';
 
   @override
-  String get splashTag => 'Egypt Marketplace';
+  String get splashMarketplace => 'Egypt Marketplace';
 
   @override
   String get splashTagline => 'Create • Build • Inspire';
 
   @override
-  String get splashConnecting => 'Connecting Egyptian makers & artists';
+  String get splashFooter => 'Connecting Egyptian makers & artists';
 
   @override
   String get skip => 'Skip';
