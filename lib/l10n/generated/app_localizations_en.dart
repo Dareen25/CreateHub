@@ -199,6 +199,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get resetEmailSent =>
       'If an account uses this email, a password reset link has been sent.';
+
+  @override
   String get splashTag => 'Egypt Marketplace';
 
   @override
