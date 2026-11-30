@@ -101,4 +101,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get profilePlaceholderMessage =>
       'ستظهر هنا تفاصيل حسابك وطلباتك والعناصر المحفوظة.';
+
+  @override
+  String get splashTag => 'سوق مصر';
+
+  @override
+  String get splashTagline => 'ابتكر • ابنِ • ألهم';
+
+  @override
+  String get splashConnecting => 'نربط الصنّاع والفنانين المصريين';
 }

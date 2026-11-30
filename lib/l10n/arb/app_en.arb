@@ -29,5 +29,8 @@
   "profile": "Profile",
   "searchPlaceholderMessage": "Find creative products, artists, and maker tools here.",
   "cartPlaceholderMessage": "Items you add to your cart will appear here.",
-  "profilePlaceholderMessage": "Your account details, orders, and saved items will appear here."
+  "profilePlaceholderMessage": "Your account details, orders, and saved items will appear here.",
+  "splashTag": "Egypt Marketplace",
+  "splashTagline": "Create • Build • Inspire",
+  "splashConnecting": "Connecting Egyptian makers & artists"
 }
