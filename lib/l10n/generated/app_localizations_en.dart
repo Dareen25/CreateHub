@@ -107,7 +107,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginTitle => 'Welcome back';
 
   @override
-  String get loginSubtitle => 'Sign in to continue exploring CreateHub.';
+  String get loginSubtitle =>
+      'Sign in to continue exploring art supplies & local studios.';
 
   @override
   String get registerTitle => 'Create your account';
@@ -199,6 +200,82 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get resetEmailSent =>
       'If an account uses this email, a password reset link has been sent.';
+
+  @override
+  String get emailHint => 'sara.ahmed@example.com';
+
+  @override
+  String get passwordHint => 'Enter your password';
+
+  @override
+  String get orDivider => 'OR';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get googleSignInNotAvailable => 'Google sign-in isn’t set up yet.';
+
+  @override
+  String get newToCreateHub => 'New to CreateHub?';
+
+  @override
+  String get joinAsPrompt => 'I want to join as';
+
+  @override
+  String get buyerRole => 'Buyer';
+
+  @override
+  String get artistSellerRole => 'Artist-Seller';
+
+  @override
+  String get fullName => 'Full Name';
+
+  @override
+  String get fullNameHint => 'Sara Ahmed';
+
+  @override
+  String get studioDetails => 'Studio Details';
+
+  @override
+  String get shopName => 'Shop Name';
+
+  @override
+  String get shopNameHint => 'Nile Palette Studio';
+
+  @override
+  String get egyptianPhone => 'Egyptian Phone';
+
+  @override
+  String get phoneHint => '010 1234 5678';
+
+  @override
+  String get artistBio => 'Artist Bio';
+
+  @override
+  String get artistBioHint =>
+      'Contemporary acrylics & custom hand-painted pieces in Cairo.';
+
+  @override
+  String get checkYourEmail => 'Check your email';
+
+  @override
+  String get resetLinkInstructions =>
+      'Use the secure link in the email to choose a new password.';
+
+  @override
+  String get confirmPasswordHint => 'Re-enter your password';
+
+  @override
+  String get fieldRequired => 'This field is required.';
+
+  @override
+  String get phoneInvalid => 'Enter a valid Egyptian phone number.';
+
+  @override
+  String get signUpWithGoogle => 'Sign up with Google';
+
+  @override
   String get splashTag => 'Egypt Marketplace';
 
   @override

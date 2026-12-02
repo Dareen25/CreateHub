@@ -287,7 +287,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to continue exploring CreateHub.'**
+  /// **'Sign in to continue exploring art supplies & local studios.'**
   String get loginSubtitle;
 
   /// No description provided for @registerTitle.
@@ -457,6 +457,151 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'If an account uses this email, a password reset link has been sent.'**
   String get resetEmailSent;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'sara.ahmed@example.com'**
+  String get emailHint;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get passwordHint;
+
+  /// No description provided for @orDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'OR'**
+  String get orDivider;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @googleSignInNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in isn’t set up yet.'**
+  String get googleSignInNotAvailable;
+
+  /// No description provided for @newToCreateHub.
+  ///
+  /// In en, this message translates to:
+  /// **'New to CreateHub?'**
+  String get newToCreateHub;
+
+  /// No description provided for @joinAsPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to join as'**
+  String get joinAsPrompt;
+
+  /// No description provided for @buyerRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer'**
+  String get buyerRole;
+
+  /// No description provided for @artistSellerRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Artist-Seller'**
+  String get artistSellerRole;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullName;
+
+  /// No description provided for @fullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sara Ahmed'**
+  String get fullNameHint;
+
+  /// No description provided for @studioDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Studio Details'**
+  String get studioDetails;
+
+  /// No description provided for @shopName.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Name'**
+  String get shopName;
+
+  /// No description provided for @shopNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nile Palette Studio'**
+  String get shopNameHint;
+
+  /// No description provided for @egyptianPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian Phone'**
+  String get egyptianPhone;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'010 1234 5678'**
+  String get phoneHint;
+
+  /// No description provided for @artistBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Artist Bio'**
+  String get artistBio;
+
+  /// No description provided for @artistBioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Contemporary acrylics & custom hand-painted pieces in Cairo.'**
+  String get artistBioHint;
+
+  /// No description provided for @checkYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get checkYourEmail;
+
+  /// No description provided for @resetLinkInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the secure link in the email to choose a new password.'**
+  String get resetLinkInstructions;
+
+  /// No description provided for @confirmPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter your password'**
+  String get confirmPasswordHint;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get fieldRequired;
+
+  /// No description provided for @phoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Egyptian phone number.'**
+  String get phoneInvalid;
+
+  /// No description provided for @signUpWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up with Google'**
+  String get signUpWithGoogle;
+
   /// No description provided for @splashTag.
   ///
   /// In en, this message translates to:

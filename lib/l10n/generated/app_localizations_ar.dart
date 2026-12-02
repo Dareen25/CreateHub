@@ -106,7 +106,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginTitle => 'مرحبًا بعودتك';
 
   @override
-  String get loginSubtitle => 'سجّل الدخول لمواصلة استكشاف كريت هَب.';
+  String get loginSubtitle =>
+      'سجّل الدخول لاكتشاف مستلزمات الفن والاستوديوهات المحلية.';
 
   @override
   String get registerTitle => 'أنشئ حسابك';
@@ -198,6 +199,83 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get resetEmailSent =>
       'إذا كان هناك حساب بهذا البريد، فقد أُرسل رابط إعادة تعيين كلمة المرور.';
+
+  @override
+  String get emailHint => 'sara.ahmed@example.com';
+
+  @override
+  String get passwordHint => 'أدخل كلمة المرور';
+
+  @override
+  String get orDivider => 'أو';
+
+  @override
+  String get continueWithGoogle => 'المتابعة باستخدام Google';
+
+  @override
+  String get googleSignInNotAvailable =>
+      'تسجيل الدخول باستخدام Google غير مُعدّ بعد.';
+
+  @override
+  String get newToCreateHub => 'جديد في كريت هَب؟';
+
+  @override
+  String get joinAsPrompt => 'أرغب في الانضمام بصفتي';
+
+  @override
+  String get buyerRole => 'مشتري';
+
+  @override
+  String get artistSellerRole => 'فنان وبائع';
+
+  @override
+  String get fullName => 'الاسم الكامل';
+
+  @override
+  String get fullNameHint => 'سارة أحمد';
+
+  @override
+  String get studioDetails => 'تفاصيل الاستوديو';
+
+  @override
+  String get shopName => 'اسم المتجر';
+
+  @override
+  String get shopNameHint => 'استوديو لوحة النيل';
+
+  @override
+  String get egyptianPhone => 'رقم الهاتف المصري';
+
+  @override
+  String get phoneHint => '010 1234 5678';
+
+  @override
+  String get artistBio => 'نبذة عن الفنان';
+
+  @override
+  String get artistBioHint =>
+      'ألوان أكريليك معاصرة وأعمال مرسومة يدويًا في القاهرة.';
+
+  @override
+  String get checkYourEmail => 'تحقق من بريدك الإلكتروني';
+
+  @override
+  String get resetLinkInstructions =>
+      'استخدم الرابط الآمن في الرسالة لاختيار كلمة مرور جديدة.';
+
+  @override
+  String get confirmPasswordHint => 'أعد إدخال كلمة المرور';
+
+  @override
+  String get fieldRequired => 'هذا الحقل مطلوب.';
+
+  @override
+  String get phoneInvalid => 'أدخل رقم هاتف مصريًا صحيحًا.';
+
+  @override
+  String get signUpWithGoogle => 'إنشاء حساب باستخدام Google';
+
+  @override
   String get splashTag => 'سوق مصر';
 
   @override
