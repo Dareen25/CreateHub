@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "862294632077",
+    "project_id": "createhub-12dcc",
+    "storage_bucket": "createhub-12dcc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:862294632077:android:3ade5d97fbd00bf2dea4c4",
+        "android_client_info": {
+          "package_name": "com.example.createhub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDueTFEQQRsjMqRrImJktL9gTJazbsZSFM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

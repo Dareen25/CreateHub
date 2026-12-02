@@ -1,11 +1,13 @@
 # Firebase Authentication setup
 
-The authentication screens and Firebase Auth calls are implemented, but this project does not contain Firebase project credentials yet. The temporary `lib/firebase_options.dart` keeps the app buildable and is replaced by FlutterFire's generated configuration.
+This checkout is now connected to Firebase project `createhub-12dcc`. FlutterFire generated `lib/firebase_options.dart`, and Android is configured with `android/app/google-services.json` for package `com.example.createhub`. Email/Password is enabled in Firebase Authentication.
 
-1. Open the Firebase Console and create or select the Firebase project for CreateHub.
-2. In **Authentication → Sign-in method**, enable **Email/Password**.
+For a fresh checkout, keep the generated Firebase files. To reconfigure or add a platform:
+
+1. Open the Firebase Console and select the Firebase project for CreateHub.
+2. Confirm **Authentication → Sign-in method → Email/Password** is enabled.
 3. In the project root, run `dart pub global activate flutterfire_cli` if the FlutterFire CLI is not installed.
-4. Run `flutterfire configure` and select the platforms used by CreateHub. It generates `lib/firebase_options.dart` and registers the selected apps.
+4. Run `flutterfire configure` and select the platforms used by CreateHub. It regenerates `lib/firebase_options.dart` and updates the native setup.
 5. Run `flutter pub get`, then `flutter run`.
 
 The app can still open before setup. If a user opens an auth screen before Firebase is linked, it displays a localized setup message instead of crashing. For production, keep Firebase security rules and account settings configured in the Firebase Console.

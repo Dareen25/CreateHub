@@ -13,9 +13,9 @@ Future<void> main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-  } on Object {
-    // The app can still open before the developer runs `flutterfire configure`.
-    // Auth requests show a localized setup message until Firebase is configured.
+  } catch (error, stackTrace) {
+    debugPrint('Firebase initialization failed: $error');
+    debugPrintStack(stackTrace: stackTrace);
   }
   await configureDependencies();
   runApp(const CreateHubApp());
