@@ -446,6 +446,12 @@ abstract class AppLocalizations {
   /// **'We couldn’t complete that request. Please try again.'**
   String get authGenericError;
 
+  /// No description provided for @authProfileSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile could not be saved. Check that Cloud Firestore is enabled and its user-profile rules are deployed, then try again.'**
+  String get authProfileSaveFailed;
+
   /// No description provided for @firebaseNotConfigured.
   ///
   /// In en, this message translates to:

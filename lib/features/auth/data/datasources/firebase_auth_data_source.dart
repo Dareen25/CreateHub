@@ -9,6 +9,8 @@ abstract interface class FirebaseAuthDataSource {
     required String email,
     required String password,
   });
+  Future<void> updateDisplayName({required String displayName});
+  Future<void> deleteCurrentUser();
   Future<void> sendPasswordResetEmail({required String email});
 }
 
@@ -33,6 +35,18 @@ class FirebaseAuthDataSourceImpl implements FirebaseAuthDataSource {
     email: email,
     password: password,
   );
+
+  @override
+  Future<void> updateDisplayName({required String displayName}) async {
+    final user = _authFactory().currentUser;
+    if (user == null) throw FirebaseAuthException(code: 'user-not-found');
+    await user.updateDisplayName(displayName);
+  }
+
+  @override
+  Future<void> deleteCurrentUser() async {
+    await _authFactory().currentUser?.delete();
+  }
 
   @override
   Future<void> sendPasswordResetEmail({required String email}) =>

@@ -58,6 +58,7 @@
   "authTooManyRequests": "عدد المحاولات كبير. انتظر قليلًا ثم حاول مجددًا.",
   "authNetworkError": "تعذر الاتصال. تحقق من الإنترنت وحاول مجددًا.",
   "authGenericError": "تعذر إكمال الطلب. حاول مرة أخرى.",
+  "authProfileSaveFailed": "تعذر حفظ ملفك الشخصي. تحقق من تفعيل Cloud Firestore ونشر قواعد ملفات المستخدمين ثم حاول مجددًا.",
   "firebaseNotConfigured": "لم يتم ربط المصادقة بعد. أكمل خطوات إعداد Firebase في ملف FIREBASE_SETUP.md.",
   "resetEmailSent": "إذا كان هناك حساب بهذا البريد، فقد أُرسل رابط إعادة تعيين كلمة المرور.",
   "emailHint": "sara.ahmed@example.com",

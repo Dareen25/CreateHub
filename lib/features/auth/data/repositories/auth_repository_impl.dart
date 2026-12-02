@@ -3,11 +3,14 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../../domain/entities/auth_user.dart';
 import '../../domain/failures/auth_failure.dart';
 import '../../domain/repositories/auth_repository.dart';
+import '../../register/domain/entities/registration_profile.dart';
 import '../datasources/firebase_auth_data_source.dart';
+import '../datasources/firebase_user_profile_data_source.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-  const AuthRepositoryImpl(this._dataSource);
+  const AuthRepositoryImpl(this._dataSource, this._profileDataSource);
   final FirebaseAuthDataSource _dataSource;
+  final FirebaseUserProfileDataSource _profileDataSource;
 
   AuthUser _toEntity(User? user) {
     if (user == null) throw const AuthFailure('unknown');
@@ -40,11 +43,33 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<AuthUser> register({
     required String email,
     required String password,
+    required RegistrationProfile profile,
   }) async {
     try {
-      return _toEntity(
-        (await _dataSource.register(email: email, password: password)).user,
-      );
+      final user = (await _dataSource.register(
+        email: email,
+        password: password,
+      )).user;
+      if (user == null) throw const AuthFailure('unknown');
+
+      try {
+        await _dataSource.updateDisplayName(displayName: profile.fullName);
+        await _profileDataSource.createProfile(
+          uid: user.uid,
+          email: email,
+          profile: profile,
+        );
+      } on FirebaseException {
+        // Avoid leaving an Auth account without its required Firestore profile.
+        try {
+          await _dataSource.deleteCurrentUser();
+        } on FirebaseException {
+          // Keep the original profile-write failure as the useful error.
+        }
+        throw const AuthFailure('profile-save-failed');
+      }
+
+      return _toEntity(user);
     } on FirebaseAuthException catch (error) {
       throw AuthFailure(error.code);
     } on FirebaseException catch (error) {

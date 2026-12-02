@@ -194,6 +194,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'We couldn’t complete that request. Please try again.';
 
   @override
+  String get authProfileSaveFailed =>
+      'Your profile could not be saved. Check that Cloud Firestore is enabled and its user-profile rules are deployed, then try again.';
+
+  @override
   String get firebaseNotConfigured =>
       'Authentication is not connected yet. Complete the Firebase setup steps in FIREBASE_SETUP.md.';
 

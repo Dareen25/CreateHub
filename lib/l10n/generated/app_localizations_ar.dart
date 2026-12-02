@@ -193,6 +193,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authGenericError => 'تعذر إكمال الطلب. حاول مرة أخرى.';
 
   @override
+  String get authProfileSaveFailed =>
+      'تعذر حفظ ملفك الشخصي. تحقق من تفعيل Cloud Firestore ونشر قواعد ملفات المستخدمين ثم حاول مجددًا.';
+
+  @override
   String get firebaseNotConfigured =>
       'لم يتم ربط المصادقة بعد. أكمل خطوات إعداد Firebase في ملف FIREBASE_SETUP.md.';
 

@@ -167,8 +167,22 @@ class _RegisterFormState extends State<_RegisterForm> {
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
                     context.read<RegisterCubit>().register(
-                      _email.text,
-                      _password.text,
+                      email: _email.text,
+                      password: _password.text,
+                      fullName: _name.text,
+                      role: switch (_role) {
+                        _RegistrationRole.buyer => 'buyer',
+                        _RegistrationRole.artistSeller => 'artist_seller',
+                      },
+                      shopName: _role == _RegistrationRole.artistSeller
+                          ? _shopName.text
+                          : null,
+                      phoneNumber: _role == _RegistrationRole.artistSeller
+                          ? _phone.text
+                          : null,
+                      bio: _role == _RegistrationRole.artistSeller
+                          ? _bio.text
+                          : null,
                     );
                   }
                 },
@@ -367,6 +381,7 @@ String _registerError(String? code, AppLocalizations l10n) => switch (code) {
   'operation-not-allowed' ||
   'firebase-not-configured' ||
   'no-app' => l10n.firebaseNotConfigured,
+  'profile-save-failed' => l10n.authProfileSaveFailed,
   'network-request-failed' => l10n.authNetworkError,
   'too-many-requests' => l10n.authTooManyRequests,
   _ => l10n.authGenericError,
