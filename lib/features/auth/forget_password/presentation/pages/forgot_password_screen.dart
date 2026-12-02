@@ -2,18 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../config/di/di.dart';
-import '../../../../l10n/generated/app_localizations.dart';
-import '../cubit/auth_cubit.dart';
-import '../cubit/auth_state.dart';
-import '../widgets/auth_page_scaffold.dart';
-import '../widgets/auth_text_field.dart';
+import 'package:createhub/config/di/di.dart';
+import 'package:createhub/features/auth/forget_password/presentation/cubit/forget_password_cubit.dart';
+import 'package:createhub/features/auth/shared/presentation/cubit/auth_operation_state.dart';
+import 'package:createhub/features/auth/shared/presentation/widgets/auth_page_scaffold.dart';
+import 'package:createhub/features/auth/shared/presentation/widgets/auth_text_field.dart';
+import 'package:createhub/l10n/generated/app_localizations.dart';
 
 class ForgotPasswordScreen extends StatelessWidget {
   const ForgotPasswordScreen({super.key});
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => getIt<AuthCubit>(),
+    create: (_) => getIt<ForgetPasswordCubit>(),
     child: const _ResetForm(),
   );
 }
@@ -36,7 +36,7 @@ class _ResetFormState extends State<_ResetForm> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return BlocConsumer<AuthCubit, AuthState>(
+    return BlocConsumer<ForgetPasswordCubit, AuthOperationState>(
       listener: (context, state) {
         if (state.status == AuthStatus.success) {
           ScaffoldMessenger.of(context)
@@ -80,7 +80,7 @@ class _ResetFormState extends State<_ResetForm> {
                     ? null
                     : () {
                         if (_formKey.currentState!.validate()) {
-                          context.read<AuthCubit>().sendPasswordReset(
+                          context.read<ForgetPasswordCubit>().sendPasswordReset(
                             _email.text,
                           );
                         }

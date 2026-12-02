@@ -5,9 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:createhub/features/cart/presentation/view/cart_screen.dart';
 import 'package:createhub/features/home/presentation/view/home_screen.dart';
 import 'package:createhub/features/profile/presentation/view/profile_screen.dart';
-import 'package:createhub/features/auth/presentation/pages/login_screen.dart';
-import 'package:createhub/features/auth/presentation/pages/register_screen.dart';
-import 'package:createhub/features/auth/presentation/pages/forgot_password_screen.dart';
+import 'package:createhub/features/auth/login/presentation/pages/login_screen.dart';
+import 'package:createhub/features/auth/register/presentation/pages/register_screen.dart';
+import 'package:createhub/features/auth/forget_password/presentation/pages/forgot_password_screen.dart';
 import 'package:createhub/core/shared_widgets/app_bottom_navigation_bar.dart';
 
 import 'nav_helper.dart';
@@ -18,9 +18,9 @@ abstract class AppRouter {
     initialLocation: RoutePath.splashRoute,
     routes: [
       GoRoute(
-      path: RoutePath.splashRoute,
-      builder: (context, state) => const SplashScreen(),
-    ),
+        path: RoutePath.splashRoute,
+        builder: (context, state) => const SplashScreen(),
+      ),
 
       ShellRoute(
         builder: (context, state, child) => Scaffold(

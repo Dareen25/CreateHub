@@ -2,20 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../config/di/di.dart';
-import '../../../../core/router/route_path.dart';
-import '../../../../l10n/generated/app_localizations.dart';
-import '../cubit/auth_cubit.dart';
-import '../cubit/auth_state.dart';
-import '../widgets/auth_page_scaffold.dart';
-import '../widgets/auth_text_field.dart';
+import 'package:createhub/config/di/di.dart';
+import 'package:createhub/core/router/route_path.dart';
+import 'package:createhub/features/auth/login/presentation/cubit/login_cubit.dart';
+import 'package:createhub/features/auth/shared/presentation/cubit/auth_operation_state.dart';
+import 'package:createhub/features/auth/shared/presentation/widgets/auth_page_scaffold.dart';
+import 'package:createhub/features/auth/shared/presentation/widgets/auth_text_field.dart';
+import 'package:createhub/l10n/generated/app_localizations.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-    create: (_) => getIt<AuthCubit>(),
+    create: (_) => getIt<LoginCubit>(),
     child: const _LoginForm(),
   );
 }
@@ -41,7 +41,7 @@ class _LoginFormState extends State<_LoginForm> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return BlocConsumer<AuthCubit, AuthState>(
+    return BlocConsumer<LoginCubit, AuthOperationState>(
       listener: (context, state) {
         if (state.status == AuthStatus.success) context.go(RoutePath.homeRoute);
       },
@@ -83,7 +83,7 @@ class _LoginFormState extends State<_LoginForm> {
                     ? null
                     : () {
                         if (_formKey.currentState!.validate()) {
-                          context.read<AuthCubit>().signIn(
+                          context.read<LoginCubit>().signIn(
                             _email.text,
                             _password.text,
                           );

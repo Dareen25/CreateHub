@@ -1,5 +1,5 @@
-import '../entities/auth_user.dart';
-import '../repositories/auth_repository.dart';
+import '../../../domain/entities/auth_user.dart';
+import '../../../domain/repositories/auth_repository.dart';
 
 class RegisterAccount {
   const RegisterAccount(this._repository);

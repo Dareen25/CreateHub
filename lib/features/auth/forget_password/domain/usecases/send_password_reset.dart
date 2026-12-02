@@ -1,4 +1,4 @@
-import '../repositories/auth_repository.dart';
+import '../../../domain/repositories/auth_repository.dart';
 
 class SendPasswordReset {
   const SendPasswordReset(this._repository);

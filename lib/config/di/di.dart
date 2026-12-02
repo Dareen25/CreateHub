@@ -8,10 +8,12 @@ import '../services/secure_storage/secure_storage_service.dart';
 import '../../features/auth/data/datasources/firebase_auth_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
-import '../../features/auth/domain/usecases/register_account.dart';
-import '../../features/auth/domain/usecases/send_password_reset.dart';
-import '../../features/auth/domain/usecases/sign_in.dart';
-import '../../features/auth/presentation/cubit/auth_cubit.dart';
+import '../../features/auth/forget_password/domain/usecases/send_password_reset.dart';
+import '../../features/auth/forget_password/presentation/cubit/forget_password_cubit.dart';
+import '../../features/auth/login/domain/usecases/sign_in.dart';
+import '../../features/auth/login/presentation/cubit/login_cubit.dart';
+import '../../features/auth/register/domain/usecases/register_account.dart';
+import '../../features/auth/register/presentation/cubit/register_cubit.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -31,12 +33,8 @@ Future<void> configureDependencies() {
   getIt.registerFactory(() => SignIn(getIt<AuthRepository>()));
   getIt.registerFactory(() => RegisterAccount(getIt<AuthRepository>()));
   getIt.registerFactory(() => SendPasswordReset(getIt<AuthRepository>()));
-  getIt.registerFactory(
-    () => AuthCubit(
-      getIt<SignIn>(),
-      getIt<RegisterAccount>(),
-      getIt<SendPasswordReset>(),
-    ),
-  );
+  getIt.registerFactory(() => LoginCubit(getIt<SignIn>()));
+  getIt.registerFactory(() => RegisterCubit(getIt<RegisterAccount>()));
+  getIt.registerFactory(() => ForgetPasswordCubit(getIt<SendPasswordReset>()));
   return Future.value();
 }
