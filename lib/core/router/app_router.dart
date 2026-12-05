@@ -14,6 +14,12 @@ import 'package:createhub/core/shared_widgets/app_bottom_navigation_bar.dart';
 import 'nav_helper.dart';
 import 'route_path.dart';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:createhub/features/chatbot/data/repositories/chatbot_repository.dart';
+import 'package:createhub/features/chatbot/presentation/cubit/chatbot_cubit.dart';
+import 'package:createhub/features/chatbot/presentation/view/chatbot_screen.dart';
+
+
 abstract class AppRouter {
   static final GoRouter goRouter = GoRouter(
     initialLocation: RoutePath.splashRoute,
@@ -26,7 +32,19 @@ abstract class AppRouter {
         path: RoutePath.onBoardingRoute,
         builder: (context, state) => const OnboardingScreen(),
       ),
+      GoRoute(
+        path: RoutePath.chatbotRoute,
+        builder: (context, state) {
+          return BlocProvider(
+            create: (context) {
+              final chatbotRepository = ChatbotRepository();
 
+              return ChatbotCubit(chatbotRepository);
+            },
+            child: const ChatbotScreen(),
+          );
+        },
+      ),
       ShellRoute(
         builder: (context, state, child) => Scaffold(
           body: child,

@@ -69,5 +69,34 @@
   "onboarding1Title": "Discover Art Supplies, DIY Kits & Handmade Gifts",
   "onboarding1Description": "Browse curated pigments, electronics maker kits, and one-of-a-kind crafts from creators across Egypt.",
   "onboarding2Title": "Support Local Artists & Customize Your Own Creations",
-  "onboarding2Description": "Order original artworks directly from Egyptian studios or personalize gifts with custom colors, engraving, and notes."
+  "onboarding2Description": "Order original artworks directly from Egyptian studios or personalize gifts with custom colors, engraving, and notes.",
+
+  "chatbotTitle": "CreateHub AI",
+  "chatbotSubtitle": "Creative Shopping Assistant",
+  "chatbotWelcome": "Ahlan! Looking for art supplies, DIY tools, or handmade gifts? Let me help you find the right products!",
+  "chatbotHint": "Ask about products or gifts...",
+
+  "chatbotGiftSuggestion": "Gifts under EGP 500",
+  "chatbotArtSuggestion": "Art supplies for beginners",
+  "chatbotDiySuggestion": "DIY project supplies",
+  "chatbotHandmadeSuggestion": "Handmade gifts",
+  "chatbotBudgetSuggestion": "Budget-friendly products",
+
+  "chatbotError": "Something went wrong. Please try again.",
+  "chatbotSend": "Send message",
+  "chatbotTyping": "Assistant is typing",
+  "chatbotAddToCart": "Add to cart",
+  "chatbotOutOfStock": "Out of stock",
+  "chatbotArtSupplies": "Art Supplies",
+  "chatbotArtworks": "Artworks",
+  "chatbotDiyMakers": "DIY & Makers",
+  "chatbotHandmade": "Handmade & Gifts",
+  "chatbotPrice": "EGP {price}",
+  "@chatbotPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -231,4 +231,64 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get onboarding2Description =>
       'اطلب أعمالًا فنية أصلية مباشرة من استوديوهات مصرية أو خصّص الهدايا بألوان ونقش وملاحظات من اختيارك.';
+
+  @override
+  String get chatbotTitle => 'CreateHub AI';
+
+  @override
+  String get chatbotSubtitle => 'مساعدك للتسوق الإبداعي';
+
+  @override
+  String get chatbotWelcome =>
+      'أهلًا! هل تبحث عن أدوات الرسم أو مستلزمات المشاريع أو الهدايا اليدوية؟ دعني أساعدك في اختيار المنتجات المناسبة!';
+
+  @override
+  String get chatbotHint => 'اسأل عن المنتجات أو الهدايا...';
+
+  @override
+  String get chatbotGiftSuggestion => 'هدايا في حدود 500 جنيه';
+
+  @override
+  String get chatbotArtSuggestion => 'أدوات رسم للمبتدئين';
+
+  @override
+  String get chatbotDiySuggestion => 'أدوات للمشاريع اليدوية';
+
+  @override
+  String get chatbotHandmadeSuggestion => 'هدايا مصنوعة يدويًا';
+
+  @override
+  String get chatbotBudgetSuggestion => 'منتجات بأسعار مناسبة';
+
+  @override
+  String get chatbotError => 'حدث خطأ، يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get chatbotSend => 'إرسال الرسالة';
+
+  @override
+  String get chatbotTyping => 'المساعد يكتب';
+
+  @override
+  String get chatbotAddToCart => 'إضافة إلى السلة';
+
+  @override
+  String get chatbotOutOfStock => 'غير متوفر';
+
+  @override
+  String get chatbotArtSupplies => 'مستلزمات الفن';
+
+  @override
+  String get chatbotArtworks => 'أعمال فنية';
+
+  @override
+  String get chatbotDiyMakers => 'الأعمال اليدوية والمشاريع';
+
+  @override
+  String get chatbotHandmade => 'منتجات يدوية وهدايا';
+
+  @override
+  String chatbotPrice(String price) {
+    return '$price ج.م.';
+  }
 }
