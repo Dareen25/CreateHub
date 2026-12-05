@@ -6,6 +6,7 @@ import '../discovery_routes.dart';
 import '../../data/discovery_models.dart';
 import '../discovery_style.dart';
 import '../widgets/discovery_widgets.dart';
+import '../widgets/role_entry_banner.dart';
 
 /// Put this inside the team's HomeScreen. It brings its own cubit and fonts.
 class DiscoveryHomeView extends StatelessWidget {
@@ -88,6 +89,7 @@ class _HomeBodyState extends State<_HomeBody> {
                             onTap: () => context.push(DiscoveryRoutes.search()),
                           ),
                           const SizedBox(height: 14),
+                          const RoleEntryBanner(),
                           Container(
                             padding: const EdgeInsets.all(18),
                             decoration: BoxDecoration(color: dark ? DC.darkCard : const Color(0xFFEFEBE4), borderRadius: BorderRadius.circular(20)),

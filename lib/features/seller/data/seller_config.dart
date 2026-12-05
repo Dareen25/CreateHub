@@ -8,6 +8,7 @@ class SellerConfig {
   static const usersCollection = 'users';
   static const roleField = 'role'; // e.g. role: "seller"
   static const sellerValue = 'seller'; // compared in lower case
+  static const adminValue = 'admin';
   static const nameField = 'fullName'; // display name stored in the user doc
 
   /// Photos are compressed and saved inside the Firestore document (Cloud Storage needs the paid Blaze plan).

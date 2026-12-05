@@ -190,7 +190,9 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
       subtitle: '${egp(context, p.price)}  •  ${tr(context, 'Stock', 'الكمية')}: ${p.stock}',
       badge: StatusBadge(label: statusLabel(context, st), color: statusColor(st)),
       imageUrl: p.imageUrl,
-      note: st == ListingStatus.rejected ? tr(context, 'Rejected by admin. Edit it and submit again.', 'تم رفضه من الإدارة. عدّله وأرسله مرة أخرى.') : null,
+      note: st == ListingStatus.rejected
+          ? '${tr(context, 'Rejected by admin. Edit it and submit again.', 'تم رفضه من الإدارة. عدّله وأرسله مرة أخرى.')}${p.rejectionReason.isEmpty ? '' : '\n${tr(context, 'Reason', 'السبب')}: ${p.rejectionReason}'}'
+          : null,
       menu: menu,
       onTap: () => context.push(SellerRoutes.product, extra: p),
       onSelected: (v) async {

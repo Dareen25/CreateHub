@@ -75,6 +75,7 @@ class FirestoreSellerRepository implements SellerRepository {
       'approvalStatus': p.approvalStatus,
       'isActive': p.isActive,
       'imageUrl': p.imageUrls,
+      if (p.approvalStatus != ProductStatus.rejected) 'rejectionReason': FieldValue.delete(),
       'updatedAt': FieldValue.serverTimestamp(),
     });
     return p;

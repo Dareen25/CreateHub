@@ -154,7 +154,7 @@ class ProductStatus {
 }
 
 class Product extends Equatable {
-  final String id, sellerId, sellerName, categoryId, nameEn, nameAr, description;
+  final String id, sellerId, sellerName, categoryId, nameEn, nameAr, description, rejectionReason;
   final Section section;
   final double price, ratingAvg;
   final int stock, ratingCount, discountPercent;
@@ -173,6 +173,7 @@ class Product extends Equatable {
     required this.nameAr,
     required this.price,
     this.description = '',
+    this.rejectionReason = '',
     this.ratingAvg = 0,
     this.ratingCount = 0,
     this.stock = 10,
@@ -213,6 +214,7 @@ class Product extends Equatable {
         nameEn: nameEn ?? this.nameEn,
         nameAr: nameAr ?? this.nameAr,
         description: description ?? this.description,
+        rejectionReason: rejectionReason,
         price: price ?? this.price,
         ratingAvg: ratingAvg,
         ratingCount: ratingCount,
@@ -227,7 +229,7 @@ class Product extends Equatable {
   @override
   List<Object?> get props => [
         id, sellerId, sellerName, categoryId, nameEn, nameAr, description, section, price, ratingAvg,
-        stock, ratingCount, discountPercent, approvalStatus, isActive, imageUrls,
+        stock, ratingCount, discountPercent, approvalStatus, isActive, imageUrls, rejectionReason,
       ];
 
   /// Firestore product doc:
@@ -242,6 +244,7 @@ class Product extends Equatable {
         nameEn: _loc(m, 'name', 'en', 'nameEn'),
         nameAr: _loc(m, 'name', 'ar', 'nameAr'),
         description: _loc(m, 'description', 'en', 'descriptionEn'),
+        rejectionReason: (m['rejectionReason'] ?? '').toString(),
         price: _num(m['price']).toDouble(),
         ratingAvg: _num(m['ratingAvg']).toDouble(),
         ratingCount: _num(m['ratingCount']).toInt(),

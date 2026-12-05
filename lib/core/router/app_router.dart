@@ -7,6 +7,7 @@ import 'package:createhub/features/home/presentation/view/home_screen.dart';
 import 'package:createhub/features/profile/presentation/view/profile_screen.dart';
 import 'package:createhub/core/shared_widgets/app_bottom_navigation_bar.dart';
 import 'package:createhub/features/discovery/presentation/discovery_routes.dart';
+import 'package:createhub/features/product_review/presentation/product_review_routes.dart';
 import 'package:createhub/features/seller/presentation/seller_routes.dart';
 import 'nav_helper.dart';
 import 'route_path.dart';
@@ -24,6 +25,8 @@ abstract class AppRouter {
       ...discoveryRoutes,
       // Seller panel (Member 2): add / edit products and artworks.
       ...sellerRoutes(),
+      // Admin: review, approve or reject submitted products
+      ...productReviewRoutes(),
 
       ShellRoute(
         builder: (context, state, child) => Scaffold(

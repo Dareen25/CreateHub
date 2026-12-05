@@ -77,7 +77,7 @@ class DiscoveryData extends Equatable {
   List<Product> featured({String? categoryId}) {
     final list = catalog.where((p) => categoryId == null || p.categoryId == categoryId).toList()
       ..sort((a, b) => b.ratingAvg.compareTo(a.ratingAvg));
-    return list.take(6).toList();
+    return list; // customers see every published product
   }
 
   List<Artwork> galleryOf(String? type) => artworks.where((a) => type == null || a.type == type).toList();
