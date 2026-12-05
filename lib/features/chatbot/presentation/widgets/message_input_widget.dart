@@ -3,23 +3,25 @@ import 'package:flutter/material.dart';
 import 'package:createhub/core/constants/color_manager.dart';
 import 'package:createhub/core/constants/font_manager.dart';
 import 'package:createhub/core/constants/style_manager.dart';
-
-// TODO: Add localization.
+import 'package:createhub/l10n/generated/app_localizations.dart';
 
 class MessageInputWidget extends StatelessWidget {
   const MessageInputWidget({
     super.key,
     required this.controller,
     required this.onSend,
+    this.isLoading = false,
   });
 
   final TextEditingController controller;
   final VoidCallback onSend;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
 
     final borderColor = isDark
         ? AppColors.neutral800
@@ -41,9 +43,13 @@ class MessageInputWidget extends StatelessWidget {
             child: TextField(
               controller: controller,
               textInputAction: TextInputAction.send,
-              onSubmitted: (value) => onSend(),
+              onSubmitted: (value) {
+                if (!isLoading) {
+                  onSend();
+                }
+              },
               decoration: InputDecoration(
-                hintText: 'Ask about supplies, gifts, or orders...',
+                hintText: l10n.chatbotHint,
                 hintStyle: getRegularStyle(
                   fontFamily: FontConstants.balooThambi2,
                   color: colors.onSurfaceVariant,
@@ -59,15 +65,11 @@ class MessageInputWidget extends StatelessWidget {
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(25),
-                  borderSide: BorderSide(
-                    color: borderColor,
-                  ),
+                  borderSide: BorderSide(color: borderColor),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(25),
-                  borderSide: BorderSide(
-                    color: borderColor,
-                  ),
+                  borderSide: BorderSide(color: borderColor),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(25),
@@ -82,7 +84,8 @@ class MessageInputWidget extends StatelessWidget {
           const SizedBox(width: 8),
 
           IconButton.filled(
-            onPressed: onSend,
+            tooltip: l10n.chatbotSend,
+            onPressed: isLoading ? null : onSend,
             icon: const Icon(Icons.send_outlined),
           ),
         ],

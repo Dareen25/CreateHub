@@ -277,6 +277,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account details, orders, and saved items will appear here.'**
   String get profilePlaceholderMessage;
+
+  /// No description provided for @chatbotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'CreateHub AI'**
+  String get chatbotTitle;
+
+  /// No description provided for @chatbotSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Creative & Order Assistant'**
+  String get chatbotSubtitle;
+
+  /// No description provided for @chatbotWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahlan! Looking for art supplies, a beginner DIY kit, or a handmade gift in Egypt? Ask me anything.'**
+  String get chatbotWelcome;
+
+  /// No description provided for @chatbotHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about supplies, gifts, or orders...'**
+  String get chatbotHint;
+
+  /// No description provided for @chatbotGiftSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift ideas under EGP 500'**
+  String get chatbotGiftSuggestion;
+
+  /// No description provided for @chatbotOrderSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Track my last order'**
+  String get chatbotOrderSuggestion;
+
+  /// No description provided for @chatbotError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get chatbotError;
+
+  /// No description provided for @chatbotSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get chatbotSend;
+
+  /// No description provided for @chatbotTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant is typing'**
+  String get chatbotTyping;
+
+  /// No description provided for @chatbotAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get chatbotAddToCart;
+
+  /// No description provided for @chatbotOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get chatbotOutOfStock;
+
+  /// No description provided for @chatbotArtSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Art Supplies'**
+  String get chatbotArtSupplies;
+
+  /// No description provided for @chatbotArtworks.
+  ///
+  /// In en, this message translates to:
+  /// **'Artworks'**
+  String get chatbotArtworks;
+
+  /// No description provided for @chatbotDiyMakers.
+  ///
+  /// In en, this message translates to:
+  /// **'DIY & Makers'**
+  String get chatbotDiyMakers;
+
+  /// No description provided for @chatbotHandmade.
+  ///
+  /// In en, this message translates to:
+  /// **'Handmade & Gifts'**
+  String get chatbotHandmade;
+
+  /// No description provided for @chatbotPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP {price}'**
+  String chatbotPrice(String price);
 }
 
 class _AppLocalizationsDelegate

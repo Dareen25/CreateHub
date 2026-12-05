@@ -1,12 +1,12 @@
 
-import 'package:createhub/features/chatbot/models/message.dart';
+import 'package:flutter/material.dart';
 import 'package:createhub/core/constants/color_manager.dart';
 import 'package:createhub/core/constants/font_manager.dart';
 import 'package:createhub/core/constants/style_manager.dart';
+import 'package:createhub/features/chatbot/models/message.dart';
 import 'package:createhub/features/chatbot/presentation/widgets/recommended_product_widget.dart';
-import 'package:flutter/material.dart';
 
-// TODO: Connect recommended products to Cart.
+// Connect recommended products to Cart
 
 class MessageBubbleWidget extends StatelessWidget {
   const MessageBubbleWidget({
@@ -50,7 +50,6 @@ class MessageBubbleWidget extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Message text.
             Text(
               message.content,
               style: getRegularStyle(
@@ -62,7 +61,7 @@ class MessageBubbleWidget extends StatelessWidget {
               ),
             ),
 
-            // Recommended products.
+            // Display recommended products.
             for (var product in message.products)
               RecommendedProductCard(product: product),
           ],

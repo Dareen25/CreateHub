@@ -29,5 +29,21 @@
   "profile": "حسابي",
   "searchPlaceholderMessage": "اعثر هنا على المنتجات الإبداعية والفنانين وأدوات الصنّاع.",
   "cartPlaceholderMessage": "ستظهر هنا المنتجات التي تضيفها إلى سلة التسوق.",
-  "profilePlaceholderMessage": "ستظهر هنا تفاصيل حسابك وطلباتك والعناصر المحفوظة."
+  "profilePlaceholderMessage": "ستظهر هنا تفاصيل حسابك وطلباتك والعناصر المحفوظة.",
+  "chatbotTitle": "CreateHub AI",
+"chatbotSubtitle": "مساعدك للإبداع والطلبات",
+"chatbotWelcome": "أهلًا! هل تبحث عن مستلزمات الفن أو أدوات للمبتدئين أو هدية مصنوعة يدويًا في مصر؟ اسألني!",
+"chatbotHint": "اسأل عن المنتجات أو الهدايا أو الطلبات...",
+"chatbotGiftSuggestion": "أفكار هدايا بأقل من 500 جنيه",
+"chatbotOrderSuggestion": "تتبع آخر طلب",
+"chatbotError": "حدث خطأ، يرجى المحاولة مرة أخرى.",
+"chatbotSend": "إرسال الرسالة",
+"chatbotTyping": "المساعد يكتب",
+"chatbotAddToCart": "إضافة إلى السلة",
+"chatbotOutOfStock": "غير متوفر",
+"chatbotArtSupplies": "مستلزمات الفن",
+"chatbotArtworks": "أعمال فنية",
+"chatbotDiyMakers": "الأعمال اليدوية والمشاريع",
+"chatbotHandmade": "منتجات يدوية وهدايا",
+"chatbotPrice": "{price} ج.م."
 }

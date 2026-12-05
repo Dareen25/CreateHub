@@ -102,4 +102,55 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get profilePlaceholderMessage =>
       'Your account details, orders, and saved items will appear here.';
+
+  @override
+  String get chatbotTitle => 'CreateHub AI';
+
+  @override
+  String get chatbotSubtitle => 'Creative & Order Assistant';
+
+  @override
+  String get chatbotWelcome =>
+      'Ahlan! Looking for art supplies, a beginner DIY kit, or a handmade gift in Egypt? Ask me anything.';
+
+  @override
+  String get chatbotHint => 'Ask about supplies, gifts, or orders...';
+
+  @override
+  String get chatbotGiftSuggestion => 'Gift ideas under EGP 500';
+
+  @override
+  String get chatbotOrderSuggestion => 'Track my last order';
+
+  @override
+  String get chatbotError => 'Something went wrong. Please try again.';
+
+  @override
+  String get chatbotSend => 'Send message';
+
+  @override
+  String get chatbotTyping => 'Assistant is typing';
+
+  @override
+  String get chatbotAddToCart => 'Add to cart';
+
+  @override
+  String get chatbotOutOfStock => 'Out of stock';
+
+  @override
+  String get chatbotArtSupplies => 'Art Supplies';
+
+  @override
+  String get chatbotArtworks => 'Artworks';
+
+  @override
+  String get chatbotDiyMakers => 'DIY & Makers';
+
+  @override
+  String get chatbotHandmade => 'Handmade & Gifts';
+
+  @override
+  String chatbotPrice(String price) {
+    return 'EGP $price';
+  }
 }
