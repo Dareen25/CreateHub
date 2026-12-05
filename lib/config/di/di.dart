@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 
@@ -12,6 +13,9 @@ import '../../features/auth/domain/usecases/register_account.dart';
 import '../../features/auth/domain/usecases/send_password_reset.dart';
 import '../../features/auth/domain/usecases/sign_in.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
+import '../../features/discovery/data/discovery_firestore_repository.dart';
+import '../../features/discovery/data/discovery_repository.dart';
+import '../../features/discovery/presentation/cubit/discovery_cubit.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -37,6 +41,13 @@ Future<void> configureDependencies() {
       getIt<RegisterAccount>(),
       getIt<SendPasswordReset>(),
     ),
+  );
+  // Discovery (member 2): one shared catalog cubit for Home, Search, Gallery.
+  getIt.registerLazySingleton<DiscoveryRepository>(
+    () => DiscoveryFirestoreRepository(() => FirebaseFirestore.instance),
+  );
+  getIt.registerLazySingleton(
+    () => DiscoveryCubit(getIt<DiscoveryRepository>()),
   );
   return Future.value();
 }

@@ -41,35 +41,40 @@ void main() {
     },
   );
 
-  testWidgets('bottom navigation opens each placeholder screen', (
-    tester,
-  ) async {
+  testWidgets('home opens sections, gallery tab and cart', (tester) async {
     AppRouter.goRouter.go(RoutePath.homeRoute);
     await tester.pumpWidget(const CreateHubApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Cart').last);
+    // Firebase is not configured in tests: Home must still render.
+    expect(find.text('CreateHub'), findsOneWidget);
+    expect(find.text('Artists & Art Supplies'), findsOneWidget);
+
+    // Bottom bar -> Artists section page.
+    await tester.tap(find.text('Artists').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Artists & Art Supplies'), findsOneWidget);
+    expect(find.text('Art Supplies'), findsOneWidget);
+
+    // Gallery tab switches the header (title + tab label).
+    await tester.tap(find.text('Artists’ Gallery'));
+    await tester.pumpAndSettle();
+    expect(find.text('Artists’ Gallery'), findsNWidgets(2));
+
+    // Other sections have no gallery tab.
+    await tester.tap(find.text('DIY').last);
+    await tester.pumpAndSettle();
+    expect(find.text('DIY & Makers'), findsOneWidget);
+    expect(find.text('Art Supplies'), findsNothing);
+
+    // Back goes home; the cart icon opens the cart screen.
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Cart'));
     await tester.pumpAndSettle();
     expect(
       find.text('Items you add to your cart will appear here.'),
       findsOneWidget,
-    );
-    expect(
-      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-      1,
-    );
-
-    await tester.tap(find.text('Profile').last);
-    await tester.pumpAndSettle();
-    expect(
-      find.text(
-        'Your account details, orders, and saved items will appear here.',
-      ),
-      findsOneWidget,
-    );
-    expect(
-      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-      2,
     );
   });
 }

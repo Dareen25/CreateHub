@@ -231,4 +231,204 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get onboarding2Description =>
       'اطلب أعمالًا فنية أصلية مباشرة من استوديوهات مصرية أو خصّص الهدايا بألوان ونقش وملاحظات من اختيارك.';
+
+  @override
+  String get gallery => 'المعرض';
+
+  @override
+  String get artistsGallery => 'معرض الفنانين';
+
+  @override
+  String get galleryHint => 'ابحث عن أعمال فنية أو فنانين…';
+
+  @override
+  String get allLabel => 'الكل';
+
+  @override
+  String get productsTitle => 'المنتجات';
+
+  @override
+  String get noResults => 'لا توجد نتائج';
+
+  @override
+  String get noResultsHint => 'جرّب كلمة أخرى أو امسح عوامل التصفية.';
+
+  @override
+  String get retry => 'حاول مرة أخرى';
+
+  @override
+  String get discoveryLoadError =>
+      'تعذّر تحميل المنتجات. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get discoveryPermissionDenied =>
+      'لا يمكن قراءة المنتجات الآن. راجع قواعد الأمان في Firestore.';
+
+  @override
+  String get sortBy => 'ترتيب حسب';
+
+  @override
+  String get sortFeatured => 'المميز';
+
+  @override
+  String get sortPriceLow => 'السعر: من الأقل للأعلى';
+
+  @override
+  String get sortPriceHigh => 'السعر: من الأعلى للأقل';
+
+  @override
+  String get sortRating => 'الأعلى تقييمًا';
+
+  @override
+  String get sortNameAz => 'الاسم أ–ي';
+
+  @override
+  String get priceRange => 'نطاق السعر';
+
+  @override
+  String get minPrice => 'الأدنى';
+
+  @override
+  String get maxPrice => 'الأقصى';
+
+  @override
+  String get inStockOnly => 'المتوفر فقط';
+
+  @override
+  String get minRating => 'أقل تقييم';
+
+  @override
+  String get anyRating => 'أي تقييم';
+
+  @override
+  String get applyFilters => 'تطبيق';
+
+  @override
+  String get resetFilters => 'إعادة ضبط';
+
+  @override
+  String get currencyEgp => 'ج.م';
+
+  @override
+  String get outOfStock => 'غير متوفر';
+
+  @override
+  String bySeller(String name) {
+    return 'من $name';
+  }
+
+  @override
+  String byArtist(String name) {
+    return 'بواسطة $name';
+  }
+
+  @override
+  String itemsCount(int count) {
+    return '$count منتج';
+  }
+
+  @override
+  String artworkSize(String size) {
+    return 'المقاس: $size';
+  }
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get subcategories => 'الأقسام الفرعية';
+
+  @override
+  String get heroSubtitle => 'خامات وأعمال فنية محلية من أنحاء مصر.';
+
+  @override
+  String get categoriesTitle => 'الأقسام';
+
+  @override
+  String get featuredCreations => 'إبداعات مختارة';
+
+  @override
+  String get artistsCardTitle => 'الفنانون ومستلزمات الفن';
+
+  @override
+  String get artistsCardSubtitle => 'ألوان وكانفاس ومعرض محلي';
+
+  @override
+  String get diyCardTitle => 'اصنعها بنفسك';
+
+  @override
+  String get diyCardSubtitle => 'أدوات وأطقم';
+
+  @override
+  String get handmadeCardTitle => 'هدايا ومنتجات يدوية';
+
+  @override
+  String get handmadeCardSubtitle => 'قطع مخصصة';
+
+  @override
+  String get navArtists => 'الفنانون';
+
+  @override
+  String get navDiy => 'اصنعها';
+
+  @override
+  String get navHandmade => 'هاند ميد';
+
+  @override
+  String get artistsPageSubtitle =>
+      'ألوان احترافية وفُرش وأعمال فنية مصرية أصلية.';
+
+  @override
+  String get artistsSearchHint => 'ابحث عن مستلزمات فنية أو فُرش أو ألوان…';
+
+  @override
+  String get artistsBrowse => 'تصفّح المستلزمات';
+
+  @override
+  String get artistsGrid => 'الأكثر طلبًا';
+
+  @override
+  String get diyPageSubtitle => 'أدوات وخامات وأطقم لأفكارك.';
+
+  @override
+  String get diySearchHint => 'ابحث عن أدوات أو أطقم أو خشب…';
+
+  @override
+  String get diyBrowse => 'تسوّق حسب القسم';
+
+  @override
+  String get diyGrid => 'أطقم وأدوات مميزة';
+
+  @override
+  String get handmadePageSubtitle => 'قطع فريدة لك ولمن تحب.';
+
+  @override
+  String get handmadeSearchHint => 'ابحث عن هدايا يدوية أو خزف…';
+
+  @override
+  String get handmadeBrowse => 'استكشف الهدايا';
+
+  @override
+  String get handmadeGrid => 'مختارات يدوية';
+
+  @override
+  String get tabArtSupplies => 'مستلزمات الفن';
+
+  @override
+  String get gallerySubtitle => 'اكتشف فنانين رائعين وادعم أعمالهم.';
+
+  @override
+  String get moreLabel => 'المزيد';
+
+  @override
+  String get addToCartTooltip => 'أضف إلى السلة';
+
+  @override
+  String get addToFavorites => 'أضف إلى المفضلة';
+
+  @override
+  String get favorites => 'المفضلة';
+
+  @override
+  String get aiAssistant => 'المساعد الذكي';
 }

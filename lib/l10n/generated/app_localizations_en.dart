@@ -233,4 +233,205 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboarding2Description =>
       'Order original artworks directly from Egyptian studios or personalize gifts with custom colors, engraving, and notes.';
+
+  @override
+  String get gallery => 'Gallery';
+
+  @override
+  String get artistsGallery => 'Artists’ Gallery';
+
+  @override
+  String get galleryHint => 'Search artworks or artists…';
+
+  @override
+  String get allLabel => 'All';
+
+  @override
+  String get productsTitle => 'Products';
+
+  @override
+  String get noResults => 'Nothing found';
+
+  @override
+  String get noResultsHint => 'Try another keyword or clear the filters.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get discoveryLoadError =>
+      'We couldn’t load the catalog. Check your connection and try again.';
+
+  @override
+  String get discoveryPermissionDenied =>
+      'The catalog can’t be read yet. Check the Firestore security rules.';
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String get sortFeatured => 'Featured';
+
+  @override
+  String get sortPriceLow => 'Price: low to high';
+
+  @override
+  String get sortPriceHigh => 'Price: high to low';
+
+  @override
+  String get sortRating => 'Top rated';
+
+  @override
+  String get sortNameAz => 'Name A–Z';
+
+  @override
+  String get priceRange => 'Price range';
+
+  @override
+  String get minPrice => 'Min';
+
+  @override
+  String get maxPrice => 'Max';
+
+  @override
+  String get inStockOnly => 'In stock only';
+
+  @override
+  String get minRating => 'Minimum rating';
+
+  @override
+  String get anyRating => 'Any';
+
+  @override
+  String get applyFilters => 'Apply';
+
+  @override
+  String get resetFilters => 'Reset';
+
+  @override
+  String get currencyEgp => 'EGP';
+
+  @override
+  String get outOfStock => 'Out of stock';
+
+  @override
+  String bySeller(String name) {
+    return 'By $name';
+  }
+
+  @override
+  String byArtist(String name) {
+    return 'By $name';
+  }
+
+  @override
+  String itemsCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String artworkSize(String size) {
+    return 'Size: $size';
+  }
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get subcategories => 'Subcategories';
+
+  @override
+  String get heroSubtitle => 'Curated supplies & local art across Egypt.';
+
+  @override
+  String get categoriesTitle => 'Categories';
+
+  @override
+  String get featuredCreations => 'Featured Creations';
+
+  @override
+  String get artistsCardTitle => 'Artists & Art Supplies';
+
+  @override
+  String get artistsCardSubtitle => 'Paints, Canvases & Local Gallery';
+
+  @override
+  String get diyCardTitle => 'DIY & Makers';
+
+  @override
+  String get diyCardSubtitle => 'Tools & Kits';
+
+  @override
+  String get handmadeCardTitle => 'Handmade & Gifts';
+
+  @override
+  String get handmadeCardSubtitle => 'Custom Pieces';
+
+  @override
+  String get navArtists => 'Artists';
+
+  @override
+  String get navDiy => 'DIY';
+
+  @override
+  String get navHandmade => 'Handmade';
+
+  @override
+  String get artistsPageSubtitle =>
+      'Studio-grade pigments, brushes, and original Egyptian artworks.';
+
+  @override
+  String get artistsSearchHint => 'Search art supplies, brushes, paints…';
+
+  @override
+  String get artistsBrowse => 'Browse Supplies';
+
+  @override
+  String get artistsGrid => 'Popular Supplies';
+
+  @override
+  String get diyPageSubtitle => 'Tools, materials and kits for your ideas.';
+
+  @override
+  String get diySearchHint => 'Search tools, DIY kits, wood…';
+
+  @override
+  String get diyBrowse => 'Shop by Category';
+
+  @override
+  String get diyGrid => 'Featured Kits & Tools';
+
+  @override
+  String get handmadePageSubtitle =>
+      'Unique pieces for you and your loved ones.';
+
+  @override
+  String get handmadeSearchHint => 'Search handmade gifts, ceramics…';
+
+  @override
+  String get handmadeBrowse => 'Explore Gifts';
+
+  @override
+  String get handmadeGrid => 'Curated Handmade';
+
+  @override
+  String get tabArtSupplies => 'Art Supplies';
+
+  @override
+  String get gallerySubtitle => 'Discover and support amazing artists.';
+
+  @override
+  String get moreLabel => 'More';
+
+  @override
+  String get addToCartTooltip => 'Add to cart';
+
+  @override
+  String get addToFavorites => 'Add to favorites';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get aiAssistant => 'AI assistant';
 }

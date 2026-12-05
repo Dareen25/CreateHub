@@ -517,6 +517,384 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Order original artworks directly from Egyptian studios or personalize gifts with custom colors, engraving, and notes.'**
   String get onboarding2Description;
+
+  /// No description provided for @gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get gallery;
+
+  /// No description provided for @artistsGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Artists’ Gallery'**
+  String get artistsGallery;
+
+  /// No description provided for @galleryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search artworks or artists…'**
+  String get galleryHint;
+
+  /// No description provided for @allLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allLabel;
+
+  /// No description provided for @productsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get productsTitle;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get noResults;
+
+  /// No description provided for @noResultsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another keyword or clear the filters.'**
+  String get noResultsHint;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// No description provided for @discoveryLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t load the catalog. Check your connection and try again.'**
+  String get discoveryLoadError;
+
+  /// No description provided for @discoveryPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'The catalog can’t be read yet. Check the Firestore security rules.'**
+  String get discoveryPermissionDenied;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortBy;
+
+  /// No description provided for @sortFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured'**
+  String get sortFeatured;
+
+  /// No description provided for @sortPriceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: low to high'**
+  String get sortPriceLow;
+
+  /// No description provided for @sortPriceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: high to low'**
+  String get sortPriceHigh;
+
+  /// No description provided for @sortRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Top rated'**
+  String get sortRating;
+
+  /// No description provided for @sortNameAz.
+  ///
+  /// In en, this message translates to:
+  /// **'Name A–Z'**
+  String get sortNameAz;
+
+  /// No description provided for @priceRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Price range'**
+  String get priceRange;
+
+  /// No description provided for @minPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Min'**
+  String get minPrice;
+
+  /// No description provided for @maxPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get maxPrice;
+
+  /// No description provided for @inStockOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock only'**
+  String get inStockOnly;
+
+  /// No description provided for @minRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum rating'**
+  String get minRating;
+
+  /// No description provided for @anyRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get anyRating;
+
+  /// No description provided for @applyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get applyFilters;
+
+  /// No description provided for @resetFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get resetFilters;
+
+  /// No description provided for @currencyEgp.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP'**
+  String get currencyEgp;
+
+  /// No description provided for @outOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get outOfStock;
+
+  /// No description provided for @bySeller.
+  ///
+  /// In en, this message translates to:
+  /// **'By {name}'**
+  String bySeller(String name);
+
+  /// No description provided for @byArtist.
+  ///
+  /// In en, this message translates to:
+  /// **'By {name}'**
+  String byArtist(String name);
+
+  /// No description provided for @itemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String itemsCount(int count);
+
+  /// No description provided for @artworkSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size: {size}'**
+  String artworkSize(String size);
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @subcategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Subcategories'**
+  String get subcategories;
+
+  /// No description provided for @heroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Curated supplies & local art across Egypt.'**
+  String get heroSubtitle;
+
+  /// No description provided for @categoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categoriesTitle;
+
+  /// No description provided for @featuredCreations.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured Creations'**
+  String get featuredCreations;
+
+  /// No description provided for @artistsCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Artists & Art Supplies'**
+  String get artistsCardTitle;
+
+  /// No description provided for @artistsCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paints, Canvases & Local Gallery'**
+  String get artistsCardSubtitle;
+
+  /// No description provided for @diyCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'DIY & Makers'**
+  String get diyCardTitle;
+
+  /// No description provided for @diyCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools & Kits'**
+  String get diyCardSubtitle;
+
+  /// No description provided for @handmadeCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Handmade & Gifts'**
+  String get handmadeCardTitle;
+
+  /// No description provided for @handmadeCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Pieces'**
+  String get handmadeCardSubtitle;
+
+  /// No description provided for @navArtists.
+  ///
+  /// In en, this message translates to:
+  /// **'Artists'**
+  String get navArtists;
+
+  /// No description provided for @navDiy.
+  ///
+  /// In en, this message translates to:
+  /// **'DIY'**
+  String get navDiy;
+
+  /// No description provided for @navHandmade.
+  ///
+  /// In en, this message translates to:
+  /// **'Handmade'**
+  String get navHandmade;
+
+  /// No description provided for @artistsPageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Studio-grade pigments, brushes, and original Egyptian artworks.'**
+  String get artistsPageSubtitle;
+
+  /// No description provided for @artistsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search art supplies, brushes, paints…'**
+  String get artistsSearchHint;
+
+  /// No description provided for @artistsBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse Supplies'**
+  String get artistsBrowse;
+
+  /// No description provided for @artistsGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular Supplies'**
+  String get artistsGrid;
+
+  /// No description provided for @diyPageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools, materials and kits for your ideas.'**
+  String get diyPageSubtitle;
+
+  /// No description provided for @diySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tools, DIY kits, wood…'**
+  String get diySearchHint;
+
+  /// No description provided for @diyBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop by Category'**
+  String get diyBrowse;
+
+  /// No description provided for @diyGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured Kits & Tools'**
+  String get diyGrid;
+
+  /// No description provided for @handmadePageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unique pieces for you and your loved ones.'**
+  String get handmadePageSubtitle;
+
+  /// No description provided for @handmadeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search handmade gifts, ceramics…'**
+  String get handmadeSearchHint;
+
+  /// No description provided for @handmadeBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Gifts'**
+  String get handmadeBrowse;
+
+  /// No description provided for @handmadeGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Curated Handmade'**
+  String get handmadeGrid;
+
+  /// No description provided for @tabArtSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Art Supplies'**
+  String get tabArtSupplies;
+
+  /// No description provided for @gallerySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover and support amazing artists.'**
+  String get gallerySubtitle;
+
+  /// No description provided for @moreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreLabel;
+
+  /// No description provided for @addToCartTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get addToCartTooltip;
+
+  /// No description provided for @addToFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get addToFavorites;
+
+  /// No description provided for @favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favorites;
+
+  /// No description provided for @aiAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'AI assistant'**
+  String get aiAssistant;
 }
 
 class _AppLocalizationsDelegate
