@@ -227,52 +227,6 @@ class _OrderConfirmedScreenState extends State<OrderConfirmedScreen> {
                       ),
                     ),
                   ),
-
-                  const SizedBox(height: 10),
-
-                  TextButton.icon(
-                    onPressed: () async {
-                      final newOrder = await _orderRepo.createOrder(
-                        userId: 'test_user_01',
-                        destination: 'Maadi, Cairo',
-                        paymentMethod: 'Cash on Delivery',
-                        totalAmount: 2034,
-                        items: const [
-                          OrderItemModel(
-                            itemId: 'art_101',
-                            itemType: 'artwork',
-                            name: 'Felucca Sunset Canvas',
-                            imageUrl: '',
-                            price: 1450,
-                            quantity: 1,
-                            variant: 'Peach Frame',
-                            artistName: 'Sara Ahmed',
-                          ),
-                          OrderItemModel(
-                            itemId: 'prod_202',
-                            itemType: 'product',
-                            name: 'Nile Ceramic Vase',
-                            imageUrl: '',
-                            price: 584,
-                            quantity: 1,
-                            artistName: 'Nile Studio',
-                          ),
-                        ],
-                      );
-                      if (!context.mounted) return;
-                      context.push(
-                        RoutePath.orderTrackingRoute,
-                        extra: newOrder.id,
-                      );
-                    },
-                    icon: const Icon(Icons.cloud_upload_outlined, size: 18),
-                    label: const Text(
-                      'Test: Create Order in Firestore',
-                      style: TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                  ),
-
-                  const SizedBox(height: 8),
                 ],
               ),
             );

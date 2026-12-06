@@ -9,6 +9,8 @@ import 'package:createhub/features/profile/presentation/view/profile_screen.dart
 import 'package:createhub/features/auth/presentation/pages/login_screen.dart';
 import 'package:createhub/features/auth/presentation/pages/register_screen.dart';
 import 'package:createhub/features/auth/presentation/pages/forgot_password_screen.dart';
+import 'package:createhub/features/orders/presentation/view/order_confirmed_screen.dart';
+import 'package:createhub/features/orders/presentation/view/order_tracking_screen.dart';
 import 'package:createhub/core/shared_widgets/app_bottom_navigation_bar.dart';
 
 import 'nav_helper.dart';
@@ -18,7 +20,7 @@ abstract class AppRouter {
   static final GoRouter goRouter = GoRouter(
     initialLocation: RoutePath.splashRoute,
     routes: [
-    GoRoute(
+      GoRoute(
         path: RoutePath.splashRoute,
         builder: (context, state) => const SplashScreen(),
       ),
@@ -26,7 +28,6 @@ abstract class AppRouter {
         path: RoutePath.onBoardingRoute,
         builder: (context, state) => const OnboardingScreen(),
       ),
-
       ShellRoute(
         builder: (context, state, child) => Scaffold(
           body: child,
@@ -62,6 +63,20 @@ abstract class AppRouter {
       GoRoute(
         path: RoutePath.forgotPasswordRoute,
         builder: (context, state) => const ForgotPasswordScreen(),
+      ),
+      GoRoute(
+        path: RoutePath.orderConfirmedRoute,
+        builder: (context, state) {
+          final orderId = state.extra as String? ?? '';
+          return OrderConfirmedScreen(orderId: orderId);
+        },
+      ),
+      GoRoute(
+        path: RoutePath.orderTrackingRoute,
+        builder: (context, state) {
+          final orderId = state.extra as String? ?? '';
+          return OrderTrackingScreen(orderId: orderId);
+        },
       ),
     ],
   );
