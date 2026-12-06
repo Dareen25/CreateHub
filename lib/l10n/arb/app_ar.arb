@@ -159,21 +159,17 @@
   "moreLabel": "المزيد",
   "addToCartTooltip": "أضف إلى السلة",
   "addToFavorites": "أضف إلى المفضلة",
-  "favorites": "المفضلة",
-  "aiAssistant": "المساعد الذكي"
-}
+  "aiAssistant": "المساعد الذكي",
 
   "chatbotTitle": "CreateHub AI",
   "chatbotSubtitle": "مساعدك للتسوق الإبداعي",
   "chatbotWelcome": "أهلًا! هل تبحث عن أدوات الرسم أو مستلزمات المشاريع أو الهدايا اليدوية؟ دعني أساعدك في اختيار المنتجات المناسبة!",
   "chatbotHint": "اسأل عن المنتجات أو الهدايا...",
-
   "chatbotGiftSuggestion": "هدايا في حدود 500 جنيه",
   "chatbotArtSuggestion": "أدوات رسم للمبتدئين",
   "chatbotDiySuggestion": "أدوات للمشاريع اليدوية",
   "chatbotHandmadeSuggestion": "هدايا مصنوعة يدويًا",
   "chatbotBudgetSuggestion": "منتجات بأسعار مناسبة",
-
   "chatbotError": "حدث خطأ، يرجى المحاولة مرة أخرى.",
   "chatbotSend": "إرسال الرسالة",
   "chatbotTyping": "المساعد يكتب",
@@ -192,9 +188,7 @@
   "emptyFavorites": "لم تضف أي منتجات إلى المفضلة بعد.",
   "emptyFavoritesCategory": "لا توجد منتجات محفوظة في هذا التصنيف.",
   "moveToCart": "نقل إلى السلة",
-  "outOfStock": "غير متوفر",
   "favoritesError": "حدث خطأ، يرجى المحاولة مرة أخرى.",
-  "retry": "إعادة المحاولة",
   "savedProducts": "المحفوظة: {count}",
   "productSeller": "بواسطة {seller}",
   "productPrice": "{price} ج.م."
