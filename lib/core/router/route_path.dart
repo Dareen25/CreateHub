@@ -7,4 +7,6 @@ abstract class RoutePath {
   static const String loginRoute = '/login';
   static const String registerRoute = '/register';
   static const String forgotPasswordRoute = '/forgot-password';
+  static const String chatbotRoute = '/chatbot';
+  static const String favoritesRoute = '/favorites';
 }
