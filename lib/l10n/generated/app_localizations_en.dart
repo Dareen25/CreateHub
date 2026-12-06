@@ -434,4 +434,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiAssistant => 'AI assistant';
+  String get chatbotTitle => 'CreateHub AI';
+
+  @override
+  String get chatbotSubtitle => 'Creative Shopping Assistant';
+
+  @override
+  String get chatbotWelcome =>
+      'Ahlan! Looking for art supplies, DIY tools, or handmade gifts? Let me help you find the right products!';
+
+  @override
+  String get chatbotHint => 'Ask about products or gifts...';
+
+  @override
+  String get chatbotGiftSuggestion => 'Gifts under EGP 500';
+
+  @override
+  String get chatbotArtSuggestion => 'Art supplies for beginners';
+
+  @override
+  String get chatbotDiySuggestion => 'DIY project supplies';
+
+  @override
+  String get chatbotHandmadeSuggestion => 'Handmade gifts';
+
+  @override
+  String get chatbotBudgetSuggestion => 'Budget-friendly products';
+
+  @override
+  String get chatbotError => 'Something went wrong. Please try again.';
+
+  @override
+  String get chatbotSend => 'Send message';
+
+  @override
+  String get chatbotTyping => 'Assistant is typing';
+
+  @override
+  String get chatbotAddToCart => 'Add to cart';
+
+  @override
+  String get chatbotOutOfStock => 'Out of stock';
+
+  @override
+  String get chatbotArtSupplies => 'Art Supplies';
+
+  @override
+  String get chatbotArtworks => 'Artworks';
+
+  @override
+  String get chatbotDiyMakers => 'DIY & Makers';
+
+  @override
+  String get chatbotHandmade => 'Handmade & Gifts';
+
+  @override
+  String chatbotPrice(String price) {
+    return 'EGP $price';
+  }
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get allCategories => 'All';
+
+  @override
+  String get artSupplies => 'Art Supplies';
+
+  @override
+  String get artworks => 'Artworks';
+
+  @override
+  String get emptyFavorites => 'You haven\'t saved any products yet.';
+
+  @override
+  String get emptyFavoritesCategory => 'No saved products in this category.';
+
+  @override
+  String get moveToCart => 'Move to cart';
+
+  @override
+  String get outOfStock => 'Out of stock';
+
+  @override
+  String get favoritesError => 'Something went wrong. Please try again.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String savedProducts(int count) {
+    return '$count saved';
+  }
+
+  @override
+  String productSeller(String seller) {
+    return 'By $seller';
+  }
+
+  @override
+  String productPrice(String price) {
+    return 'EGP $price';
+  }
 }

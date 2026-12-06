@@ -12,7 +12,18 @@ import 'package:createhub/features/auth/presentation/pages/login_screen.dart';
 import 'package:createhub/features/auth/presentation/pages/register_screen.dart';
 import 'package:createhub/features/auth/presentation/pages/forgot_password_screen.dart';
 import 'package:flutter/widgets.dart';
+import 'package:createhub/features/orders/presentation/view/order_confirmed_screen.dart';
+import 'package:createhub/features/orders/presentation/view/order_tracking_screen.dart';
+import 'package:createhub/core/shared_widgets/app_bottom_navigation_bar.dart';
+
+import 'nav_helper.dart';
 import 'route_path.dart';
+
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:createhub/features/chatbot/data/repositories/chatbot_repository.dart';
+import 'package:createhub/features/chatbot/presentation/cubit/chatbot_cubit.dart';
+import 'package:createhub/features/chatbot/presentation/view/chatbot_screen.dart';
+import 'package:createhub/features/favorites/presentation/view/favorites_screen.dart';
 
 abstract class AppRouter {
   static final GoRouter goRouter = GoRouter(
@@ -31,6 +42,37 @@ abstract class AppRouter {
       GoRoute(
         path: RoutePath.homeRoute,
         builder: (context, state) => const HomeScreen(),
+
+      // Chatbot route
+      GoRoute(
+        path: RoutePath.chatbotRoute,
+        builder: (context, state) {
+          return BlocProvider(
+            create: (context) {
+              final chatbotRepository = ChatbotRepository();
+
+              return ChatbotCubit(chatbotRepository);
+            },
+            child: const ChatbotScreen(),
+          );
+        },
+      ),
+
+      // Favorites route
+      GoRoute(
+        path: RoutePath.favoritesRoute,
+        builder: (context, state) => const FavoritesScreen(),
+      ),
+
+      ShellRoute(
+        builder: (context, state, child) => Scaffold(
+          body: child,
+          bottomNavigationBar: AppBottomNavigationBar(
+            currentIndex: NavHelper.getCurrentIndex(state.uri.path),
+            onDestinationSelected: (index) =>
+                NavHelper.onItemTapped(context, index),
+          ),
+        ),
         routes: [
           GoRoute(
             path: RoutePath.sectionRoute,
@@ -70,6 +112,20 @@ abstract class AppRouter {
       GoRoute(
         path: RoutePath.forgotPasswordRoute,
         builder: (context, state) => const ForgotPasswordScreen(),
+      ),
+      GoRoute(
+        path: RoutePath.orderConfirmedRoute,
+        builder: (context, state) {
+          final orderId = state.extra as String? ?? '';
+          return OrderConfirmedScreen(orderId: orderId);
+        },
+      ),
+      GoRoute(
+        path: RoutePath.orderTrackingRoute,
+        builder: (context, state) {
+          final orderId = state.extra as String? ?? '';
+          return OrderTrackingScreen(orderId: orderId);
+        },
       ),
     ],
   );

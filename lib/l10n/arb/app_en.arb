@@ -100,6 +100,31 @@
   "@bySeller": {
     "placeholders": {
       "name": {
+
+  "chatbotTitle": "CreateHub AI",
+  "chatbotSubtitle": "Creative Shopping Assistant",
+  "chatbotWelcome": "Ahlan! Looking for art supplies, DIY tools, or handmade gifts? Let me help you find the right products!",
+  "chatbotHint": "Ask about products or gifts...",
+
+  "chatbotGiftSuggestion": "Gifts under EGP 500",
+  "chatbotArtSuggestion": "Art supplies for beginners",
+  "chatbotDiySuggestion": "DIY project supplies",
+  "chatbotHandmadeSuggestion": "Handmade gifts",
+  "chatbotBudgetSuggestion": "Budget-friendly products",
+
+  "chatbotError": "Something went wrong. Please try again.",
+  "chatbotSend": "Send message",
+  "chatbotTyping": "Assistant is typing",
+  "chatbotAddToCart": "Add to cart",
+  "chatbotOutOfStock": "Out of stock",
+  "chatbotArtSupplies": "Art Supplies",
+  "chatbotArtworks": "Artworks",
+  "chatbotDiyMakers": "DIY & Makers",
+  "chatbotHandmade": "Handmade & Gifts",
+  "chatbotPrice": "EGP {price}",
+  "@chatbotPrice": {
+    "placeholders": {
+      "price": {
         "type": "String"
       }
     }
@@ -161,4 +186,43 @@
   "addToFavorites": "Add to favorites",
   "favorites": "Favorites",
   "aiAssistant": "AI assistant"
+}
+
+  "favorites": "Favorites",
+  "allCategories": "All",
+  "artSupplies": "Art Supplies",
+  "artworks": "Artworks",
+  "emptyFavorites": "You haven't saved any products yet.",
+  "emptyFavoritesCategory": "No saved products in this category.",
+  "moveToCart": "Move to cart",
+  "outOfStock": "Out of stock",
+  "favoritesError": "Something went wrong. Please try again.",
+  "retry": "Retry",
+
+  "savedProducts": "{count} saved",
+  "@savedProducts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "productSeller": "By {seller}",
+  "@productSeller": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+
+  "productPrice": "EGP {price}",
+  "@productPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  }
 }

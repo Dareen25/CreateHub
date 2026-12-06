@@ -431,4 +431,107 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiAssistant => 'المساعد الذكي';
+  String get chatbotTitle => 'CreateHub AI';
+
+  @override
+  String get chatbotSubtitle => 'مساعدك للتسوق الإبداعي';
+
+  @override
+  String get chatbotWelcome =>
+      'أهلًا! هل تبحث عن أدوات الرسم أو مستلزمات المشاريع أو الهدايا اليدوية؟ دعني أساعدك في اختيار المنتجات المناسبة!';
+
+  @override
+  String get chatbotHint => 'اسأل عن المنتجات أو الهدايا...';
+
+  @override
+  String get chatbotGiftSuggestion => 'هدايا في حدود 500 جنيه';
+
+  @override
+  String get chatbotArtSuggestion => 'أدوات رسم للمبتدئين';
+
+  @override
+  String get chatbotDiySuggestion => 'أدوات للمشاريع اليدوية';
+
+  @override
+  String get chatbotHandmadeSuggestion => 'هدايا مصنوعة يدويًا';
+
+  @override
+  String get chatbotBudgetSuggestion => 'منتجات بأسعار مناسبة';
+
+  @override
+  String get chatbotError => 'حدث خطأ، يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get chatbotSend => 'إرسال الرسالة';
+
+  @override
+  String get chatbotTyping => 'المساعد يكتب';
+
+  @override
+  String get chatbotAddToCart => 'إضافة إلى السلة';
+
+  @override
+  String get chatbotOutOfStock => 'غير متوفر';
+
+  @override
+  String get chatbotArtSupplies => 'مستلزمات الفن';
+
+  @override
+  String get chatbotArtworks => 'أعمال فنية';
+
+  @override
+  String get chatbotDiyMakers => 'الأعمال اليدوية والمشاريع';
+
+  @override
+  String get chatbotHandmade => 'منتجات يدوية وهدايا';
+
+  @override
+  String chatbotPrice(String price) {
+    return '$price ج.م.';
+  }
+
+  @override
+  String get favorites => 'المفضلة';
+
+  @override
+  String get allCategories => 'الكل';
+
+  @override
+  String get artSupplies => 'مستلزمات الفن';
+
+  @override
+  String get artworks => 'أعمال فنية';
+
+  @override
+  String get emptyFavorites => 'لم تضف أي منتجات إلى المفضلة بعد.';
+
+  @override
+  String get emptyFavoritesCategory => 'لا توجد منتجات محفوظة في هذا التصنيف.';
+
+  @override
+  String get moveToCart => 'نقل إلى السلة';
+
+  @override
+  String get outOfStock => 'غير متوفر';
+
+  @override
+  String get favoritesError => 'حدث خطأ، يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String savedProducts(int count) {
+    return 'المحفوظة: $count';
+  }
+
+  @override
+  String productSeller(String seller) {
+    return 'بواسطة $seller';
+  }
+
+  @override
+  String productPrice(String price) {
+    return '$price ج.م.';
+  }
 }

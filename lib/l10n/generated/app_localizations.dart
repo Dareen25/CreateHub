@@ -895,6 +895,197 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AI assistant'**
   String get aiAssistant;
+  /// No description provided for @chatbotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'CreateHub AI'**
+  String get chatbotTitle;
+
+  /// No description provided for @chatbotSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Creative Shopping Assistant'**
+  String get chatbotSubtitle;
+
+  /// No description provided for @chatbotWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahlan! Looking for art supplies, DIY tools, or handmade gifts? Let me help you find the right products!'**
+  String get chatbotWelcome;
+
+  /// No description provided for @chatbotHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about products or gifts...'**
+  String get chatbotHint;
+
+  /// No description provided for @chatbotGiftSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Gifts under EGP 500'**
+  String get chatbotGiftSuggestion;
+
+  /// No description provided for @chatbotArtSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Art supplies for beginners'**
+  String get chatbotArtSuggestion;
+
+  /// No description provided for @chatbotDiySuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'DIY project supplies'**
+  String get chatbotDiySuggestion;
+
+  /// No description provided for @chatbotHandmadeSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Handmade gifts'**
+  String get chatbotHandmadeSuggestion;
+
+  /// No description provided for @chatbotBudgetSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget-friendly products'**
+  String get chatbotBudgetSuggestion;
+
+  /// No description provided for @chatbotError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get chatbotError;
+
+  /// No description provided for @chatbotSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get chatbotSend;
+
+  /// No description provided for @chatbotTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant is typing'**
+  String get chatbotTyping;
+
+  /// No description provided for @chatbotAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get chatbotAddToCart;
+
+  /// No description provided for @chatbotOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get chatbotOutOfStock;
+
+  /// No description provided for @chatbotArtSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Art Supplies'**
+  String get chatbotArtSupplies;
+
+  /// No description provided for @chatbotArtworks.
+  ///
+  /// In en, this message translates to:
+  /// **'Artworks'**
+  String get chatbotArtworks;
+
+  /// No description provided for @chatbotDiyMakers.
+  ///
+  /// In en, this message translates to:
+  /// **'DIY & Makers'**
+  String get chatbotDiyMakers;
+
+  /// No description provided for @chatbotHandmade.
+  ///
+  /// In en, this message translates to:
+  /// **'Handmade & Gifts'**
+  String get chatbotHandmade;
+
+  /// No description provided for @chatbotPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP {price}'**
+  String chatbotPrice(String price);
+
+  /// No description provided for @favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favorites;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allCategories;
+
+  /// No description provided for @artSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Art Supplies'**
+  String get artSupplies;
+
+  /// No description provided for @artworks.
+  ///
+  /// In en, this message translates to:
+  /// **'Artworks'**
+  String get artworks;
+
+  /// No description provided for @emptyFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t saved any products yet.'**
+  String get emptyFavorites;
+
+  /// No description provided for @emptyFavoritesCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved products in this category.'**
+  String get emptyFavoritesCategory;
+
+  /// No description provided for @moveToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to cart'**
+  String get moveToCart;
+
+  /// No description provided for @outOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get outOfStock;
+
+  /// No description provided for @favoritesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get favoritesError;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @savedProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} saved'**
+  String savedProducts(int count);
+
+  /// No description provided for @productSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'By {seller}'**
+  String productSeller(String seller);
+
+  /// No description provided for @productPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP {price}'**
+  String productPrice(String price);
 }
 
 class _AppLocalizationsDelegate
