@@ -291,4 +291,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String chatbotPrice(String price) {
     return '$price ج.م.';
   }
+
+  @override
+  String get favorites => 'المفضلة';
+
+  @override
+  String get allCategories => 'الكل';
+
+  @override
+  String get artSupplies => 'مستلزمات الفن';
+
+  @override
+  String get artworks => 'أعمال فنية';
+
+  @override
+  String get emptyFavorites => 'لم تضف أي منتجات إلى المفضلة بعد.';
+
+  @override
+  String get emptyFavoritesCategory => 'لا توجد منتجات محفوظة في هذا التصنيف.';
+
+  @override
+  String get moveToCart => 'نقل إلى السلة';
+
+  @override
+  String get outOfStock => 'غير متوفر';
+
+  @override
+  String get favoritesError => 'حدث خطأ، يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String savedProducts(int count) {
+    return 'المحفوظة: $count';
+  }
+
+  @override
+  String productSeller(String seller) {
+    return 'بواسطة $seller';
+  }
+
+  @override
+  String productPrice(String price) {
+    return '$price ج.م.';
+  }
 }

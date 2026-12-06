@@ -18,7 +18,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:createhub/features/chatbot/data/repositories/chatbot_repository.dart';
 import 'package:createhub/features/chatbot/presentation/cubit/chatbot_cubit.dart';
 import 'package:createhub/features/chatbot/presentation/view/chatbot_screen.dart';
-
+import 'package:createhub/features/favorites/presentation/view/favorites_screen.dart';
 
 abstract class AppRouter {
   static final GoRouter goRouter = GoRouter(
@@ -32,6 +32,8 @@ abstract class AppRouter {
         path: RoutePath.onBoardingRoute,
         builder: (context, state) => const OnboardingScreen(),
       ),
+
+      // Chatbot route
       GoRoute(
         path: RoutePath.chatbotRoute,
         builder: (context, state) {
@@ -45,6 +47,13 @@ abstract class AppRouter {
           );
         },
       ),
+
+      // Favorites route
+      GoRoute(
+        path: RoutePath.favoritesRoute,
+        builder: (context, state) => const FavoritesScreen(),
+      ),
+
       ShellRoute(
         builder: (context, state, child) => Scaffold(
           body: child,

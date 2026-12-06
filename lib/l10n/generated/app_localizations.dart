@@ -631,6 +631,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'EGP {price}'**
   String chatbotPrice(String price);
+
+  /// No description provided for @favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favorites;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allCategories;
+
+  /// No description provided for @artSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Art Supplies'**
+  String get artSupplies;
+
+  /// No description provided for @artworks.
+  ///
+  /// In en, this message translates to:
+  /// **'Artworks'**
+  String get artworks;
+
+  /// No description provided for @emptyFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t saved any products yet.'**
+  String get emptyFavorites;
+
+  /// No description provided for @emptyFavoritesCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved products in this category.'**
+  String get emptyFavoritesCategory;
+
+  /// No description provided for @moveToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to cart'**
+  String get moveToCart;
+
+  /// No description provided for @outOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get outOfStock;
+
+  /// No description provided for @favoritesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get favoritesError;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @savedProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} saved'**
+  String savedProducts(int count);
+
+  /// No description provided for @productSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'By {seller}'**
+  String productSeller(String seller);
+
+  /// No description provided for @productPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP {price}'**
+  String productPrice(String price);
 }
 
 class _AppLocalizationsDelegate

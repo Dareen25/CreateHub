@@ -293,4 +293,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String chatbotPrice(String price) {
     return 'EGP $price';
   }
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get allCategories => 'All';
+
+  @override
+  String get artSupplies => 'Art Supplies';
+
+  @override
+  String get artworks => 'Artworks';
+
+  @override
+  String get emptyFavorites => 'You haven\'t saved any products yet.';
+
+  @override
+  String get emptyFavoritesCategory => 'No saved products in this category.';
+
+  @override
+  String get moveToCart => 'Move to cart';
+
+  @override
+  String get outOfStock => 'Out of stock';
+
+  @override
+  String get favoritesError => 'Something went wrong. Please try again.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String savedProducts(int count) {
+    return '$count saved';
+  }
+
+  @override
+  String productSeller(String seller) {
+    return 'By $seller';
+  }
+
+  @override
+  String productPrice(String price) {
+    return 'EGP $price';
+  }
 }

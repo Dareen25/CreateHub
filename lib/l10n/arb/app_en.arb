@@ -98,5 +98,43 @@
         "type": "String"
       }
     }
+  },
+
+  "favorites": "Favorites",
+  "allCategories": "All",
+  "artSupplies": "Art Supplies",
+  "artworks": "Artworks",
+  "emptyFavorites": "You haven't saved any products yet.",
+  "emptyFavoritesCategory": "No saved products in this category.",
+  "moveToCart": "Move to cart",
+  "outOfStock": "Out of stock",
+  "favoritesError": "Something went wrong. Please try again.",
+  "retry": "Retry",
+
+  "savedProducts": "{count} saved",
+  "@savedProducts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "productSeller": "By {seller}",
+  "@productSeller": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+
+  "productPrice": "EGP {price}",
+  "@productPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
   }
 }
