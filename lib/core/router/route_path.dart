@@ -10,3 +10,6 @@ abstract class RoutePath {
   static const String orderConfirmedRoute = '/order-confirmed';
   static const String orderTrackingRoute = '/order-tracking';
 }
+  static const String chatbotRoute = '/chatbot';
+  static const String favoritesRoute = '/favorites';
+}
