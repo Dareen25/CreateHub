@@ -233,4 +233,194 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboarding2Description =>
       'Order original artworks directly from Egyptian studios or personalize gifts with custom colors, engraving, and notes.';
+
+  @override
+  String get myCart => 'My Cart';
+
+  @override
+  String cartItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clearCart => 'Clear cart';
+
+  @override
+  String get clearCartConfirmTitle => 'Clear cart?';
+
+  @override
+  String get clearCartConfirmMessage => 'Remove all items from your cart?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String bySeller(String seller) {
+    return 'by $seller';
+  }
+
+  @override
+  String get promoCodeHint => 'Enter promo code';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String get subtotal => 'Subtotal';
+
+  @override
+  String promoWithCode(String code) {
+    return 'Promo ($code)';
+  }
+
+  @override
+  String get deliveryCairo => 'Delivery (Cairo)';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get checkout => 'Checkout';
+
+  @override
+  String get emptyCartTitle => 'Your cart is empty';
+
+  @override
+  String get restoreSampleItems => 'Load sample items';
+
+  @override
+  String promoAppliedMessage(String code, int percent) {
+    return 'Promo code $code applied ($percent% off).';
+  }
+
+  @override
+  String get promoInvalidMessage => 'Invalid promo code.';
+
+  @override
+  String get promoClearedMessage => 'Promo code removed.';
+
+  @override
+  String get checkoutSuccessTitle => 'Order Ready!';
+
+  @override
+  String checkoutSuccessMessage(String total) {
+    return 'Your total is $total. Full checkout will be connected soon.';
+  }
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get currencyEgp => 'EGP';
+
+  @override
+  String get deliveryAddress => 'Delivery Address';
+
+  @override
+  String get governorate => 'Governorate';
+
+  @override
+  String get cityDistrict => 'City / District';
+
+  @override
+  String get cityDistrictHint => 'Maadi';
+
+  @override
+  String get streetBuilding => 'Street & Building';
+
+  @override
+  String get streetBuildingHint => '14 Road 9, Apt 6';
+
+  @override
+  String get egyptianPhone => 'Egyptian Phone';
+
+  @override
+  String get egyptianPhoneHint => '010 1234 5678';
+
+  @override
+  String get govCairo => 'Cairo';
+
+  @override
+  String get govGiza => 'Giza';
+
+  @override
+  String get govAlexandria => 'Alexandria';
+
+  @override
+  String get deliveryMethod => 'Delivery Method';
+
+  @override
+  String get standardDelivery => 'Standard';
+
+  @override
+  String get standardDeliverySubtitle => '2–3 business days';
+
+  @override
+  String get expressDelivery => 'Express';
+
+  @override
+  String get expressDeliverySubtitle => 'Next-day courier';
+
+  @override
+  String get paymentMethod => 'Payment Method';
+
+  @override
+  String get cashOnDelivery => 'Cash on Delivery';
+
+  @override
+  String get cashOnDeliverySubtitle => 'Pay at your doorstep';
+
+  @override
+  String get creditDebitCard => 'Credit / Debit Card';
+
+  @override
+  String get creditDebitCardSubtitle => 'Visa, Mastercard, Meeza';
+
+  @override
+  String get mobileWallet => 'Mobile Wallet';
+
+  @override
+  String get mobileWalletSubtitle => 'Vodafone Cash / InstaPay';
+
+  @override
+  String orderTotalWithCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return 'Order Total ($_temp0)';
+  }
+
+  @override
+  String get promoAppliedBadge => 'Promo applied';
+
+  @override
+  String placeOrderWithTotal(String total) {
+    return 'Place Order • $total';
+  }
+
+  @override
+  String get fieldRequired => 'This field is required.';
+
+  @override
+  String get phoneInvalid => 'Enter a valid 11-digit Egyptian phone number.';
+
+  @override
+  String get orderPlacedTitle => 'Order Placed!';
+
+  @override
+  String orderPlacedMessage(String total, String payment) {
+    return 'Your order ($total) has been placed with $payment.';
+  }
 }

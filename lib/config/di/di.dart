@@ -12,6 +12,7 @@ import '../../features/auth/domain/usecases/register_account.dart';
 import '../../features/auth/domain/usecases/send_password_reset.dart';
 import '../../features/auth/domain/usecases/sign_in.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
+import '../../features/cart/presentation/cubit/cart_cubit.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -38,5 +39,6 @@ Future<void> configureDependencies() {
       getIt<SendPasswordReset>(),
     ),
   );
+  getIt.registerLazySingleton(CartCubit.new);
   return Future.value();
 }

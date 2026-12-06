@@ -4,12 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:createhub/features/cart/presentation/view/cart_screen.dart';
+import 'package:createhub/features/checkout/presentation/view/checkout_screen.dart';
 import 'package:createhub/features/home/presentation/view/home_screen.dart';
 import 'package:createhub/features/profile/presentation/view/profile_screen.dart';
 import 'package:createhub/features/auth/presentation/pages/login_screen.dart';
 import 'package:createhub/features/auth/presentation/pages/register_screen.dart';
 import 'package:createhub/features/auth/presentation/pages/forgot_password_screen.dart';
-import 'package:createhub/core/shared_widgets/app_bottom_navigation_bar.dart';
+import 'package:createhub/core/shared_widgets/custom_buttom_navigation_bar.dart';
 
 import 'nav_helper.dart';
 import 'route_path.dart';
@@ -30,10 +31,9 @@ abstract class AppRouter {
       ShellRoute(
         builder: (context, state, child) => Scaffold(
           body: child,
-          bottomNavigationBar: AppBottomNavigationBar(
+          bottomNavigationBar: CustomBottomNavigationBar(
             currentIndex: NavHelper.getCurrentIndex(state.uri.path),
-            onDestinationSelected: (index) =>
-                NavHelper.onItemTapped(context, index),
+            onTap: (index) => NavHelper.onItemTapped(context, index),
           ),
         ),
         routes: [
@@ -50,6 +50,10 @@ abstract class AppRouter {
             builder: (context, state) => const ProfileScreen(),
           ),
         ],
+      ),
+      GoRoute(
+        path: RoutePath.checkoutRoute,
+        builder: (context, state) => const CheckoutScreen(),
       ),
       GoRoute(
         path: RoutePath.loginRoute,
