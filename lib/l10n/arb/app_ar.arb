@@ -70,6 +70,98 @@
   "onboarding1Description": "تصفّح ألوانًا مختارة بعناية ومجموعات أدوات الإلكترونيات ومنتجات يدوية فريدة من مبدعين في مختلف أنحاء مصر.",
   "onboarding2Title": "ادعم الفنانين المحليين وخصّص إبداعاتك بنفسك",
   "onboarding2Description": "اطلب أعمالًا فنية أصلية مباشرة من استوديوهات مصرية أو خصّص الهدايا بألوان ونقش وملاحظات من اختيارك.",
+  "gallery": "المعرض",
+  "artistsGallery": "معرض الفنانين",
+  "galleryHint": "ابحث عن أعمال فنية أو فنانين…",
+  "allLabel": "الكل",
+  "productsTitle": "المنتجات",
+  "noResults": "لا توجد نتائج",
+  "noResultsHint": "جرّب كلمة أخرى أو امسح عوامل التصفية.",
+  "retry": "حاول مرة أخرى",
+  "discoveryLoadError": "تعذّر تحميل المنتجات. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
+  "discoveryPermissionDenied": "لا يمكن قراءة المنتجات الآن. راجع قواعد الأمان في Firestore.",
+  "sortBy": "ترتيب حسب",
+  "sortFeatured": "المميز",
+  "sortPriceLow": "السعر: من الأقل للأعلى",
+  "sortPriceHigh": "السعر: من الأعلى للأقل",
+  "sortRating": "الأعلى تقييمًا",
+  "sortNameAz": "الاسم أ–ي",
+  "priceRange": "نطاق السعر",
+  "minPrice": "الأدنى",
+  "maxPrice": "الأقصى",
+  "inStockOnly": "المتوفر فقط",
+  "minRating": "أقل تقييم",
+  "anyRating": "أي تقييم",
+  "applyFilters": "تطبيق",
+  "resetFilters": "إعادة ضبط",
+  "currencyEgp": "ج.م",
+  "outOfStock": "غير متوفر",
+  "bySeller": "من {name}",
+  "@bySeller": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "byArtist": "بواسطة {name}",
+  "@byArtist": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsCount": "{count} منتج",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "artworkSize": "المقاس: {size}",
+  "@artworkSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "close": "إغلاق",
+  "subcategories": "الأقسام الفرعية",
+  "heroSubtitle": "خامات وأعمال فنية محلية من أنحاء مصر.",
+  "categoriesTitle": "الأقسام",
+  "featuredCreations": "إبداعات مختارة",
+  "artistsCardTitle": "الفنانون ومستلزمات الفن",
+  "artistsCardSubtitle": "ألوان وكانفاس ومعرض محلي",
+  "diyCardTitle": "اصنعها بنفسك",
+  "diyCardSubtitle": "أدوات وأطقم",
+  "handmadeCardTitle": "هدايا ومنتجات يدوية",
+  "handmadeCardSubtitle": "قطع مخصصة",
+  "navArtists": "الفنانون",
+  "navDiy": "اصنعها",
+  "navHandmade": "هاند ميد",
+  "artistsPageSubtitle": "ألوان احترافية وفُرش وأعمال فنية مصرية أصلية.",
+  "artistsSearchHint": "ابحث عن مستلزمات فنية أو فُرش أو ألوان…",
+  "artistsBrowse": "تصفّح المستلزمات",
+  "artistsGrid": "الأكثر طلبًا",
+  "diyPageSubtitle": "أدوات وخامات وأطقم لأفكارك.",
+  "diySearchHint": "ابحث عن أدوات أو أطقم أو خشب…",
+  "diyBrowse": "تسوّق حسب القسم",
+  "diyGrid": "أطقم وأدوات مميزة",
+  "handmadePageSubtitle": "قطع فريدة لك ولمن تحب.",
+  "handmadeSearchHint": "ابحث عن هدايا يدوية أو خزف…",
+  "handmadeBrowse": "استكشف الهدايا",
+  "handmadeGrid": "مختارات يدوية",
+  "tabArtSupplies": "مستلزمات الفن",
+  "gallerySubtitle": "اكتشف فنانين رائعين وادعم أعمالهم.",
+  "moreLabel": "المزيد",
+  "addToCartTooltip": "أضف إلى السلة",
+  "addToFavorites": "أضف إلى المفضلة",
+  "favorites": "المفضلة",
+  "aiAssistant": "المساعد الذكي"
+}
 
   "chatbotTitle": "CreateHub AI",
   "chatbotSubtitle": "مساعدك للتسوق الإبداعي",

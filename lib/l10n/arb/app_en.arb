@@ -70,6 +70,36 @@
   "onboarding1Description": "Browse curated pigments, electronics maker kits, and one-of-a-kind crafts from creators across Egypt.",
   "onboarding2Title": "Support Local Artists & Customize Your Own Creations",
   "onboarding2Description": "Order original artworks directly from Egyptian studios or personalize gifts with custom colors, engraving, and notes.",
+  "gallery": "Gallery",
+  "artistsGallery": "Artists’ Gallery",
+  "galleryHint": "Search artworks or artists…",
+  "allLabel": "All",
+  "productsTitle": "Products",
+  "noResults": "Nothing found",
+  "noResultsHint": "Try another keyword or clear the filters.",
+  "retry": "Try again",
+  "discoveryLoadError": "We couldn’t load the catalog. Check your connection and try again.",
+  "discoveryPermissionDenied": "The catalog can’t be read yet. Check the Firestore security rules.",
+  "sortBy": "Sort by",
+  "sortFeatured": "Featured",
+  "sortPriceLow": "Price: low to high",
+  "sortPriceHigh": "Price: high to low",
+  "sortRating": "Top rated",
+  "sortNameAz": "Name A–Z",
+  "priceRange": "Price range",
+  "minPrice": "Min",
+  "maxPrice": "Max",
+  "inStockOnly": "In stock only",
+  "minRating": "Minimum rating",
+  "anyRating": "Any",
+  "applyFilters": "Apply",
+  "resetFilters": "Reset",
+  "currencyEgp": "EGP",
+  "outOfStock": "Out of stock",
+  "bySeller": "By {name}",
+  "@bySeller": {
+    "placeholders": {
+      "name": {
 
   "chatbotTitle": "CreateHub AI",
   "chatbotSubtitle": "Creative Shopping Assistant",
@@ -99,6 +129,64 @@
       }
     }
   },
+  "byArtist": "By {name}",
+  "@byArtist": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsCount": "{count} items",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "artworkSize": "Size: {size}",
+  "@artworkSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "close": "Close",
+  "subcategories": "Subcategories",
+  "heroSubtitle": "Curated supplies & local art across Egypt.",
+  "categoriesTitle": "Categories",
+  "featuredCreations": "Featured Creations",
+  "artistsCardTitle": "Artists & Art Supplies",
+  "artistsCardSubtitle": "Paints, Canvases & Local Gallery",
+  "diyCardTitle": "DIY & Makers",
+  "diyCardSubtitle": "Tools & Kits",
+  "handmadeCardTitle": "Handmade & Gifts",
+  "handmadeCardSubtitle": "Custom Pieces",
+  "navArtists": "Artists",
+  "navDiy": "DIY",
+  "navHandmade": "Handmade",
+  "artistsPageSubtitle": "Studio-grade pigments, brushes, and original Egyptian artworks.",
+  "artistsSearchHint": "Search art supplies, brushes, paints…",
+  "artistsBrowse": "Browse Supplies",
+  "artistsGrid": "Popular Supplies",
+  "diyPageSubtitle": "Tools, materials and kits for your ideas.",
+  "diySearchHint": "Search tools, DIY kits, wood…",
+  "diyBrowse": "Shop by Category",
+  "diyGrid": "Featured Kits & Tools",
+  "handmadePageSubtitle": "Unique pieces for you and your loved ones.",
+  "handmadeSearchHint": "Search handmade gifts, ceramics…",
+  "handmadeBrowse": "Explore Gifts",
+  "handmadeGrid": "Curated Handmade",
+  "tabArtSupplies": "Art Supplies",
+  "gallerySubtitle": "Discover and support amazing artists.",
+  "moreLabel": "More",
+  "addToCartTooltip": "Add to cart",
+  "addToFavorites": "Add to favorites",
+  "favorites": "Favorites",
+  "aiAssistant": "AI assistant"
+}
 
   "favorites": "Favorites",
   "allCategories": "All",
