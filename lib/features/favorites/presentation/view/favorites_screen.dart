@@ -18,12 +18,15 @@ class FavoritesScreen extends StatefulWidget {
 
 class _FavoritesScreenState extends State<FavoritesScreen> {
   String? selectedCategory;
+
   String getCategory(Product product) {
     switch (product.categoryId) {
       case 'artists_art':
       case 'art_supplies_tools':
         return 'artSupplies';
 
+      // Support artworks from the artworks collection.
+      case 'artworks':
       case 'paintings':
       case 'digital_art':
       case 'sketches':
@@ -58,9 +61,13 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       builder: (context, state) {
         final allFavorites = state.data ?? [];
         List<Product> favorites = allFavorites;
+
         if (selectedCategory != null) {
           favorites = allFavorites
-              .where((product) => getCategory(product) == selectedCategory)
+              .where(
+                (product) =>
+                    getCategory(product) == selectedCategory,
+              )
               .toList();
         }
 
@@ -146,7 +153,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                       onPressed: state.isLoading == true
                           ? null
                           : () {
-                              context.read<FavoritesCubit>().getFavorites();
+                              context
+                                  .read<FavoritesCubit>()
+                                  .getFavorites();
                             },
                       child: Text(l10n.retry),
                     ),
@@ -166,7 +175,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                               ),
                       )
                     : ListView.builder(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                        ),
                         itemCount: favorites.length,
                         itemBuilder: (context, index) {
                           final product = favorites[index];
@@ -215,7 +226,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         labelStyle: TextStyle(
           fontFamily: FontConstants.balooThambi2,
           fontSize: FontSize.s12,
-          color: isSelected ? colors.onPrimary : colors.onSurface,
+          color: isSelected
+              ? colors.onPrimary
+              : colors.onSurface,
         ),
         visualDensity: VisualDensity.compact,
       ),

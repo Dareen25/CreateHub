@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../favorites/presentation/cubit/favorites_cubit.dart';
 import '../../data/discovery_models.dart';
 import 'catalog_image.dart';
 import 'mini_buttons.dart';
@@ -26,6 +28,15 @@ class ArtworkCard extends StatelessWidget {
     final theme = Theme.of(context);
     final lang = Localizations.localeOf(context).languageCode;
 
+    // Create a unique favorites ID for artworks.
+    final favoriteId = 'artwork:${artwork.id}';
+
+    // Watch favorites state.
+    final favoritesCubit = context.watch<FavoritesCubit?>();
+
+    final isFavorite =
+        favoritesCubit?.isFavorite(favoriteId) ?? false;
+
     return Material(
       color: cardColor(context),
       borderRadius: BorderRadius.circular(22),
@@ -47,10 +58,20 @@ class ArtworkCard extends StatelessWidget {
                         url: artwork.imageUrl,
                         icon: Icons.brush_outlined,
                       ),
+
+                      // Connect artwork to favorites.
                       PositionedDirectional(
                         top: 8,
                         end: 8,
-                        child: FavoriteButton(onPressed: onFavorite),
+                        child: FavoriteButton(
+                          selected: isFavorite,
+                          onPressed: onFavorite ??
+                              () {
+                                favoritesCubit?.toggleFavorite(
+                                  favoriteId,
+                                );
+                              },
+                        ),
                       ),
                     ],
                   ),
@@ -67,7 +88,9 @@ class ArtworkCard extends StatelessWidget {
               ),
               if (artwork.artistName.isNotEmpty)
                 Text(
-                  AppLocalizations.of(context)!.byArtist(artwork.artistName),
+                  AppLocalizations.of(context)!.byArtist(
+                    artwork.artistName,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodySmall?.copyWith(
@@ -78,7 +101,9 @@ class ArtworkCard extends StatelessWidget {
               const SizedBox(height: 6),
               Row(
                 children: [
-                  Expanded(child: PriceText(price: artwork.price)),
+                  Expanded(
+                    child: PriceText(price: artwork.price),
+                  ),
                   AddButton(onPressed: onAddToCart),
                 ],
               ),
