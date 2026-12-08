@@ -1,44 +1,76 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:createhub/features/discovery/data/discovery_models.dart';
 
-// This repository handles favorites in Firestore.
-//steps:
-// 1. Get the favorites collection for the current user.
-// 2. Get favorite products from Firestore.
-// 3. Add a product to favorites using its ID.
-// 4. Remove a product from favorites using its ID.
-
 class FavoritesRepository {
   final FirebaseFirestore firestore;
   final String userId;
 
-  FavoritesRepository({required this.firestore, required this.userId});
+  FavoritesRepository({
+    required this.firestore,
+    required this.userId,
+  });
 
-  // Get the favorites collection for the current user.
+  // Get favorites for the current user.
   CollectionReference<Map<String, dynamic>> get favoritesCollection =>
       firestore.collection('users').doc(userId).collection('favorites');
 
-  // Get favorite products from Firestore
-  //get snapshot from database
-  //get document for each snapshot
-  //check if document exists
-  //if exists, create product from document data
-  //check if product is visible
-  //if visible, add product to list
+  // Get favorite products and artworks.
   Future<List<Product>> getFavorites() async {
     final snapshot = await favoritesCollection.get();
+
     List<Product> products = [];
+
     for (var doc in snapshot.docs) {
-      final productDoc = await firestore
-          .collection('products')
-          .doc(doc.id)
-          .get();
+      if (doc.id.startsWith('artwork:')) {
+        // Get artwork ID.
+        final artworkId = doc.id.substring('artwork:'.length);
 
-      if (productDoc.exists) {
-        final product = Product.fromMap(productDoc.id, productDoc.data()!);
+        final artworkDoc = await firestore
+            .collection('artworks')
+            .doc(artworkId)
+            .get();
 
-        if (product.isVisible) {
-          products.add(product);
+        if (artworkDoc.exists) {
+          final artwork = Artwork.fromMap(
+            artworkDoc.id,
+            artworkDoc.data()!,
+          );
+
+          if (artwork.isActive) {
+            // Convert artwork for display in the favorites screen.
+            products.add(
+              Product(
+                id: doc.id,
+                name: artwork.title,
+                description: artwork.description,
+                price: artwork.price,
+                sellerId: artwork.artistId,
+                sellerName: artwork.artistName,
+                categoryId: 'artworks',
+                imageUrls: [
+                  if (artwork.imageUrl != null)
+                    artwork.imageUrl!,
+                ],
+              ),
+            );
+          }
+        }
+      } else {
+        // Get regular product.
+        final productDoc = await firestore
+            .collection('products')
+            .doc(doc.id)
+            .get();
+
+        if (productDoc.exists) {
+          final product = Product.fromMap(
+            productDoc.id,
+            productDoc.data()!,
+          );
+
+          if (product.isVisible) {
+            products.add(product);
+          }
         }
       }
     }
@@ -46,12 +78,21 @@ class FavoritesRepository {
     return products;
   }
 
-  // Add a product to favorites using its ID.
+  // Add a product or artwork to favorites.
   Future<void> addFavorite(String productId) async {
-    await favoritesCollection.doc(productId).set({'productId': productId});
+    if (productId.startsWith('artwork:')) {
+      await favoritesCollection.doc(productId).set({
+        'artworkId': productId.substring('artwork:'.length),
+        'type': 'artwork',
+      });
+    } else {
+      await favoritesCollection.doc(productId).set({
+        'productId': productId,
+      });
+    }
   }
 
-  // Remove a product from favorites using its ID.
+  // Remove a product or artwork from favorites.
   Future<void> removeFavorite(String productId) async {
     await favoritesCollection.doc(productId).delete();
   }

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/constants/color_manager.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../favorites/presentation/cubit/favorites_cubit.dart';
 import '../../data/discovery_models.dart';
 import 'catalog_image.dart';
 import 'mini_buttons.dart';
@@ -28,6 +30,11 @@ class ProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final lang = Localizations.localeOf(context).languageCode;
+
+    // Watch favorites state to update the heart icon.
+    final favoritesCubit = context.watch<FavoritesCubit?>();
+    final isFavorite =
+        favoritesCubit?.isFavorite(product.id) ?? false;
 
     return Material(
       color: cardColor(context),
@@ -69,10 +76,18 @@ class ProductCard extends StatelessWidget {
                             ),
                           ),
                         ),
+
+                      // Connect the heart button to FavoritesCubit.
                       PositionedDirectional(
                         top: 8,
                         end: 8,
-                        child: FavoriteButton(onPressed: onFavorite),
+                        child: FavoriteButton(
+                          selected: isFavorite,
+                          onPressed: onFavorite ??
+                              () {
+                                favoritesCubit?.toggleFavorite(product.id);
+                              },
+                        ),
                       ),
                     ],
                   ),

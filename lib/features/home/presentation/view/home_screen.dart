@@ -50,6 +50,19 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       bottomNavigationBar: const SectionNavBar(),
+
+      // AI chatbot floating action button.
+      floatingActionButton: FloatingActionButton(
+        heroTag: 'chatbot_fab',
+        onPressed: () => context.push(RoutePath.chatbotRoute),
+        tooltip: l10n.aiAssistant,
+        backgroundColor: accentColor(context),
+        foregroundColor: onAccentColor(context),
+        shape: const CircleBorder(),
+        child: const Icon(Icons.smart_toy_outlined, size: 30),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+
       body: SafeArea(
         bottom: false,
         child: BlocBuilder<DiscoveryCubit, DiscoveryState>(
@@ -179,6 +192,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ];
     }
+
     if (state.status == DiscoveryStatus.failure && !state.hasData) {
       return [
         SliverToBoxAdapter(
@@ -196,6 +210,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ];
     }
+
     if (featured.isEmpty) {
       return [
         SliverToBoxAdapter(
@@ -209,6 +224,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ];
     }
+
     return [
       SliverPadding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -272,24 +288,29 @@ class _TopBar extends StatelessWidget {
         CircleIconButton(
           icon: Icons.favorite_border_rounded,
           tooltip: l10n.favorites,
-          onPressed: () {},
+          onPressed: () => context.push(RoutePath.favoritesRoute),
           size: 36,
         ),
         const SizedBox(width: 6),
+        // Open the AI chatbot screen.
         CircleIconButton(
           icon: Icons.auto_awesome_outlined,
           tooltip: l10n.aiAssistant,
-          onPressed: () {},
+          onPressed: () => context.push(RoutePath.chatbotRoute),
           size: 36,
         ),
+
         const SizedBox(width: 6),
+
         CircleIconButton(
           icon: Icons.notifications_none_rounded,
           tooltip: l10n.notifications,
           onPressed: () {},
           size: 36,
         ),
+
         const SizedBox(width: 6),
+
         CircleIconButton(
           icon: Icons.shopping_cart_outlined,
           tooltip: l10n.cart,
@@ -310,6 +331,7 @@ class _Hero extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(22),

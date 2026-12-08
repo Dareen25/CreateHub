@@ -884,17 +884,12 @@ abstract class AppLocalizations {
   /// **'Add to favorites'**
   String get addToFavorites;
 
-  /// No description provided for @favorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorites'**
-  String get favorites;
-
   /// No description provided for @aiAssistant.
   ///
   /// In en, this message translates to:
   /// **'AI assistant'**
   String get aiAssistant;
+
   /// No description provided for @chatbotTitle.
   ///
   /// In en, this message translates to:
@@ -1051,23 +1046,11 @@ abstract class AppLocalizations {
   /// **'Move to cart'**
   String get moveToCart;
 
-  /// No description provided for @outOfStock.
-  ///
-  /// In en, this message translates to:
-  /// **'Out of stock'**
-  String get outOfStock;
-
   /// No description provided for @favoritesError.
   ///
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get favoritesError;
-
-  /// No description provided for @retry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get retry;
 
   /// No description provided for @savedProducts.
   ///

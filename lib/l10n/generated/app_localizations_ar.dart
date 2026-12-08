@@ -427,10 +427,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addToFavorites => 'أضف إلى المفضلة';
 
   @override
-  String get favorites => 'المفضلة';
+  String get aiAssistant => 'المساعد الذكي';
 
   @override
-  String get aiAssistant => 'المساعد الذكي';
   String get chatbotTitle => 'CreateHub AI';
 
   @override
@@ -512,13 +511,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moveToCart => 'نقل إلى السلة';
 
   @override
-  String get outOfStock => 'غير متوفر';
-
-  @override
   String get favoritesError => 'حدث خطأ، يرجى المحاولة مرة أخرى.';
-
-  @override
-  String get retry => 'إعادة المحاولة';
 
   @override
   String savedProducts(int count) {
