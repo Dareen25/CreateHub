@@ -70,6 +70,24 @@
   "onboarding1Description": "Browse curated pigments, electronics maker kits, and one-of-a-kind crafts from creators across Egypt.",
   "onboarding2Title": "Support Local Artists & Customize Your Own Creations",
   "onboarding2Description": "Order original artworks directly from Egyptian studios or personalize gifts with custom colors, engraving, and notes.",
+  "myCart": "My Cart",
+  "cartItemsCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@cartItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clearCart": "Clear cart",
+  "clearCartConfirmTitle": "Clear cart?",
+  "clearCartConfirmMessage": "Remove all items from your cart?",
+  "cancel": "Cancel",
+  "clear": "Clear",
+  "bySeller": "by {seller}",
+  "@bySeller": {
+    "placeholders": {
+      "seller": {
   "gallery": "Gallery",
   "artistsGallery": "Artists’ Gallery",
   "galleryHint": "Search artworks or artists…",
@@ -112,6 +130,40 @@
       }
     }
   },
+  "promoCodeHint": "Enter promo code",
+  "apply": "Apply",
+  "subtotal": "Subtotal",
+  "promoWithCode": "Promo ({code})",
+  "@promoWithCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryCairo": "Delivery (Cairo)",
+  "total": "Total",
+  "checkout": "Checkout",
+  "emptyCartTitle": "Your cart is empty",
+  "restoreSampleItems": "Load sample items",
+  "promoAppliedMessage": "Promo code {code} applied ({percent}% off).",
+  "@promoAppliedMessage": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "promoInvalidMessage": "Invalid promo code.",
+  "promoClearedMessage": "Promo code removed.",
+  "checkoutSuccessTitle": "Order Ready!",
+  "checkoutSuccessMessage": "Your total is {total}. Full checkout will be connected soon.",
+  "@checkoutSuccessMessage": {
+    "placeholders": {
+      "total": {
   "itemsCount": "{count} items",
   "@itemsCount": {
     "placeholders": {
@@ -187,6 +239,33 @@
       }
     }
   },
+  "ok": "OK",
+  "currencyEgp": "EGP",
+  "deliveryAddress": "Delivery Address",
+  "governorate": "Governorate",
+  "cityDistrict": "City / District",
+  "cityDistrictHint": "Maadi",
+  "streetBuilding": "Street & Building",
+  "streetBuildingHint": "14 Road 9, Apt 6",
+  "egyptianPhone": "Egyptian Phone",
+  "egyptianPhoneHint": "010 1234 5678",
+  "govCairo": "Cairo",
+  "govGiza": "Giza",
+  "govAlexandria": "Alexandria",
+  "deliveryMethod": "Delivery Method",
+  "standardDelivery": "Standard",
+  "standardDeliverySubtitle": "2–3 business days",
+  "expressDelivery": "Express",
+  "expressDeliverySubtitle": "Next-day courier",
+  "paymentMethod": "Payment Method",
+  "cashOnDelivery": "Cash on Delivery",
+  "cashOnDeliverySubtitle": "Pay at your doorstep",
+  "creditDebitCard": "Credit / Debit Card",
+  "creditDebitCardSubtitle": "Visa, Mastercard, Meeza",
+  "mobileWallet": "Mobile Wallet",
+  "mobileWalletSubtitle": "Vodafone Cash / InstaPay",
+  "orderTotalWithCount": "Order Total ({count, plural, =1{1 item} other{{count} items}})",
+  "@orderTotalWithCount": {
 
   "favorites": "Favorites",
   "allCategories": "All",
@@ -204,6 +283,11 @@
       }
     }
   },
+  "promoAppliedBadge": "Promo applied",
+  "placeOrderWithTotal": "Place Order • {total}",
+  "@placeOrderWithTotal": {
+    "placeholders": {
+      "total": {
   "productSeller": "By {seller}",
   "@productSeller": {
     "placeholders": {
@@ -212,6 +296,16 @@
       }
     }
   },
+  "fieldRequired": "This field is required.",
+  "phoneInvalid": "Enter a valid 11-digit Egyptian phone number.",
+  "orderPlacedTitle": "Order Placed!",
+  "orderPlacedMessage": "Your order ({total}) has been placed with {payment}.",
+  "@orderPlacedMessage": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "payment": {
   "productPrice": "EGP {price}",
   "@productPrice": {
     "placeholders": {
