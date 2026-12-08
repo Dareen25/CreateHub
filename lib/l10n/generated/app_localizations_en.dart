@@ -318,6 +318,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ok => 'OK';
+  String get gallery => 'Gallery';
+
+  @override
+  String get artistsGallery => 'Artists’ Gallery';
+
+  @override
+  String get galleryHint => 'Search artworks or artists…';
+
+  @override
+  String get allLabel => 'All';
+
+  @override
+  String get productsTitle => 'Products';
+
+  @override
+  String get noResults => 'Nothing found';
+
+  @override
+  String get noResultsHint => 'Try another keyword or clear the filters.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get discoveryLoadError =>
+      'We couldn’t load the catalog. Check your connection and try again.';
+
+  @override
+  String get discoveryPermissionDenied =>
+      'The catalog can’t be read yet. Check the Firestore security rules.';
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String get sortFeatured => 'Featured';
+
+  @override
+  String get sortPriceLow => 'Price: low to high';
+
+  @override
+  String get sortPriceHigh => 'Price: high to low';
+
+  @override
+  String get sortRating => 'Top rated';
+
+  @override
+  String get sortNameAz => 'Name A–Z';
+
+  @override
+  String get priceRange => 'Price range';
+
+  @override
+  String get minPrice => 'Min';
+
+  @override
+  String get maxPrice => 'Max';
+
+  @override
+  String get inStockOnly => 'In stock only';
+
+  @override
+  String get minRating => 'Minimum rating';
+
+  @override
+  String get anyRating => 'Any';
+
+  @override
+  String get applyFilters => 'Apply';
+
+  @override
+  String get resetFilters => 'Reset';
 
   @override
   String get currencyEgp => 'EGP';
@@ -422,5 +494,222 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String orderPlacedMessage(String total, String payment) {
     return 'Your order ($total) has been placed with $payment.';
+  String get outOfStock => 'Out of stock';
+
+  @override
+  String bySeller(String name) {
+    return 'By $name';
+  }
+
+  @override
+  String byArtist(String name) {
+    return 'By $name';
+  }
+
+  @override
+  String itemsCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String artworkSize(String size) {
+    return 'Size: $size';
+  }
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get subcategories => 'Subcategories';
+
+  @override
+  String get heroSubtitle => 'Curated supplies & local art across Egypt.';
+
+  @override
+  String get categoriesTitle => 'Categories';
+
+  @override
+  String get featuredCreations => 'Featured Creations';
+
+  @override
+  String get artistsCardTitle => 'Artists & Art Supplies';
+
+  @override
+  String get artistsCardSubtitle => 'Paints, Canvases & Local Gallery';
+
+  @override
+  String get diyCardTitle => 'DIY & Makers';
+
+  @override
+  String get diyCardSubtitle => 'Tools & Kits';
+
+  @override
+  String get handmadeCardTitle => 'Handmade & Gifts';
+
+  @override
+  String get handmadeCardSubtitle => 'Custom Pieces';
+
+  @override
+  String get navArtists => 'Artists';
+
+  @override
+  String get navDiy => 'DIY';
+
+  @override
+  String get navHandmade => 'Handmade';
+
+  @override
+  String get artistsPageSubtitle =>
+      'Studio-grade pigments, brushes, and original Egyptian artworks.';
+
+  @override
+  String get artistsSearchHint => 'Search art supplies, brushes, paints…';
+
+  @override
+  String get artistsBrowse => 'Browse Supplies';
+
+  @override
+  String get artistsGrid => 'Popular Supplies';
+
+  @override
+  String get diyPageSubtitle => 'Tools, materials and kits for your ideas.';
+
+  @override
+  String get diySearchHint => 'Search tools, DIY kits, wood…';
+
+  @override
+  String get diyBrowse => 'Shop by Category';
+
+  @override
+  String get diyGrid => 'Featured Kits & Tools';
+
+  @override
+  String get handmadePageSubtitle =>
+      'Unique pieces for you and your loved ones.';
+
+  @override
+  String get handmadeSearchHint => 'Search handmade gifts, ceramics…';
+
+  @override
+  String get handmadeBrowse => 'Explore Gifts';
+
+  @override
+  String get handmadeGrid => 'Curated Handmade';
+
+  @override
+  String get tabArtSupplies => 'Art Supplies';
+
+  @override
+  String get gallerySubtitle => 'Discover and support amazing artists.';
+
+  @override
+  String get moreLabel => 'More';
+
+  @override
+  String get addToCartTooltip => 'Add to cart';
+
+  @override
+  String get addToFavorites => 'Add to favorites';
+
+  @override
+  String get aiAssistant => 'AI assistant';
+
+  @override
+  String get chatbotTitle => 'CreateHub AI';
+
+  @override
+  String get chatbotSubtitle => 'Creative Shopping Assistant';
+
+  @override
+  String get chatbotWelcome =>
+      'Ahlan! Looking for art supplies, DIY tools, or handmade gifts? Let me help you find the right products!';
+
+  @override
+  String get chatbotHint => 'Ask about products or gifts...';
+
+  @override
+  String get chatbotGiftSuggestion => 'Gifts under EGP 500';
+
+  @override
+  String get chatbotArtSuggestion => 'Art supplies for beginners';
+
+  @override
+  String get chatbotDiySuggestion => 'DIY project supplies';
+
+  @override
+  String get chatbotHandmadeSuggestion => 'Handmade gifts';
+
+  @override
+  String get chatbotBudgetSuggestion => 'Budget-friendly products';
+
+  @override
+  String get chatbotError => 'Something went wrong. Please try again.';
+
+  @override
+  String get chatbotSend => 'Send message';
+
+  @override
+  String get chatbotTyping => 'Assistant is typing';
+
+  @override
+  String get chatbotAddToCart => 'Add to cart';
+
+  @override
+  String get chatbotOutOfStock => 'Out of stock';
+
+  @override
+  String get chatbotArtSupplies => 'Art Supplies';
+
+  @override
+  String get chatbotArtworks => 'Artworks';
+
+  @override
+  String get chatbotDiyMakers => 'DIY & Makers';
+
+  @override
+  String get chatbotHandmade => 'Handmade & Gifts';
+
+  @override
+  String chatbotPrice(String price) {
+    return 'EGP $price';
+  }
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get allCategories => 'All';
+
+  @override
+  String get artSupplies => 'Art Supplies';
+
+  @override
+  String get artworks => 'Artworks';
+
+  @override
+  String get emptyFavorites => 'You haven\'t saved any products yet.';
+
+  @override
+  String get emptyFavoritesCategory => 'No saved products in this category.';
+
+  @override
+  String get moveToCart => 'Move to cart';
+
+  @override
+  String get favoritesError => 'Something went wrong. Please try again.';
+
+  @override
+  String savedProducts(int count) {
+    return '$count saved';
+  }
+
+  @override
+  String productSeller(String seller) {
+    return 'By $seller';
+  }
+
+  @override
+  String productPrice(String price) {
+    return 'EGP $price';
   }
 }
