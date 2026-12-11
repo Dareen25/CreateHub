@@ -1,3 +1,4 @@
+
 class ChatbotProduct {
   final String id;
   final String nameEn;
@@ -65,6 +66,30 @@ class ChatbotProduct {
       rating: (data['ratingAvg'] ?? 0).toDouble(),
       stock: (data['stock'] ?? 0).toInt(),
       imageUrl: imageUrl,
+    );
+  }
+
+  //convert artwork data to the same model because artworks have different fields
+  factory ChatbotProduct.fromArtwork(
+    String id,
+    Map<String, dynamic> data,
+  ) {
+    data = data.map(
+      (key, value) => MapEntry(key.trim(), value),
+    );
+
+    return ChatbotProduct(
+      id: 'artwork:$id',
+      nameEn: (data['titleEn'] ?? '').toString().trim(),
+      nameAr: (data['titleAr'] ?? '').toString().trim(),
+      categoryId: (data['type'] ?? '').toString().trim(),
+      description: (data['description'] ?? '').toString().trim(),
+      price: (data['price'] ?? 0).toDouble(),
+      rating: 0,
+
+      //artworks don't have a stock field, so we treat active artworks as available
+      stock: 1,
+      imageUrl: (data['imageUrl'] ?? '').toString().trim(),
     );
   }
 }

@@ -7,7 +7,6 @@ import 'package:createhub/features/cart/presentation/cart_actions.dart';
 import 'package:createhub/features/chatbot/models/chatbot_product.dart';
 import 'package:createhub/l10n/generated/app_localizations.dart';
 
-// We need to connect the add button to the cart
 //this widget displays a recommended product with its image, name, price, rating, and an add button
 //steps:
 //1. display the product image, name, price, and rating
@@ -18,11 +17,7 @@ import 'package:createhub/l10n/generated/app_localizations.dart';
 //6. use the app theme colors for the text and background
 
 class RecommendedProductCard extends StatelessWidget {
-  const RecommendedProductCard({
-    super.key,
-    required this.product,
-    this.onAdd,
-  });
+  const RecommendedProductCard({super.key, required this.product, this.onAdd});
 
   final ChatbotProduct product;
 
@@ -37,6 +32,7 @@ class RecommendedProductCard extends StatelessWidget {
 
     final locale = Localizations.localeOf(context);
     final isArabic = locale.languageCode == 'ar';
+    final isArtwork = product.id.startsWith('artwork:');
 
     // display the product name based on the app language
     final productName = isArabic && product.nameAr.isNotEmpty
@@ -52,9 +48,7 @@ class RecommendedProductCard extends StatelessWidget {
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: isDark
-            ? AppColors.neutral800
-            : AppColors.cream,
+        color: isDark ? AppColors.neutral800 : AppColors.cream,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
@@ -80,7 +74,6 @@ class RecommendedProductCard extends StatelessWidget {
           const SizedBox(width: 8),
 
           // how to display the product name, category, rating, and price in a column
-
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,7 +89,9 @@ class RecommendedProductCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '${getCategory(l10n)} • ★ ${product.rating.toStringAsFixed(1)}',
+                  isArtwork
+                      ? getCategory(l10n)
+                      : '${getCategory(l10n)} • ★ ${product.rating.toStringAsFixed(1)}',
                   style: getRegularStyle(
                     fontFamily: FontConstants.balooThambi2,
                     color: colors.onSurfaceVariant,
@@ -142,16 +137,16 @@ class RecommendedProductCard extends StatelessWidget {
 
   // Translate the product category
   String getCategory(AppLocalizations l10n) {
-    switch (product.categoryId) {
+    switch (product.categoryId.trim().toLowerCase().replaceAll(' ', '_')) {
       case 'artists_art':
       case 'art_supplies_tools':
         return l10n.chatbotArtSupplies;
 
       case 'paintings':
       case 'digital_art':
+      case 'digital':
       case 'sketches':
         return l10n.chatbotArtworks;
-
       case 'diy_makers':
       case 'arduino_kits':
       case 'electronics':

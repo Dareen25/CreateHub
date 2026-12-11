@@ -70,7 +70,10 @@ bool addChatbotProductToCart(BuildContext context, ChatbotProduct product) {
       seller: 'CreateHub',
       price: product.price,
       imageUrl: product.imageUrl.isEmpty ? null : product.imageUrl,
-      itemType: 'product',
+      //this is a workaround to differentiate between products and artworks in the cart, since both are stored as CartItem.
+      // The prefix 'artwork:' is used for artworks,
+      // while products have no prefix. This allows us to identify the type of item when displaying the cart or processing orders.
+      itemType: product.id.startsWith('artwork:') ? 'artwork' : 'product',
       stock: product.stock,
     ),
   );
