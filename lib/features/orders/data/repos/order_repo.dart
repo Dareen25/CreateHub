@@ -18,6 +18,8 @@ class OrderRepo {
     required String paymentMethod,
     required double totalAmount,
     required List<OrderItemModel> items,
+    int deliveryStartDays = 3,
+    int deliveryEndDays = 4,
   }) async {
     final docRef = _ordersCollection.doc();
     final now = DateTime.now();
@@ -31,14 +33,11 @@ class OrderRepo {
       destination: destination,
       paymentMethod: paymentMethod,
       totalAmount: totalAmount,
-      status: 'crafting',
+      status: 'placed',
       createdAt: now,
-      estimatedDeliveryStart: now.add(const Duration(days: 3)),
-      estimatedDeliveryEnd: now.add(const Duration(days: 4)),
-      statusTimestamps: {
-        'placed': now,
-        'confirmed': now.add(const Duration(minutes: 15)),
-      },
+      estimatedDeliveryStart: now.add(Duration(days: deliveryStartDays)),
+      estimatedDeliveryEnd: now.add(Duration(days: deliveryEndDays)),
+      statusTimestamps: {'placed': now},
       items: items,
     );
 

@@ -70,6 +70,39 @@
   "onboarding1Description": "تصفّح ألوانًا مختارة بعناية ومجموعات أدوات الإلكترونيات ومنتجات يدوية فريدة من مبدعين في مختلف أنحاء مصر.",
   "onboarding2Title": "ادعم الفنانين المحليين وخصّص إبداعاتك بنفسك",
   "onboarding2Description": "اطلب أعمالًا فنية أصلية مباشرة من استوديوهات مصرية أو خصّص الهدايا بألوان ونقش وملاحظات من اختيارك.",
+  "myCart": "سلتي",
+  "cartItemsCount": "{count, plural, =1{منتج واحد} other{{count} منتجات}}",
+  "@cartItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clearCart": "مسح السلة",
+  "clearCartConfirmTitle": "مسح السلة؟",
+  "clearCartConfirmMessage": "هل تريد إزالة جميع المنتجات من السلة؟",
+  "cancel": "إلغاء",
+  "clear": "مسح",
+  "bySeller": "بواسطة {seller}",
+  "@bySeller": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "promoCodeHint": "أدخل كود الخصم",
+  "apply": "تطبيق",
+  "subtotal": "المجموع الفرعي",
+  "promoWithCode": "الخصم ({code})",
+  "@promoWithCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "gallery": "المعرض",
   "artistsGallery": "معرض الفنانين",
   "galleryHint": "ابحث عن أعمال فنية أو فنانين…",
@@ -104,11 +137,74 @@
       }
     }
   },
+  "deliveryCairo": "التوصيل (القاهرة)",
+  "total": "الإجمالي",
+  "checkout": "إتمام الطلب",
+  "emptyCartTitle": "سلة التسوق فارغة",
+  "restoreSampleItems": "إعادة تحميل منتجات تجريبية",
+  "addedToCart": "تمت الإضافة إلى السلة",
+  "orderFailed": "تعذر تأكيد الطلب. حاول مرة أخرى.",
+  "signInToCheckout": "سجّل الدخول لإتمام الطلب.",
+  "promoAppliedMessage": "تم تطبيق كود الخصم {code} (خصم {percent}%).",
+  "@promoAppliedMessage": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "promoInvalidMessage": "كود الخصم غير صحيح.",
+  "promoClearedMessage": "تم إزالة كود الخصم.",
+  "checkoutSuccessTitle": "الطلب جاهز!",
+  "checkoutSuccessMessage": "إجمالي طلبك هو {total}. سيتم ربط صفحة الدفع لاحقاً.",
+  "@checkoutSuccessMessage": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "byArtist": "بواسطة {name}",
   "@byArtist": {
     "placeholders": {
       "name": {
         "type": "String"
+      }
+    }
+  },
+  "ok": "حسناً",
+  "currencyEgp": "ج.م",
+  "deliveryAddress": "عنوان التوصيل",
+  "governorate": "المحافظة",
+  "cityDistrict": "المدينة / المنطقة",
+  "cityDistrictHint": "المعادي",
+  "streetBuilding": "الشارع والمبنى",
+  "streetBuildingHint": "14 شارع 9، شقة 6",
+  "egyptianPhone": "رقم الموبايل المصري",
+  "egyptianPhoneHint": "010 1234 5678",
+  "govCairo": "القاهرة",
+  "govGiza": "الجيزة",
+  "govAlexandria": "الإسكندرية",
+  "deliveryMethod": "طريقة التوصيل",
+  "standardDelivery": "عادي",
+  "standardDeliverySubtitle": "2–3 أيام عمل",
+  "expressDelivery": "سريع",
+  "expressDeliverySubtitle": "التوصيل في اليوم التالي",
+  "paymentMethod": "طريقة الدفع",
+  "cashOnDelivery": "الدفع عند الاستلام",
+  "cashOnDeliverySubtitle": "ادفع عند باب البيت",
+  "creditDebitCard": "بطاقة بنكية",
+  "creditDebitCardSubtitle": "فيزا، ماستركارد، ميزة",
+  "mobileWallet": "محفظة إلكترونية",
+  "mobileWalletSubtitle": "فودافون كاش / إنستاباي",
+  "orderTotalWithCount": "إجمالي الطلب ({count, plural, =1{منتج واحد} other{{count} منتجات}})",
+  "@orderTotalWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -120,10 +216,33 @@
       }
     }
   },
+  "promoAppliedBadge": "تم تطبيق الخصم",
+  "placeOrderWithTotal": "تأكيد الطلب • {total}",
+  "@placeOrderWithTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "artworkSize": "المقاس: {size}",
   "@artworkSize": {
     "placeholders": {
       "size": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldRequired": "هذا الحقل مطلوب.",
+  "phoneInvalid": "أدخل رقم موبايل مصري صحيح مكون من 11 رقم.",
+  "orderPlacedTitle": "تم تأكيد طلبك!",
+  "orderPlacedMessage": "تم تسجيل طلبك ({total}) بنجاح بطريقة دفع: {payment}.",
+  "@orderPlacedMessage": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "payment": {
         "type": "String"
       }
     }

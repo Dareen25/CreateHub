@@ -233,6 +233,35 @@ class AppLocalizationsAr extends AppLocalizations {
       'اطلب أعمالًا فنية أصلية مباشرة من استوديوهات مصرية أو خصّص الهدايا بألوان ونقش وملاحظات من اختيارك.';
 
   @override
+  String get myCart => 'سلتي';
+
+  @override
+  String cartItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منتجات',
+      one: 'منتج واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clearCart => 'مسح السلة';
+
+  @override
+  String get clearCartConfirmTitle => 'مسح السلة؟';
+
+  @override
+  String get clearCartConfirmMessage => 'هل تريد إزالة جميع المنتجات من السلة؟';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get clear => 'مسح';
+
+  @override
   String get gallery => 'المعرض';
 
   @override
@@ -320,6 +349,63 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String byArtist(String name) {
     return 'بواسطة $name';
+  }
+
+  @override
+  String get promoCodeHint => 'أدخل كود الخصم';
+
+  @override
+  String get apply => 'تطبيق';
+
+  @override
+  String get subtotal => 'المجموع الفرعي';
+
+  @override
+  String promoWithCode(String code) {
+    return 'الخصم ($code)';
+  }
+
+  @override
+  String get deliveryCairo => 'التوصيل (القاهرة)';
+
+  @override
+  String get total => 'الإجمالي';
+
+  @override
+  String get checkout => 'إتمام الطلب';
+
+  @override
+  String get emptyCartTitle => 'سلة التسوق فارغة';
+
+  @override
+  String get restoreSampleItems => 'إعادة تحميل منتجات تجريبية';
+
+  @override
+  String get addedToCart => 'تمت الإضافة إلى السلة';
+
+  @override
+  String get orderFailed => 'تعذر تأكيد الطلب. حاول مرة أخرى.';
+
+  @override
+  String get signInToCheckout => 'سجّل الدخول لإتمام الطلب.';
+
+  @override
+  String promoAppliedMessage(String code, int percent) {
+    return 'تم تطبيق كود الخصم $code (خصم $percent%).';
+  }
+
+  @override
+  String get promoInvalidMessage => 'كود الخصم غير صحيح.';
+
+  @override
+  String get promoClearedMessage => 'تم إزالة كود الخصم.';
+
+  @override
+  String get checkoutSuccessTitle => 'الطلب جاهز!';
+
+  @override
+  String checkoutSuccessMessage(String total) {
+    return 'إجمالي طلبك هو $total. سيتم ربط صفحة الدفع لاحقاً.';
   }
 
   @override
@@ -490,6 +576,89 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get ok => 'حسناً';
+
+  @override
+  String get deliveryAddress => 'عنوان التوصيل';
+
+  @override
+  String get governorate => 'المحافظة';
+
+  @override
+  String get cityDistrict => 'المدينة / المنطقة';
+
+  @override
+  String get cityDistrictHint => 'المعادي';
+
+  @override
+  String get streetBuilding => 'الشارع والمبنى';
+
+  @override
+  String get streetBuildingHint => '14 شارع 9، شقة 6';
+
+  @override
+  String get egyptianPhone => 'رقم الموبايل المصري';
+
+  @override
+  String get egyptianPhoneHint => '010 1234 5678';
+
+  @override
+  String get govCairo => 'القاهرة';
+
+  @override
+  String get govGiza => 'الجيزة';
+
+  @override
+  String get govAlexandria => 'الإسكندرية';
+
+  @override
+  String get deliveryMethod => 'طريقة التوصيل';
+
+  @override
+  String get standardDelivery => 'عادي';
+
+  @override
+  String get standardDeliverySubtitle => '2–3 أيام عمل';
+
+  @override
+  String get expressDelivery => 'سريع';
+
+  @override
+  String get expressDeliverySubtitle => 'التوصيل في اليوم التالي';
+
+  @override
+  String get paymentMethod => 'طريقة الدفع';
+
+  @override
+  String get cashOnDelivery => 'الدفع عند الاستلام';
+
+  @override
+  String get cashOnDeliverySubtitle => 'ادفع عند باب البيت';
+
+  @override
+  String get creditDebitCard => 'بطاقة بنكية';
+
+  @override
+  String get creditDebitCardSubtitle => 'فيزا، ماستركارد، ميزة';
+
+  @override
+  String get mobileWallet => 'محفظة إلكترونية';
+
+  @override
+  String get mobileWalletSubtitle => 'فودافون كاش / إنستاباي';
+
+  @override
+  String orderTotalWithCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منتجات',
+      one: 'منتج واحد',
+    );
+    return 'إجمالي الطلب ($_temp0)';
+  }
+
+  @override
   String get favorites => 'المفضلة';
 
   @override
@@ -519,8 +688,30 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get promoAppliedBadge => 'تم تطبيق الخصم';
+
+  @override
+  String placeOrderWithTotal(String total) {
+    return 'تأكيد الطلب • $total';
+  }
+
+  @override
   String productSeller(String seller) {
     return 'بواسطة $seller';
+  }
+
+  @override
+  String get fieldRequired => 'هذا الحقل مطلوب.';
+
+  @override
+  String get phoneInvalid => 'أدخل رقم موبايل مصري صحيح مكون من 11 رقم.';
+
+  @override
+  String get orderPlacedTitle => 'تم تأكيد طلبك!';
+
+  @override
+  String orderPlacedMessage(String total, String payment) {
+    return 'تم تسجيل طلبك ($total) بنجاح بطريقة دفع: $payment.';
   }
 
   @override

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../cart/presentation/cart_actions.dart';
 import '../../data/discovery_models.dart';
 import 'catalog_image.dart';
 import 'price_text.dart';
@@ -15,10 +16,15 @@ void openProduct(BuildContext context, Product product) {
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (_) => _QuickView(
+    builder: (sheetContext) => _QuickView(
       title: product.name,
       images: product.imageUrls,
       description: product.description,
+      canAdd: product.inStock,
+      onAdd: () {
+        final added = addProductToCart(sheetContext, product);
+        if (added && sheetContext.mounted) Navigator.of(sheetContext).pop();
+      },
       priceWidget: PriceText(
         price: product.effectivePrice,
         oldPrice: product.hasDiscount ? product.price : null,
@@ -39,10 +45,15 @@ void openArtwork(BuildContext context, Artwork artwork) {
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (_) => _QuickView(
+    builder: (sheetContext) => _QuickView(
       title: artwork.title,
       images: [if (artwork.imageUrl != null) artwork.imageUrl!],
       description: artwork.description,
+      canAdd: true,
+      onAdd: () {
+        final added = addArtworkToCart(sheetContext, artwork);
+        if (added && sheetContext.mounted) Navigator.of(sheetContext).pop();
+      },
       priceWidget: PriceText(price: artwork.price),
       lines: [
         if (artwork.artistName.isNotEmpty)
@@ -63,6 +74,8 @@ class _QuickView extends StatelessWidget {
     required this.description,
     required this.priceWidget,
     required this.lines,
+    required this.canAdd,
+    required this.onAdd,
   });
 
   final LocalizedText title;
@@ -70,6 +83,8 @@ class _QuickView extends StatelessWidget {
   final LocalizedText description;
   final Widget priceWidget;
   final List<String Function(BuildContext)> lines;
+  final bool canAdd;
+  final VoidCallback onAdd;
 
   @override
   Widget build(BuildContext context) {
@@ -110,6 +125,16 @@ class _QuickView extends StatelessWidget {
               Text(about, style: theme.textTheme.bodyMedium),
             ],
             const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: canAdd ? onAdd : null,
+                child: Text(
+                  canAdd ? l10n.chatbotAddToCart : l10n.outOfStock,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
             SizedBox(
               width: double.infinity,
               child: OutlinedButton(

@@ -4,6 +4,7 @@ abstract class RoutePath {
   static const String sectionRoute = 'section/:key';
   static const String searchRoute = '/search';
   static const String cartRoute = '/cart';
+  static const String checkoutRoute = '/checkout';
   static const String onBoardingRoute = '/onboarding';
   static const String profileRoute = '/profile';
   static const String loginRoute = '/login';

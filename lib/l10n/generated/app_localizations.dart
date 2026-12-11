@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -518,6 +515,48 @@ abstract class AppLocalizations {
   /// **'Order original artworks directly from Egyptian studios or personalize gifts with custom colors, engraving, and notes.'**
   String get onboarding2Description;
 
+  /// No description provided for @myCart.
+  ///
+  /// In en, this message translates to:
+  /// **'My Cart'**
+  String get myCart;
+
+  /// No description provided for @cartItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String cartItemsCount(int count);
+
+  /// No description provided for @clearCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cart'**
+  String get clearCart;
+
+  /// No description provided for @clearCartConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cart?'**
+  String get clearCartConfirmTitle;
+
+  /// No description provided for @clearCartConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all items from your cart?'**
+  String get clearCartConfirmMessage;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
   /// No description provided for @gallery.
   ///
   /// In en, this message translates to:
@@ -685,6 +724,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'By {name}'**
   String byArtist(String name);
+
+  /// No description provided for @promoCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter promo code'**
+  String get promoCodeHint;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
+
+  /// No description provided for @subtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get subtotal;
+
+  /// No description provided for @promoWithCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo ({code})'**
+  String promoWithCode(String code);
+
+  /// No description provided for @deliveryCairo.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery (Cairo)'**
+  String get deliveryCairo;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @checkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get checkout;
+
+  /// No description provided for @emptyCartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get emptyCartTitle;
+
+  /// No description provided for @restoreSampleItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Load sample items'**
+  String get restoreSampleItems;
+
+  /// No description provided for @addedToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your cart'**
+  String get addedToCart;
+
+  /// No description provided for @orderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t place the order. Please try again.'**
+  String get orderFailed;
+
+  /// No description provided for @signInToCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to place your order.'**
+  String get signInToCheckout;
+
+  /// No description provided for @promoAppliedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo code {code} applied ({percent}% off).'**
+  String promoAppliedMessage(String code, int percent);
+
+  /// No description provided for @promoInvalidMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid promo code.'**
+  String get promoInvalidMessage;
+
+  /// No description provided for @promoClearedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo code removed.'**
+  String get promoClearedMessage;
+
+  /// No description provided for @checkoutSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Ready!'**
+  String get checkoutSuccessTitle;
+
+  /// No description provided for @checkoutSuccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your total is {total}. Full checkout will be connected soon.'**
+  String checkoutSuccessMessage(String total);
 
   /// No description provided for @itemsCount.
   ///
@@ -1004,6 +1145,156 @@ abstract class AppLocalizations {
   /// **'EGP {price}'**
   String chatbotPrice(String price);
 
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @deliveryAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Address'**
+  String get deliveryAddress;
+
+  /// No description provided for @governorate.
+  ///
+  /// In en, this message translates to:
+  /// **'Governorate'**
+  String get governorate;
+
+  /// No description provided for @cityDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'City / District'**
+  String get cityDistrict;
+
+  /// No description provided for @cityDistrictHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Maadi'**
+  String get cityDistrictHint;
+
+  /// No description provided for @streetBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Street & Building'**
+  String get streetBuilding;
+
+  /// No description provided for @streetBuildingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'14 Road 9, Apt 6'**
+  String get streetBuildingHint;
+
+  /// No description provided for @egyptianPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian Phone'**
+  String get egyptianPhone;
+
+  /// No description provided for @egyptianPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'010 1234 5678'**
+  String get egyptianPhoneHint;
+
+  /// No description provided for @govCairo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cairo'**
+  String get govCairo;
+
+  /// No description provided for @govGiza.
+  ///
+  /// In en, this message translates to:
+  /// **'Giza'**
+  String get govGiza;
+
+  /// No description provided for @govAlexandria.
+  ///
+  /// In en, this message translates to:
+  /// **'Alexandria'**
+  String get govAlexandria;
+
+  /// No description provided for @deliveryMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Method'**
+  String get deliveryMethod;
+
+  /// No description provided for @standardDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get standardDelivery;
+
+  /// No description provided for @standardDeliverySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'2–3 business days'**
+  String get standardDeliverySubtitle;
+
+  /// No description provided for @expressDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Express'**
+  String get expressDelivery;
+
+  /// No description provided for @expressDeliverySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next-day courier'**
+  String get expressDeliverySubtitle;
+
+  /// No description provided for @paymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Method'**
+  String get paymentMethod;
+
+  /// No description provided for @cashOnDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on Delivery'**
+  String get cashOnDelivery;
+
+  /// No description provided for @cashOnDeliverySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay at your doorstep'**
+  String get cashOnDeliverySubtitle;
+
+  /// No description provided for @creditDebitCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit / Debit Card'**
+  String get creditDebitCard;
+
+  /// No description provided for @creditDebitCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa, Mastercard, Meeza'**
+  String get creditDebitCardSubtitle;
+
+  /// No description provided for @mobileWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Wallet'**
+  String get mobileWallet;
+
+  /// No description provided for @mobileWalletSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vodafone Cash / InstaPay'**
+  String get mobileWalletSubtitle;
+
+  /// No description provided for @orderTotalWithCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Total ({count, plural, =1{1 item} other{{count} items}})'**
+  String orderTotalWithCount(int count);
+
   /// No description provided for @favorites.
   ///
   /// In en, this message translates to:
@@ -1058,11 +1349,47 @@ abstract class AppLocalizations {
   /// **'{count} saved'**
   String savedProducts(int count);
 
+  /// No description provided for @promoAppliedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo applied'**
+  String get promoAppliedBadge;
+
+  /// No description provided for @placeOrderWithTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Place Order • {total}'**
+  String placeOrderWithTotal(String total);
+
   /// No description provided for @productSeller.
   ///
   /// In en, this message translates to:
   /// **'By {seller}'**
   String productSeller(String seller);
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get fieldRequired;
+
+  /// No description provided for @phoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid 11-digit Egyptian phone number.'**
+  String get phoneInvalid;
+
+  /// No description provided for @orderPlacedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Placed!'**
+  String get orderPlacedTitle;
+
+  /// No description provided for @orderPlacedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order ({total}) has been placed with {payment}.'**
+  String orderPlacedMessage(String total, String payment);
 
   /// No description provided for @productPrice.
   ///

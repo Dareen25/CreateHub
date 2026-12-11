@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../cart/presentation/cart_actions.dart';
 import '../../../favorites/presentation/cubit/favorites_cubit.dart';
 import '../../data/discovery_models.dart';
 import 'catalog_image.dart';
@@ -31,11 +32,12 @@ class ArtworkCard extends StatelessWidget {
     // Create a unique favorites ID for artworks.
     final favoriteId = 'artwork:${artwork.id}';
 
-    // Watch favorites state.
-    final favoritesCubit = context.watch<FavoritesCubit?>();
+    // // Watch favorites state.
+    // final favoritesCubit = context.watch<FavoritesCubit?>();
 
-    final isFavorite =
-        favoritesCubit?.isFavorite(favoriteId) ?? false;
+    // final isFavorite =
+    //     favoritesCubit?.isFavorite(favoriteId) ?? false;
+    final favoritesCubit = context.read<FavoritesCubit?>();
 
     return Material(
       color: cardColor(context),
@@ -60,17 +62,30 @@ class ArtworkCard extends StatelessWidget {
                       ),
 
                       // Connect artwork to favorites.
+                      // PositionedDirectional(
+                      //   top: 8,
+                      //   end: 8,
+                      //   child: FavoriteButton(
+                      //     selected: isFavorite,
+                      //     onPressed: onFavorite ??
+                      //         () {
+                      //           favoritesCubit?.toggleFavorite(
+                      //             favoriteId,
+                      //           );
+                      //         },
+                      //   ),
+                      // ),
                       PositionedDirectional(
                         top: 8,
                         end: 8,
-                        child: FavoriteButton(
-                          selected: isFavorite,
-                          onPressed: onFavorite ??
-                              () {
-                                favoritesCubit?.toggleFavorite(
-                                  favoriteId,
-                                );
-                              },
+                        child: ValueListenableBuilder<Set<String>>(
+                          valueListenable:
+                              favoritesCubit?.idsNotifier ?? ValueNotifier<Set<String>>({}),
+                          builder: (context, ids, _) => FavoriteButton(
+                            selected: ids.contains(favoriteId),
+                            onPressed: onFavorite ??
+                                () => favoritesCubit?.toggleFavorite(favoriteId),
+                          ),
                         ),
                       ),
                     ],
@@ -104,7 +119,10 @@ class ArtworkCard extends StatelessWidget {
                   Expanded(
                     child: PriceText(price: artwork.price),
                   ),
-                  AddButton(onPressed: onAddToCart),
+                  AddButton(
+                    onPressed: onAddToCart ??
+                        () => addArtworkToCart(context, artwork),
+                  ),
                 ],
               ),
             ],

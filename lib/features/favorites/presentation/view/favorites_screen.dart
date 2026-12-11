@@ -1,6 +1,7 @@
 import 'package:createhub/core/constants/color_manager.dart';
 import 'package:createhub/core/constants/font_manager.dart';
 import 'package:createhub/core/constants/style_manager.dart';
+import 'package:createhub/features/cart/presentation/cart_actions.dart';
 import 'package:createhub/features/favorites/presentation/widgets/favorite_item_card.dart';
 import 'package:createhub/features/favorites/presentation/cubit/favorites_cubit.dart';
 import 'package:createhub/config/base_state/base_state.dart';
@@ -189,6 +190,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                   .read<FavoritesCubit>()
                                   .removeFavorite(product.id);
                             },
+                            onMoveToCart: () =>
+                                addProductToCart(context, product),
                           );
                         },
                       ),

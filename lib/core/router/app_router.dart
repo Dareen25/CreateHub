@@ -3,6 +3,7 @@ import 'package:createhub/features/splash/presentation/view/splash_screen.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:createhub/features/cart/presentation/view/cart_screen.dart';
+import 'package:createhub/features/checkout/presentation/view/checkout_screen.dart';
 import 'package:createhub/features/discovery/domain/discovery_logic.dart';
 import 'package:createhub/features/discovery/presentation/pages/product_search_screen.dart';
 import 'package:createhub/features/discovery/presentation/pages/section_screen.dart';
@@ -79,6 +80,10 @@ abstract class AppRouter {
         builder: (context, state) => const ProfileScreen(),
       ),
 
+      GoRoute(
+        path: RoutePath.checkoutRoute,
+        builder: (context, state) => const CheckoutScreen(),
+      ),
       GoRoute(
         path: RoutePath.loginRoute,
         builder: (context, state) => const LoginScreen(),

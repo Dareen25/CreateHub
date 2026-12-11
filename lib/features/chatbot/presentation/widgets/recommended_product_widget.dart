@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:createhub/core/constants/color_manager.dart';
 import 'package:createhub/core/constants/font_manager.dart';
 import 'package:createhub/core/constants/style_manager.dart';
+import 'package:createhub/features/cart/presentation/cart_actions.dart';
 import 'package:createhub/features/chatbot/models/chatbot_product.dart';
 import 'package:createhub/l10n/generated/app_localizations.dart';
 
@@ -129,7 +130,9 @@ class RecommendedProductCard extends StatelessWidget {
             tooltip: product.inStock
                 ? l10n.chatbotAddToCart
                 : l10n.chatbotOutOfStock,
-            onPressed: product.inStock ? onAdd : null,
+            onPressed: product.inStock
+                ? (onAdd ?? () => addChatbotProductToCart(context, product))
+                : null,
             icon: const Icon(Icons.add, size: 18),
           ),
         ],
