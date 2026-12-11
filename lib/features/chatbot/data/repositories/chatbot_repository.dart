@@ -1,9 +1,7 @@
 import 'dart:convert';
-
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-
 import 'package:createhub/features/chatbot/models/message.dart';
 import 'package:createhub/features/chatbot/models/chatbot_product.dart';
 

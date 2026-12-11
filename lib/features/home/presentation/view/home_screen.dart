@@ -18,6 +18,7 @@ import '../../../discovery/presentation/widgets/mini_buttons.dart';
 import '../../../discovery/presentation/widgets/product_card.dart';
 import '../../../discovery/presentation/widgets/section_nav_bar.dart';
 import '../../../discovery/presentation/widgets/section_style.dart';
+import '../../../cart/presentation/widgets/cart_icon_button.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -311,12 +312,7 @@ class _TopBar extends StatelessWidget {
 
         const SizedBox(width: 6),
 
-        CircleIconButton(
-          icon: Icons.shopping_cart_outlined,
-          tooltip: l10n.cart,
-          onPressed: onCart,
-          size: 36,
-        ),
+        CartIconButton(onPressed: onCart, size: 36),
       ],
     );
   }

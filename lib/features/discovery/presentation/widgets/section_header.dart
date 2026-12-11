@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import 'mini_buttons.dart';
 import 'section_style.dart';
+import '../../../cart/presentation/widgets/cart_icon_button.dart';
 
 /// Coloured, rounded header of a section page: back + cart, search field,
 /// title, subtitle and an optional tab switch.
@@ -57,12 +58,7 @@ class SectionHeader extends StatelessWidget {
                 onPressed: onBack,
                 size: 42,
               ),
-              CircleIconButton(
-                icon: Icons.shopping_cart_outlined,
-                tooltip: l10n.cart,
-                onPressed: onCart,
-                size: 42,
-              ),
+              CartIconButton(onPressed: onCart, size: 42),
             ],
           ),
           const SizedBox(height: 14),
