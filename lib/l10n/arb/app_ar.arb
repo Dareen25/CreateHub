@@ -99,6 +99,10 @@
   "@promoWithCode": {
     "placeholders": {
       "code": {
+        "type": "String"
+      }
+    }
+  },
   "gallery": "المعرض",
   "artistsGallery": "معرض الفنانين",
   "galleryHint": "ابحث عن أعمال فنية أو فنانين…",
@@ -138,6 +142,9 @@
   "checkout": "إتمام الطلب",
   "emptyCartTitle": "سلة التسوق فارغة",
   "restoreSampleItems": "إعادة تحميل منتجات تجريبية",
+  "addedToCart": "تمت الإضافة إلى السلة",
+  "orderFailed": "تعذر تأكيد الطلب. حاول مرة أخرى.",
+  "signInToCheckout": "سجّل الدخول لإتمام الطلب.",
   "promoAppliedMessage": "تم تطبيق كود الخصم {code} (خصم {percent}%).",
   "@promoAppliedMessage": {
     "placeholders": {
@@ -156,6 +163,10 @@
   "@checkoutSuccessMessage": {
     "placeholders": {
       "total": {
+        "type": "String"
+      }
+    }
+  },
   "byArtist": "بواسطة {name}",
   "@byArtist": {
     "placeholders": {
@@ -191,6 +202,12 @@
   "mobileWalletSubtitle": "فودافون كاش / إنستاباي",
   "orderTotalWithCount": "إجمالي الطلب ({count, plural, =1{منتج واحد} other{{count} منتجات}})",
   "@orderTotalWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "itemsCount": "{count} منتج",
   "@itemsCount": {
     "placeholders": {
@@ -204,6 +221,10 @@
   "@placeOrderWithTotal": {
     "placeholders": {
       "total": {
+        "type": "String"
+      }
+    }
+  },
   "artworkSize": "المقاس: {size}",
   "@artworkSize": {
     "placeholders": {
@@ -225,8 +246,7 @@
         "type": "String"
       }
     }
-  }
-}
+  },
   "close": "إغلاق",
   "subcategories": "الأقسام الفرعية",
   "heroSubtitle": "خامات وأعمال فنية محلية من أنحاء مصر.",

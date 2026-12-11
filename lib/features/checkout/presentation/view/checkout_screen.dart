@@ -1,12 +1,16 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/constants/color_manager.dart';
+import '../../../../core/router/route_path.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
 import '../../../cart/presentation/cubit/cart_state.dart';
+import '../../../orders/data/models/order_model.dart';
+import '../../../orders/data/repos/order_repo.dart';
 import '../widgets/checkout_option_cards.dart';
 import '../widgets/delivery_address_card.dart';
 
@@ -27,9 +31,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   final _streetController = TextEditingController();
   final _phoneController = TextEditingController();
 
+  final OrderRepo _orderRepo = OrderRepo();
+
   String _governorateKey = 'cairo';
   DeliveryMethod _deliveryMethod = DeliveryMethod.standard;
   PaymentMethod _paymentMethod = PaymentMethod.cashOnDelivery;
+  bool _placing = false;
 
   @override
   void dispose() {
@@ -42,42 +49,79 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   double get _deliveryFee =>
       _deliveryMethod == DeliveryMethod.standard ? 45 : 85;
 
-  String _paymentLabel(AppLocalizations l10n) {
+  /// Stable English label so order tracking can recognize cash on delivery.
+  String get _storedPaymentMethod {
     return switch (_paymentMethod) {
-      PaymentMethod.cashOnDelivery => l10n.cashOnDelivery,
-      PaymentMethod.card => l10n.creditDebitCard,
-      PaymentMethod.mobileWallet => l10n.mobileWallet,
+      PaymentMethod.cashOnDelivery => 'Cash on Delivery',
+      PaymentMethod.card => 'Card',
+      PaymentMethod.mobileWallet => 'Mobile Wallet',
     };
   }
 
-  Future<void> _placeOrder(
-    BuildContext context,
-    String formattedTotal,
-  ) async {
+  Future<void> _placeOrder(BuildContext context) async {
+    if (_placing) return;
     if (!_formKey.currentState!.validate()) return;
 
     final l10n = AppLocalizations.of(context)!;
-    final cubit = context.read<CartCubit>();
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.signInToCheckout)));
+      context.push(RoutePath.loginRoute);
+      return;
+    }
 
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.orderPlacedTitle),
-        content: Text(
-          l10n.orderPlacedMessage(formattedTotal, _paymentLabel(l10n)),
-        ),
-        actions: [
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(l10n.ok),
-          ),
+    final cartState = context.read<CartCubit>().state;
+    if (cartState.items.isEmpty) return;
+
+    setState(() => _placing = true);
+    try {
+      final governorateMap = {
+        'cairo': l10n.govCairo,
+        'giza': l10n.govGiza,
+        'alex': l10n.govAlexandria,
+      };
+      final destination = [
+        _streetController.text.trim(),
+        _cityController.text.trim(),
+        governorateMap[_governorateKey] ?? l10n.govCairo,
+      ].where((part) => part.isNotEmpty).join(', ');
+
+      final isExpress = _deliveryMethod == DeliveryMethod.express;
+      final total = cartState.subtotal - cartState.discount + _deliveryFee;
+      final order = await _orderRepo.createOrder(
+        userId: user.uid,
+        destination: destination,
+        paymentMethod: _storedPaymentMethod,
+        totalAmount: total,
+        deliveryStartDays: isExpress ? 1 : 3,
+        deliveryEndDays: isExpress ? 2 : 4,
+        items: [
+          for (final item in cartState.items)
+            OrderItemModel(
+              itemId: item.id,
+              itemType: item.itemType,
+              name: item.title,
+              imageUrl: item.imageUrl ?? '',
+              price: item.price,
+              quantity: item.quantity,
+              variant: item.customizationNote,
+              artistName: item.seller,
+            ),
         ],
-      ),
-    );
+      );
 
-    if (!context.mounted) return;
-    cubit.clearCart();
-    context.pop();
+      if (!context.mounted) return;
+      context.read<CartCubit>().clearCart();
+      context.go(RoutePath.orderConfirmedRoute, extra: order.id);
+    } catch (_) {
+      if (!context.mounted) return;
+      setState(() => _placing = false);
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.orderFailed)));
+    }
   }
 
   @override
@@ -333,7 +377,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     width: double.infinity,
                     height: 54,
                     child: FilledButton(
-                      onPressed: () => _placeOrder(context, formattedTotal),
+                      onPressed: _placing || cartState.items.isEmpty
+                          ? null
+                          : () => _placeOrder(context),
                       style: FilledButton.styleFrom(
                         backgroundColor:
                             isDark ? AppColors.mint : AppColors.primary,

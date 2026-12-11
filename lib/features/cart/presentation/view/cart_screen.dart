@@ -1,3 +1,4 @@
+import 'package:createhub/features/discovery/presentation/widgets/section_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -109,6 +110,18 @@ class _CartScreenState extends State<CartScreen> {
                     children: [
                       Row(
                         children: [
+                          IconButton(
+                            icon: const Icon(Icons.arrow_back_rounded),
+                            color: textColor,
+                            onPressed: () {
+                              if (context.canPop()) {
+                                context.pop();
+                              } else {
+                                context.go(RoutePath.homeRoute);
+                              }
+                            },
+                          ),
+                          const SizedBox(width: 4),
                           Text(
                             l10n.myCart,
                             style: Theme.of(context)
@@ -163,20 +176,16 @@ class _CartScreenState extends State<CartScreen> {
                 ),
                 Expanded(
                   child: state.items.isEmpty
-                      ? _EmptyCartView(
-                          onRestoreSampleItems: () {
-                            cubit.restoreSampleItems();
-                            _promoController.clear();
-                          },
-                        )
+                      ? const _EmptyCartView()
                       : ListView(
                           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                           children: [
                             for (final item in state.items) ...[
                               CartItemCard(
                                 item: item,
-                                onIncrement: () =>
-                                    cubit.incrementQuantity(item.id),
+                                onIncrement: item.isAtStockLimit
+                                    ? null
+                                    : () => cubit.incrementQuantity(item.id),
                                 onDecrement: () =>
                                     cubit.decrementQuantity(item.id),
                                 onRemove: () => cubit.removeItem(item.id),
@@ -234,14 +243,14 @@ class _CartScreenState extends State<CartScreen> {
           },
         ),
       ),
+      bottomNavigationBar: const SectionNavBar()
+
     );
   }
 }
 
 class _EmptyCartView extends StatelessWidget {
-  const _EmptyCartView({required this.onRestoreSampleItems});
-
-  final VoidCallback onRestoreSampleItems;
+  const _EmptyCartView();
 
   @override
   Widget build(BuildContext context) {
@@ -277,8 +286,8 @@ class _EmptyCartView extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             OutlinedButton(
-              onPressed: onRestoreSampleItems,
-              child: Text(l10n.restoreSampleItems),
+              onPressed: () => context.go(RoutePath.homeRoute),
+              child: Text(l10n.shopNow),
             ),
           ],
         ),

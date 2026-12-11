@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/constants/color_manager.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../discovery/presentation/widgets/catalog_image.dart';
 import '../../domain/entities/cart_item.dart';
 
 class CartItemCard extends StatelessWidget {
@@ -15,7 +16,7 @@ class CartItemCard extends StatelessWidget {
   });
 
   final CartItem item;
-  final VoidCallback onIncrement;
+  final VoidCallback? onIncrement;
   final VoidCallback onDecrement;
   final VoidCallback onRemove;
 
@@ -41,12 +42,14 @@ class CartItemCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 78,
-            height: 78,
-            decoration: BoxDecoration(
-              color: softBg,
-              borderRadius: BorderRadius.circular(16),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: SizedBox(
+              width: 78,
+              height: 78,
+              child: item.imageUrl == null || item.imageUrl!.isEmpty
+                  ? ColoredBox(color: softBg)
+                  : CatalogImage(url: item.imageUrl),
             ),
           ),
           const SizedBox(width: 14),
@@ -151,7 +154,7 @@ class _QuantityStepper extends StatelessWidget {
 
   final int quantity;
   final VoidCallback onDecrement;
-  final VoidCallback onIncrement;
+  final VoidCallback? onIncrement;
 
   @override
   Widget build(BuildContext context) {

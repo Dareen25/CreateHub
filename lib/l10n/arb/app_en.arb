@@ -84,10 +84,6 @@
   "clearCartConfirmMessage": "Remove all items from your cart?",
   "cancel": "Cancel",
   "clear": "Clear",
-  "bySeller": "by {seller}",
-  "@bySeller": {
-    "placeholders": {
-      "seller": {
   "gallery": "Gallery",
   "artistsGallery": "Artists’ Gallery",
   "galleryHint": "Search artworks or artists…",
@@ -146,6 +142,9 @@
   "checkout": "Checkout",
   "emptyCartTitle": "Your cart is empty",
   "restoreSampleItems": "Load sample items",
+  "addedToCart": "Added to your cart",
+  "orderFailed": "Couldn't place the order. Please try again.",
+  "signInToCheckout": "Sign in to place your order.",
   "promoAppliedMessage": "Promo code {code} applied ({percent}% off).",
   "@promoAppliedMessage": {
     "placeholders": {
@@ -164,6 +163,10 @@
   "@checkoutSuccessMessage": {
     "placeholders": {
       "total": {
+        "type": "String"
+      }
+    }
+  },
   "itemsCount": "{count} items",
   "@itemsCount": {
     "placeholders": {
@@ -266,7 +269,12 @@
   "mobileWalletSubtitle": "Vodafone Cash / InstaPay",
   "orderTotalWithCount": "Order Total ({count, plural, =1{1 item} other{{count} items}})",
   "@orderTotalWithCount": {
-
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "favorites": "Favorites",
   "allCategories": "All",
   "artSupplies": "Art Supplies",
@@ -288,6 +296,10 @@
   "@placeOrderWithTotal": {
     "placeholders": {
       "total": {
+        "type": "String"
+      }
+    }
+  },
   "productSeller": "By {seller}",
   "@productSeller": {
     "placeholders": {
@@ -306,6 +318,10 @@
         "type": "String"
       },
       "payment": {
+        "type": "String"
+      }
+    }
+  },
   "productPrice": "EGP {price}",
   "@productPrice": {
     "placeholders": {

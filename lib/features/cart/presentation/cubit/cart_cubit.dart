@@ -4,7 +4,7 @@ import '../../domain/entities/cart_item.dart';
 import 'cart_state.dart';
 
 class CartCubit extends Cubit<CartState> {
-  CartCubit() : super(const CartState(items: _sampleItems));
+  CartCubit() : super(const CartState());
 
   // Map of promo code -> discount percentage so any code/percent is handled dynamically.
   static const Map<String, int> promoDiscounts = {
@@ -33,7 +33,8 @@ class CartCubit extends Cubit<CartState> {
     ),
   ];
 
-  void addItem(CartItem newItem) {
+  /// Returns false when [newItem] is already at its stock limit.
+  bool addItem(CartItem newItem) {
     final updatedItems = List<CartItem>.from(state.items);
     final existingIndex = updatedItems.indexWhere(
       (item) => item.id == newItem.id,
@@ -41,19 +42,33 @@ class CartCubit extends Cubit<CartState> {
 
     if (existingIndex != -1) {
       final existing = updatedItems[existingIndex];
+      final stock = newItem.stock > 0 ? newItem.stock : existing.stock;
+      var quantity = existing.quantity + newItem.quantity;
+      if (stock > 0 && quantity > stock) quantity = stock;
+      if (quantity == existing.quantity) return false;
+
       updatedItems[existingIndex] = existing.copyWith(
-        quantity: existing.quantity + newItem.quantity,
+        title: newItem.title,
+        seller: newItem.seller,
+        price: newItem.price,
+        quantity: quantity,
+        imageUrl: newItem.imageUrl ?? existing.imageUrl,
+        itemType: newItem.itemType,
+        stock: stock,
+        customizationNote:
+            newItem.customizationNote ?? existing.customizationNote,
       );
     } else {
       updatedItems.add(newItem);
     }
 
     emit(state.copyWith(items: updatedItems));
+    return true;
   }
 
   void incrementQuantity(String itemId) {
     final updatedItems = state.items.map((item) {
-      if (item.id == itemId) {
+      if (item.id == itemId && !item.isAtStockLimit) {
         return item.copyWith(quantity: item.quantity + 1);
       }
       return item;

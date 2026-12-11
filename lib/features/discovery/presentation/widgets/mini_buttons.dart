@@ -75,7 +75,6 @@ class FavoriteButton extends StatelessWidget {
 }
 
 /// Round "+" at the bottom-right of a card.
-// TODO(member 4): hook into the cart (add product to cart).
 class AddButton extends StatelessWidget {
   const AddButton({this.enabled = true, this.onPressed, super.key});
 
