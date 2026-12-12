@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  static final light = ThemeData(
+  static final ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     colorScheme:
         ColorScheme.fromSeed(seedColor: const Color(0xFF1C1C1E)).copyWith(
@@ -12,7 +12,7 @@ class AppTheme {
     scaffoldBackgroundColor: const Color(0xFFFAF8F4),
   );
 
-  static final dark = ThemeData(
+  static final ThemeData darkTheme = ThemeData(
     useMaterial3: true,
     colorScheme: ColorScheme.fromSeed(
       seedColor: const Color(0xFFB2D8D4),
