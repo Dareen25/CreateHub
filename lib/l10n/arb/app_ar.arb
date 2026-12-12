@@ -1,0 +1,314 @@
+{
+  "@@locale": "ar",
+  "appTitle": "كريت هَب",
+  "notifications": "الإشعارات",
+  "searchHint": "ابحث عن منتجات أو فنانين أو أدوات…",
+  "filters": "التصفية",
+  "heroTitle": "أدوات رائعة\nوأفكار أكثر إبداعًا",
+  "heroDescription": "كل ما يحتاجه أصحاب الأفكار الإبداعية",
+  "shopNow": "تسوّق الآن",
+  "exploreCreateHub": "استكشف كريت هَب",
+  "artists": "الفنانون",
+  "artistsSubtitle": "مستلزمات ومعرض فني",
+  "diyMakers": "الأعمال اليدوية والصنّاع",
+  "diyMakersSubtitle": "أدوات ومجموعات",
+  "handmade": "منتجات يدوية",
+  "handmadeSubtitle": "هدايا ومنتجات للمنزل",
+  "popularCategories": "التصنيفات الشائعة",
+  "seeAll": "عرض الكل",
+  "paints": "ألوان",
+  "brushes": "فُرش",
+  "canvases": "لوحات رسم",
+  "wood": "خشب",
+  "plants": "نباتات",
+  "featuredProducts": "منتجات مميزة",
+  "catalogPlaceholder": "ستظهر المنتجات هنا عند ربط كتالوج المتجر.",
+  "home": "الرئيسية",
+  "search": "بحث",
+  "cart": "السلة",
+  "profile": "حسابي",
+  "searchPlaceholderMessage": "اعثر هنا على المنتجات الإبداعية والفنانين وأدوات الصنّاع.",
+  "cartPlaceholderMessage": "ستظهر هنا المنتجات التي تضيفها إلى سلة التسوق.",
+  "profilePlaceholderMessage": "ستظهر هنا تفاصيل حسابك وطلباتك والعناصر المحفوظة.",
+  "loginTitle": "مرحبًا بعودتك",
+  "loginSubtitle": "سجّل الدخول لمواصلة استكشاف كريت هَب.",
+  "registerTitle": "أنشئ حسابك",
+  "registerSubtitle": "انضم إلى مجتمع كريت هَب الإبداعي.",
+  "forgotPasswordTitle": "إعادة تعيين كلمة المرور",
+  "forgotPasswordSubtitle": "أدخل بريدك الإلكتروني لنرسل إليك رابط إعادة التعيين.",
+  "emailLabel": "البريد الإلكتروني",
+  "passwordLabel": "كلمة المرور",
+  "confirmPassword": "تأكيد كلمة المرور",
+  "loginAction": "تسجيل الدخول",
+  "registerAction": "إنشاء حساب",
+  "forgotPassword": "هل نسيت كلمة المرور؟",
+  "sendResetEmail": "إرسال رسالة إعادة التعيين",
+  "backToLogin": "العودة إلى تسجيل الدخول",
+  "noAccountRegister": "جديد في كريت هَب؟ أنشئ حسابًا",
+  "haveAccountLogin": "لديك حساب بالفعل؟ سجّل الدخول",
+  "emailRequired": "يرجى إدخال بريدك الإلكتروني.",
+  "emailInvalid": "أدخل بريدًا إلكترونيًا صحيحًا.",
+  "passwordRequired": "يرجى إدخال كلمة المرور.",
+  "passwordTooShort": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.",
+  "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين.",
+  "authInvalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "authUserDisabled": "تم تعطيل هذا الحساب. تواصل مع الدعم.",
+  "authUserNotFound": "لم يتم العثور على حساب بهذا البريد الإلكتروني.",
+  "authEmailInUse": "يوجد حساب مسجل بهذا البريد الإلكتروني بالفعل.",
+  "authTooManyRequests": "عدد المحاولات كبير. انتظر قليلًا ثم حاول مجددًا.",
+  "authNetworkError": "تعذر الاتصال. تحقق من الإنترنت وحاول مجددًا.",
+  "authGenericError": "تعذر إكمال الطلب. حاول مرة أخرى.",
+  "firebaseNotConfigured": "لم يتم ربط المصادقة بعد. أكمل خطوات إعداد Firebase في ملف FIREBASE_SETUP.md.",
+  "resetEmailSent": "إذا كان هناك حساب بهذا البريد، فقد أُرسل رابط إعادة تعيين كلمة المرور.",
+  "splashMarketplace": "سوق مصر",
+  "splashTagline": "ابتكر • ابنِ • ألهم",
+  "splashFooter": "نربط الصنّاع والفنانين المصريين",
+  "skip": "تخطّي",
+  "next": "التالي",
+  "getStarted": "ابدأ الآن",
+  "onboarding1Title": "اكتشف مستلزمات الفن ومجموعات الأعمال اليدوية والهدايا المصنوعة يدويًا",
+  "onboarding1Description": "تصفّح ألوانًا مختارة بعناية ومجموعات أدوات الإلكترونيات ومنتجات يدوية فريدة من مبدعين في مختلف أنحاء مصر.",
+  "onboarding2Title": "ادعم الفنانين المحليين وخصّص إبداعاتك بنفسك",
+  "onboarding2Description": "اطلب أعمالًا فنية أصلية مباشرة من استوديوهات مصرية أو خصّص الهدايا بألوان ونقش وملاحظات من اختيارك.",
+  "myCart": "سلتي",
+  "cartItemsCount": "{count, plural, =1{منتج واحد} other{{count} منتجات}}",
+  "@cartItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clearCart": "مسح السلة",
+  "clearCartConfirmTitle": "مسح السلة؟",
+  "clearCartConfirmMessage": "هل تريد إزالة جميع المنتجات من السلة؟",
+  "cancel": "إلغاء",
+  "clear": "مسح",
+  "bySeller": "بواسطة {seller}",
+  "@bySeller": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "promoCodeHint": "أدخل كود الخصم",
+  "apply": "تطبيق",
+  "subtotal": "المجموع الفرعي",
+  "promoWithCode": "الخصم ({code})",
+  "@promoWithCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "gallery": "المعرض",
+  "artistsGallery": "معرض الفنانين",
+  "galleryHint": "ابحث عن أعمال فنية أو فنانين…",
+  "allLabel": "الكل",
+  "productsTitle": "المنتجات",
+  "noResults": "لا توجد نتائج",
+  "noResultsHint": "جرّب كلمة أخرى أو امسح عوامل التصفية.",
+  "retry": "حاول مرة أخرى",
+  "discoveryLoadError": "تعذّر تحميل المنتجات. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
+  "discoveryPermissionDenied": "لا يمكن قراءة المنتجات الآن. راجع قواعد الأمان في Firestore.",
+  "sortBy": "ترتيب حسب",
+  "sortFeatured": "المميز",
+  "sortPriceLow": "السعر: من الأقل للأعلى",
+  "sortPriceHigh": "السعر: من الأعلى للأقل",
+  "sortRating": "الأعلى تقييمًا",
+  "sortNameAz": "الاسم أ–ي",
+  "priceRange": "نطاق السعر",
+  "minPrice": "الأدنى",
+  "maxPrice": "الأقصى",
+  "inStockOnly": "المتوفر فقط",
+  "minRating": "أقل تقييم",
+  "anyRating": "أي تقييم",
+  "applyFilters": "تطبيق",
+  "resetFilters": "إعادة ضبط",
+  "currencyEgp": "ج.م",
+  "outOfStock": "غير متوفر",
+  "bySeller": "من {name}",
+  "@bySeller": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryCairo": "التوصيل (القاهرة)",
+  "total": "الإجمالي",
+  "checkout": "إتمام الطلب",
+  "emptyCartTitle": "سلة التسوق فارغة",
+  "restoreSampleItems": "إعادة تحميل منتجات تجريبية",
+  "addedToCart": "تمت الإضافة إلى السلة",
+  "orderFailed": "تعذر تأكيد الطلب. حاول مرة أخرى.",
+  "signInToCheckout": "سجّل الدخول لإتمام الطلب.",
+  "promoAppliedMessage": "تم تطبيق كود الخصم {code} (خصم {percent}%).",
+  "@promoAppliedMessage": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "promoInvalidMessage": "كود الخصم غير صحيح.",
+  "promoClearedMessage": "تم إزالة كود الخصم.",
+  "checkoutSuccessTitle": "الطلب جاهز!",
+  "checkoutSuccessMessage": "إجمالي طلبك هو {total}. سيتم ربط صفحة الدفع لاحقاً.",
+  "@checkoutSuccessMessage": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "byArtist": "بواسطة {name}",
+  "@byArtist": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ok": "حسناً",
+  "currencyEgp": "ج.م",
+  "deliveryAddress": "عنوان التوصيل",
+  "governorate": "المحافظة",
+  "cityDistrict": "المدينة / المنطقة",
+  "cityDistrictHint": "المعادي",
+  "streetBuilding": "الشارع والمبنى",
+  "streetBuildingHint": "14 شارع 9، شقة 6",
+  "egyptianPhone": "رقم الموبايل المصري",
+  "egyptianPhoneHint": "010 1234 5678",
+  "govCairo": "القاهرة",
+  "govGiza": "الجيزة",
+  "govAlexandria": "الإسكندرية",
+  "deliveryMethod": "طريقة التوصيل",
+  "standardDelivery": "عادي",
+  "standardDeliverySubtitle": "2–3 أيام عمل",
+  "expressDelivery": "سريع",
+  "expressDeliverySubtitle": "التوصيل في اليوم التالي",
+  "paymentMethod": "طريقة الدفع",
+  "cashOnDelivery": "الدفع عند الاستلام",
+  "cashOnDeliverySubtitle": "ادفع عند باب البيت",
+  "creditDebitCard": "بطاقة بنكية",
+  "creditDebitCardSubtitle": "فيزا، ماستركارد، ميزة",
+  "mobileWallet": "محفظة إلكترونية",
+  "mobileWalletSubtitle": "فودافون كاش / إنستاباي",
+  "orderTotalWithCount": "إجمالي الطلب ({count, plural, =1{منتج واحد} other{{count} منتجات}})",
+  "@orderTotalWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsCount": "{count} منتج",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "promoAppliedBadge": "تم تطبيق الخصم",
+  "placeOrderWithTotal": "تأكيد الطلب • {total}",
+  "@placeOrderWithTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "artworkSize": "المقاس: {size}",
+  "@artworkSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldRequired": "هذا الحقل مطلوب.",
+  "phoneInvalid": "أدخل رقم موبايل مصري صحيح مكون من 11 رقم.",
+  "orderPlacedTitle": "تم تأكيد طلبك!",
+  "orderPlacedMessage": "تم تسجيل طلبك ({total}) بنجاح بطريقة دفع: {payment}.",
+  "@orderPlacedMessage": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "payment": {
+        "type": "String"
+      }
+    }
+  },
+  "close": "إغلاق",
+  "subcategories": "الأقسام الفرعية",
+  "heroSubtitle": "خامات وأعمال فنية محلية من أنحاء مصر.",
+  "categoriesTitle": "الأقسام",
+  "featuredCreations": "إبداعات مختارة",
+  "artistsCardTitle": "الفنانون ومستلزمات الفن",
+  "artistsCardSubtitle": "ألوان وكانفاس ومعرض محلي",
+  "diyCardTitle": "اصنعها بنفسك",
+  "diyCardSubtitle": "أدوات وأطقم",
+  "handmadeCardTitle": "هدايا ومنتجات يدوية",
+  "handmadeCardSubtitle": "قطع مخصصة",
+  "navArtists": "الفنانون",
+  "navDiy": "اصنعها",
+  "navHandmade": "هاند ميد",
+  "artistsPageSubtitle": "ألوان احترافية وفُرش وأعمال فنية مصرية أصلية.",
+  "artistsSearchHint": "ابحث عن مستلزمات فنية أو فُرش أو ألوان…",
+  "artistsBrowse": "تصفّح المستلزمات",
+  "artistsGrid": "الأكثر طلبًا",
+  "diyPageSubtitle": "أدوات وخامات وأطقم لأفكارك.",
+  "diySearchHint": "ابحث عن أدوات أو أطقم أو خشب…",
+  "diyBrowse": "تسوّق حسب القسم",
+  "diyGrid": "أطقم وأدوات مميزة",
+  "handmadePageSubtitle": "قطع فريدة لك ولمن تحب.",
+  "handmadeSearchHint": "ابحث عن هدايا يدوية أو خزف…",
+  "handmadeBrowse": "استكشف الهدايا",
+  "handmadeGrid": "مختارات يدوية",
+  "tabArtSupplies": "مستلزمات الفن",
+  "gallerySubtitle": "اكتشف فنانين رائعين وادعم أعمالهم.",
+  "moreLabel": "المزيد",
+  "addToCartTooltip": "أضف إلى السلة",
+  "addToFavorites": "أضف إلى المفضلة",
+  "aiAssistant": "المساعد الذكي",
+
+  "chatbotTitle": "CreateHub AI",
+  "chatbotSubtitle": "مساعدك للتسوق الإبداعي",
+  "chatbotWelcome": "أهلًا! هل تبحث عن أدوات الرسم أو مستلزمات المشاريع أو الهدايا اليدوية؟ دعني أساعدك في اختيار المنتجات المناسبة!",
+  "chatbotHint": "اسأل عن المنتجات أو الهدايا...",
+  "chatbotGiftSuggestion": "هدايا في حدود 500 جنيه",
+  "chatbotArtSuggestion": "أدوات رسم للمبتدئين",
+  "chatbotDiySuggestion": "أدوات للمشاريع اليدوية",
+  "chatbotHandmadeSuggestion": "هدايا مصنوعة يدويًا",
+  "chatbotBudgetSuggestion": "منتجات بأسعار مناسبة",
+  "chatbotError": "حدث خطأ، يرجى المحاولة مرة أخرى.",
+  "chatbotSend": "إرسال الرسالة",
+  "chatbotTyping": "المساعد يكتب",
+  "chatbotAddToCart": "إضافة إلى السلة",
+  "chatbotOutOfStock": "غير متوفر",
+  "chatbotArtSupplies": "مستلزمات الفن",
+  "chatbotArtworks": "أعمال فنية",
+  "chatbotDiyMakers": "الأعمال اليدوية والمشاريع",
+  "chatbotHandmade": "منتجات يدوية وهدايا",
+  "chatbotPrice": "{price} ج.م.",
+
+  "favorites": "المفضلة",
+  "allCategories": "الكل",
+  "artSupplies": "مستلزمات الفن",
+  "artworks": "أعمال فنية",
+  "emptyFavorites": "لم تضف أي منتجات إلى المفضلة بعد.",
+  "emptyFavoritesCategory": "لا توجد منتجات محفوظة في هذا التصنيف.",
+  "moveToCart": "نقل إلى السلة",
+  "favoritesError": "حدث خطأ، يرجى المحاولة مرة أخرى.",
+  "savedProducts": "المحفوظة: {count}",
+  "productSeller": "بواسطة {seller}",
+  "productPrice": "{price} ج.م."
+}
