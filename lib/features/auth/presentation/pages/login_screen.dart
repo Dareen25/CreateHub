@@ -7,8 +7,8 @@ import '../../../../core/router/route_path.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../cubit/auth_cubit.dart';
 import '../cubit/auth_state.dart';
+import '../widgets/auth_page_scaffold.dart';
 import '../widgets/auth_text_field.dart';
-import '../widgets/auth_widgets.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -41,122 +41,69 @@ class _LoginFormState extends State<_LoginForm> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
-        if (state.status == AuthStatus.success) context.go(RoutePath.homeRoute);
+        if (state.status == AuthStatus.success) {
+          context.go(RoutePath.profileRoute);
+        }
       },
-      builder: (context, state) => Scaffold(
-        body: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) => SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: ConstrainedBox(
-                constraints:
-                    BoxConstraints(minHeight: constraints.maxHeight - 48),
-                child: IntrinsicHeight(
-                  child: Form(
-                    key: _formKey,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: AuthBrandHeader(),
-                        ),
-                        const SizedBox(height: 28),
-                        Text(
-                          l10n.loginTitle,
-                          style: theme.textTheme.headlineMedium
-                              ?.copyWith(fontWeight: FontWeight.w800),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(l10n.loginSubtitle,
-                            style: theme.textTheme.bodySmall),
-                        const Spacer(),
-                        AuthTextField(
-                          controller: _email,
-                          label: l10n.emailLabel,
-                          hint: l10n.emailHint,
-                          validator: (v) => _validEmail(v, l10n),
-                        ),
-                        const SizedBox(height: 16),
-                        AuthTextField(
-                          controller: _password,
-                          label: l10n.passwordLabel,
-                          hint: l10n.passwordHint,
-                          isPassword: true,
-                          textInputAction: TextInputAction.done,
-                          validator: (v) => (v == null || v.isEmpty)
-                              ? l10n.passwordRequired
-                              : null,
-                        ),
-                        Align(
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: TextButton(
-                            onPressed: () =>
-                                context.push(RoutePath.forgotPasswordRoute),
-                            child: Text(
-                              l10n.forgotPassword,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ),
-                        if (state.status == AuthStatus.failure)
-                          _ErrorMessage(
-                              message: _authError(state.errorCode, l10n)),
-                        const SizedBox(height: 8),
-                        AuthPrimaryButton(
-                          label: l10n.loginAction,
-                          loading: state.status == AuthStatus.loading,
-                          onPressed: () {
-                            if (_formKey.currentState!.validate()) {
-                              context
-                                  .read<AuthCubit>()
-                                  .signIn(_email.text, _password.text);
-                            }
-                          },
-                        ),
-                        const SizedBox(height: 16),
-                        AuthOrDivider(text: l10n.orDivider),
-                        const SizedBox(height: 16),
-                        AuthGoogleButton(
-                          label: l10n.continueWithGoogle,
-                          onPressed: () {
-                            // TODO: wire Google sign-in
-                          },
-                        ),
-                        const Spacer(),
-                        const SizedBox(height: 24),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(l10n.newToCreateHub,
-                                style: theme.textTheme.bodySmall),
-                            InkWell(
-                              onTap: () =>
-                                  context.push(RoutePath.registerRoute),
-                              child: Padding(
-                                padding: const EdgeInsets.all(4),
-                                child: Text(
-                                  l10n.createAccount,
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    decoration: TextDecoration.underline,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
+      builder: (context, state) => AuthPageScaffold(
+        title: l10n.loginTitle,
+        subtitle: l10n.loginSubtitle,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AuthTextField(
+                controller: _email,
+                label: l10n.emailLabel,
+                icon: Icons.email_outlined,
+                validator: (v) => _validEmail(v, l10n),
+              ),
+              const SizedBox(height: 16),
+              AuthTextField(
+                controller: _password,
+                label: l10n.passwordLabel,
+                icon: Icons.lock_outline,
+                isPassword: true,
+                validator: (v) =>
+                    (v == null || v.isEmpty) ? l10n.passwordRequired : null,
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  onPressed: () => context.push(RoutePath.forgotPasswordRoute),
+                  child: Text(l10n.forgotPassword),
                 ),
               ),
-            ),
+              if (state.status == AuthStatus.failure)
+                _ErrorMessage(message: _authError(state.errorCode, l10n)),
+              const SizedBox(height: 8),
+              FilledButton(
+                onPressed: state.status == AuthStatus.loading
+                    ? null
+                    : () {
+                        if (_formKey.currentState!.validate()) {
+                          context.read<AuthCubit>().signIn(
+                            _email.text,
+                            _password.text,
+                          );
+                        }
+                      },
+                child: state.status == AuthStatus.loading
+                    ? const SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l10n.loginAction),
+              ),
+              const SizedBox(height: 16),
+              TextButton(
+                onPressed: () => context.push(RoutePath.registerRoute),
+                child: Text(l10n.noAccountRegister),
+              ),
+            ],
           ),
         ),
       ),

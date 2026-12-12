@@ -1,4 +1,5 @@
 import 'package:createhub/features/onboarding/presentation/view/onboarding_screen.dart';
+import 'package:createhub/features/profile/presentation/screens/profile_tab.dart';
 import 'package:createhub/features/splash/presentation/view/splash_screen.dart';
 import 'package:go_router/go_router.dart';
 
@@ -8,7 +9,6 @@ import 'package:createhub/features/discovery/domain/discovery_logic.dart';
 import 'package:createhub/features/discovery/presentation/pages/product_search_screen.dart';
 import 'package:createhub/features/discovery/presentation/pages/section_screen.dart';
 import 'package:createhub/features/home/presentation/view/home_screen.dart';
-import 'package:createhub/features/profile/presentation/view/profile_screen.dart';
 import 'package:createhub/features/auth/presentation/pages/login_screen.dart';
 import 'package:createhub/features/auth/presentation/pages/register_screen.dart';
 import 'package:createhub/features/auth/presentation/pages/forgot_password_screen.dart';
@@ -16,7 +16,7 @@ import 'package:flutter/widgets.dart';
 
 import 'package:createhub/features/orders/presentation/view/order_confirmed_screen.dart';
 import 'package:createhub/features/orders/presentation/view/order_tracking_screen.dart';
-
+import 'package:createhub/core/widgets/coming_soon_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:createhub/features/chatbot/data/repositories/chatbot_repository.dart';
 import 'package:createhub/features/chatbot/presentation/cubit/chatbot_cubit.dart';
@@ -52,10 +52,7 @@ abstract class AppRouter {
                   DiscoverySection.fromKey(state.pathParameters['key']) ??
                   DiscoverySection.artists;
 
-              return SectionScreen(
-                key: ValueKey(section),
-                section: section,
-              );
+              return SectionScreen(key: ValueKey(section), section: section);
             },
           ),
         ],
@@ -77,7 +74,7 @@ abstract class AppRouter {
 
       GoRoute(
         path: RoutePath.profileRoute,
-        builder: (context, state) => const ProfileScreen(),
+        builder: (context, state) => const ProfileTab(),
       ),
 
       GoRoute(
@@ -131,7 +128,25 @@ abstract class AppRouter {
           );
         },
       ),
-
+      GoRoute(
+        path: RoutePath.editProfileRoute,
+        builder: (context, state) =>
+            const ComingSoonScreen(title: 'Edit Profile'),
+      ),
+      GoRoute(
+        path: RoutePath.ordersRoute,
+        builder: (context, state) => const ComingSoonScreen(title: 'My Orders'),
+      ),
+      GoRoute(
+        path: RoutePath.sellerStudioRoute,
+        builder: (context, state) =>
+            const ComingSoonScreen(title: 'Seller Studio'),
+      ),
+      GoRoute(
+        path: RoutePath.helpRoute,
+        builder: (context, state) =>
+            const ComingSoonScreen(title: 'Help & FAQ'),
+      ),
       // Favorites route.
       GoRoute(
         path: RoutePath.favoritesRoute,

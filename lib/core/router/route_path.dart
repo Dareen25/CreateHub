@@ -18,4 +18,10 @@ abstract class RoutePath {
   static const String orderTrackingRoute = '/order-tracking';
   static const String chatbotRoute = '/chatbot';
   static const String favoritesRoute = '/favorites';
+
+  // Profile sub-pages
+  static const String editProfileRoute = '/profile/edit';
+  static const String ordersRoute = '/orders';
+  static const String sellerStudioRoute = '/seller-studio';
+  static const String helpRoute = '/help';
 }

@@ -692,9 +692,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldRequired => 'This field is required.';
 
   @override
-  String get phoneInvalid => 'Enter a valid Egyptian mobile number';
-
-  @override
   String get orderPlacedTitle => 'Order Placed!';
 
   @override
@@ -778,8 +775,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get egyptianPhoneLabel => 'Egyptian Phone';
 
   @override
+  String get phoneInvalid => 'Enter a valid Egyptian mobile number';
+
+  @override
   String get artistBioLabel => 'Artist Bio';
 
   @override
   String get artistBioHint => 'Tell buyers about your work';
+
+  @override
+  String get profileTab => 'Profile';
+
+  @override
+  String get editProfile => 'Edit Profile';
+
+  @override
+  String get myOrders => 'My Orders';
+
+  @override
+  String favoritesSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saved items',
+      one: '1 saved item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sellerStudio => 'My Artwork & Seller Studio';
+
+  @override
+  String get sellerStudioSubtitle => 'Artist-Seller Dashboard';
+
+  @override
+  String get helpFaq => 'Help & FAQ';
+
+  @override
+  String get appPreferences => 'App Preferences';
+
+  @override
+  String get themeLabel => 'Theme';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get logOut => 'Log Out';
+
+  @override
+  String get guestProfileTitle => 'Join CreateHub';
+
+  @override
+  String get guestProfileSubtitle =>
+      'Log in or create an account to track orders, save favorites and manage your profile.';
 }

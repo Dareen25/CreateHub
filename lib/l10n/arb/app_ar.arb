@@ -330,5 +330,24 @@
 "egyptianPhoneLabel": "رقم الهاتف المصري",
 "phoneInvalid": "أدخل رقم موبايل مصري صحيحًا",
 "artistBioLabel": "نبذة عن الفنان",
-"artistBioHint": "عرّف المشترين بأعمالك"
+"artistBioHint": "عرّف المشترين بأعمالك",
+"profileTab": "الملف الشخصي",
+  "editProfile": "تعديل الملف",
+  "myOrders": "طلباتي",
+  "favoritesSaved": "{count, plural, =1{عنصر محفوظ واحد} =2{عنصران محفوظان} few{{count} عناصر محفوظة} other{{count} عنصرًا محفوظًا}}",
+  "@favoritesSaved": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "sellerStudio": "أعمالي واستوديو البائع",
+  "sellerStudioSubtitle": "لوحة تحكم الفنان والبائع",
+  "helpFaq": "المساعدة والأسئلة الشائعة",
+  "appPreferences": "تفضيلات التطبيق",
+  "themeLabel": "المظهر",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "themeSystem": "النظام",
+  "languageLabel": "اللغة",
+  "logOut": "تسجيل الخروج",
+  "guestProfileTitle": "انضم إلى CreateHub",
+  "guestProfileSubtitle": "سجّل الدخول أو أنشئ حسابًا لتتبع طلباتك وحفظ مفضلاتك وإدارة ملفك الشخصي."
 }

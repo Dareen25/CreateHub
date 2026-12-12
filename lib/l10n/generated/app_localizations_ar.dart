@@ -688,9 +688,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldRequired => 'هذا الحقل مطلوب.';
 
   @override
-  String get phoneInvalid => 'أدخل رقم موبايل مصري صحيحًا';
-
-  @override
   String get orderPlacedTitle => 'تم تأكيد طلبك!';
 
   @override
@@ -774,8 +771,70 @@ class AppLocalizationsAr extends AppLocalizations {
   String get egyptianPhoneLabel => 'رقم الهاتف المصري';
 
   @override
+  String get phoneInvalid => 'أدخل رقم موبايل مصري صحيحًا';
+
+  @override
   String get artistBioLabel => 'نبذة عن الفنان';
 
   @override
   String get artistBioHint => 'عرّف المشترين بأعمالك';
+
+  @override
+  String get profileTab => 'الملف الشخصي';
+
+  @override
+  String get editProfile => 'تعديل الملف';
+
+  @override
+  String get myOrders => 'طلباتي';
+
+  @override
+  String favoritesSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصرًا محفوظًا',
+      few: '$count عناصر محفوظة',
+      two: 'عنصران محفوظان',
+      one: 'عنصر محفوظ واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sellerStudio => 'أعمالي واستوديو البائع';
+
+  @override
+  String get sellerStudioSubtitle => 'لوحة تحكم الفنان والبائع';
+
+  @override
+  String get helpFaq => 'المساعدة والأسئلة الشائعة';
+
+  @override
+  String get appPreferences => 'تفضيلات التطبيق';
+
+  @override
+  String get themeLabel => 'المظهر';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get themeSystem => 'النظام';
+
+  @override
+  String get languageLabel => 'اللغة';
+
+  @override
+  String get logOut => 'تسجيل الخروج';
+
+  @override
+  String get guestProfileTitle => 'انضم إلى CreateHub';
+
+  @override
+  String get guestProfileSubtitle =>
+      'سجّل الدخول أو أنشئ حسابًا لتتبع طلباتك وحفظ مفضلاتك وإدارة ملفك الشخصي.';
 }

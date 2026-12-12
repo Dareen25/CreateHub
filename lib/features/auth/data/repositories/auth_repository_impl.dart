@@ -66,4 +66,22 @@ class AuthRepositoryImpl implements AuthRepository {
       );
     }
   }
+
+  @override
+  Stream<AuthUser?> authStateChanges() => _dataSource
+      .authStateChanges()
+      .map((user) => user == null ? null : _toEntity(user));
+
+  @override
+  Future<void> signOut() async {
+    try {
+      await _dataSource.signOut();
+    } on FirebaseAuthException catch (error) {
+      throw AuthFailure(error.code);
+    } on FirebaseException catch (error) {
+      throw AuthFailure(
+        error.code == 'no-app' ? 'firebase-not-configured' : error.code,
+      );
+    }
+  }
 }

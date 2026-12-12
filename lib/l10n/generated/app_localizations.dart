@@ -1346,12 +1346,6 @@ abstract class AppLocalizations {
   /// **'This field is required.'**
   String get fieldRequired;
 
-  /// No description provided for @phoneInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid Egyptian mobile number'**
-  String get phoneInvalid;
-
   /// No description provided for @orderPlacedTitle.
   ///
   /// In en, this message translates to:
@@ -1508,6 +1502,12 @@ abstract class AppLocalizations {
   /// **'Egyptian Phone'**
   String get egyptianPhoneLabel;
 
+  /// No description provided for @phoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Egyptian mobile number'**
+  String get phoneInvalid;
+
   /// No description provided for @artistBioLabel.
   ///
   /// In en, this message translates to:
@@ -1519,6 +1519,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tell buyers about your work'**
   String get artistBioHint;
+
+  /// No description provided for @profileTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTab;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfile;
+
+  /// No description provided for @myOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'My Orders'**
+  String get myOrders;
+
+  /// No description provided for @favoritesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 saved item} other{{count} saved items}}'**
+  String favoritesSaved(int count);
+
+  /// No description provided for @sellerStudio.
+  ///
+  /// In en, this message translates to:
+  /// **'My Artwork & Seller Studio'**
+  String get sellerStudio;
+
+  /// No description provided for @sellerStudioSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Artist-Seller Dashboard'**
+  String get sellerStudioSubtitle;
+
+  /// No description provided for @helpFaq.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & FAQ'**
+  String get helpFaq;
+
+  /// No description provided for @appPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'App Preferences'**
+  String get appPreferences;
+
+  /// No description provided for @themeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get themeLabel;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageLabel;
+
+  /// No description provided for @logOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
+  String get logOut;
+
+  /// No description provided for @guestProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join CreateHub'**
+  String get guestProfileTitle;
+
+  /// No description provided for @guestProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in or create an account to track orders, save favorites and manage your profile.'**
+  String get guestProfileSubtitle;
 }
 
 class _AppLocalizationsDelegate

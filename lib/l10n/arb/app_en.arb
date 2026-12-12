@@ -349,5 +349,24 @@
 "egyptianPhoneLabel": "Egyptian Phone",
 "phoneInvalid": "Enter a valid Egyptian mobile number",
 "artistBioLabel": "Artist Bio",
-"artistBioHint": "Tell buyers about your work"
+"artistBioHint": "Tell buyers about your work",
+"profileTab": "Profile",
+  "editProfile": "Edit Profile",
+  "myOrders": "My Orders",
+  "favoritesSaved": "{count, plural, =1{1 saved item} other{{count} saved items}}",
+  "@favoritesSaved": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "sellerStudio": "My Artwork & Seller Studio",
+  "sellerStudioSubtitle": "Artist-Seller Dashboard",
+  "helpFaq": "Help & FAQ",
+  "appPreferences": "App Preferences",
+  "themeLabel": "Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "languageLabel": "Language",
+  "logOut": "Log Out",
+  "guestProfileTitle": "Join CreateHub",
+  "guestProfileSubtitle": "Log in or create an account to track orders, save favorites and manage your profile."
 }

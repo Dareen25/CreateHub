@@ -10,6 +10,8 @@ abstract interface class FirebaseAuthDataSource {
     required String password,
   });
   Future<void> sendPasswordResetEmail({required String email});
+  Stream<User?> authStateChanges();
+  Future<void> signOut();
 }
 
 class FirebaseAuthDataSourceImpl implements FirebaseAuthDataSource {
@@ -37,4 +39,10 @@ class FirebaseAuthDataSourceImpl implements FirebaseAuthDataSource {
   @override
   Future<void> sendPasswordResetEmail({required String email}) =>
       _authFactory().sendPasswordResetEmail(email: email);
+
+  @override
+  Stream<User?> authStateChanges() => _authFactory().authStateChanges();
+
+  @override
+  Future<void> signOut() => _authFactory().signOut();
 }
