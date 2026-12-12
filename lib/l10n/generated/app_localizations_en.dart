@@ -104,15 +104,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your account details, orders, and saved items will appear here.';
 
   @override
-  String get loginTitle => 'Welcome back';
-
-  @override
-  String get loginSubtitle => 'Sign in to continue exploring CreateHub.';
-
-  @override
-  String get registerTitle => 'Create your account';
-
-  @override
   String get registerSubtitle => 'Join the CreateHub creative community.';
 
   @override
@@ -130,9 +121,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get confirmPassword => 'Confirm password';
-
-  @override
-  String get loginAction => 'Sign in';
 
   @override
   String get registerAction => 'Create account';
@@ -160,9 +148,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get passwordRequired => 'Please enter your password.';
-
-  @override
-  String get passwordTooShort => 'Use at least 6 characters for your password.';
 
   @override
   String get passwordsDoNotMatch => 'The passwords do not match.';
@@ -707,7 +692,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldRequired => 'This field is required.';
 
   @override
-  String get phoneInvalid => 'Enter a valid 11-digit Egyptian phone number.';
+  String get phoneInvalid => 'Enter a valid Egyptian mobile number';
 
   @override
   String get orderPlacedTitle => 'Order Placed!';
@@ -721,4 +706,80 @@ class AppLocalizationsEn extends AppLocalizations {
   String productPrice(String price) {
     return 'EGP $price';
   }
+
+  @override
+  String get loginTitle => 'Welcome back';
+
+  @override
+  String get loginSubtitle =>
+      'Sign in to continue exploring art supplies & local studios.';
+
+  @override
+  String get loginAction => 'Sign In';
+
+  @override
+  String get registerTitle => 'Create Account';
+
+  @override
+  String get passwordTooShort => 'Password must be at least 8 characters';
+
+  @override
+  String get createAccount => 'Create Account';
+
+  @override
+  String get newToCreateHub => 'New to CreateHub? ';
+
+  @override
+  String get orDivider => 'OR';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get signUpWithGoogle => 'Sign up with Google';
+
+  @override
+  String get emailHint => 'sara.ahmed@example.com';
+
+  @override
+  String get passwordHint => 'Enter your password';
+
+  @override
+  String get passwordHintMin => 'At least 8 characters';
+
+  @override
+  String get confirmPasswordHint => 'Re-enter your password';
+
+  @override
+  String get joinAs => 'I want to join as';
+
+  @override
+  String get roleBuyer => 'Buyer';
+
+  @override
+  String get roleArtistSeller => 'Artist-Seller';
+
+  @override
+  String get fullNameLabel => 'Full Name';
+
+  @override
+  String get fullNameRequired => 'Please enter your name';
+
+  @override
+  String get studioDetails => 'Studio Details';
+
+  @override
+  String get shopNameLabel => 'Shop Name';
+
+  @override
+  String get shopNameRequired => 'Please enter your shop name';
+
+  @override
+  String get egyptianPhoneLabel => 'Egyptian Phone';
+
+  @override
+  String get artistBioLabel => 'Artist Bio';
+
+  @override
+  String get artistBioHint => 'Tell buyers about your work';
 }

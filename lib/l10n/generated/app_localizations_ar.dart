@@ -103,15 +103,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'ستظهر هنا تفاصيل حسابك وطلباتك والعناصر المحفوظة.';
 
   @override
-  String get loginTitle => 'مرحبًا بعودتك';
-
-  @override
-  String get loginSubtitle => 'سجّل الدخول لمواصلة استكشاف كريت هَب.';
-
-  @override
-  String get registerTitle => 'أنشئ حسابك';
-
-  @override
   String get registerSubtitle => 'انضم إلى مجتمع كريت هَب الإبداعي.';
 
   @override
@@ -129,9 +120,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get confirmPassword => 'تأكيد كلمة المرور';
-
-  @override
-  String get loginAction => 'تسجيل الدخول';
 
   @override
   String get registerAction => 'إنشاء حساب';
@@ -159,10 +147,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get passwordRequired => 'يرجى إدخال كلمة المرور.';
-
-  @override
-  String get passwordTooShort =>
-      'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.';
 
   @override
   String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين.';
@@ -704,7 +688,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldRequired => 'هذا الحقل مطلوب.';
 
   @override
-  String get phoneInvalid => 'أدخل رقم موبايل مصري صحيح مكون من 11 رقم.';
+  String get phoneInvalid => 'أدخل رقم موبايل مصري صحيحًا';
 
   @override
   String get orderPlacedTitle => 'تم تأكيد طلبك!';
@@ -718,4 +702,80 @@ class AppLocalizationsAr extends AppLocalizations {
   String productPrice(String price) {
     return '$price ج.م.';
   }
+
+  @override
+  String get loginTitle => 'مرحبًا بعودتك';
+
+  @override
+  String get loginSubtitle =>
+      'سجّل الدخول لمتابعة استكشاف مستلزمات الفن والاستوديوهات المحلية.';
+
+  @override
+  String get loginAction => 'تسجيل الدخول';
+
+  @override
+  String get registerTitle => 'إنشاء حساب';
+
+  @override
+  String get passwordTooShort => 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل';
+
+  @override
+  String get createAccount => 'إنشاء حساب';
+
+  @override
+  String get newToCreateHub => 'جديد في CreateHub؟ ';
+
+  @override
+  String get orDivider => 'أو';
+
+  @override
+  String get continueWithGoogle => 'المتابعة باستخدام جوجل';
+
+  @override
+  String get signUpWithGoogle => 'التسجيل باستخدام جوجل';
+
+  @override
+  String get emailHint => 'sara.ahmed@example.com';
+
+  @override
+  String get passwordHint => 'أدخل كلمة المرور';
+
+  @override
+  String get passwordHintMin => '8 أحرف على الأقل';
+
+  @override
+  String get confirmPasswordHint => 'أعد إدخال كلمة المرور';
+
+  @override
+  String get joinAs => 'أرغب بالانضمام كـ';
+
+  @override
+  String get roleBuyer => 'مشتري';
+
+  @override
+  String get roleArtistSeller => 'فنان / بائع';
+
+  @override
+  String get fullNameLabel => 'الاسم الكامل';
+
+  @override
+  String get fullNameRequired => 'الرجاء إدخال اسمك';
+
+  @override
+  String get studioDetails => 'تفاصيل الاستوديو';
+
+  @override
+  String get shopNameLabel => 'اسم المتجر';
+
+  @override
+  String get shopNameRequired => 'الرجاء إدخال اسم المتجر';
+
+  @override
+  String get egyptianPhoneLabel => 'رقم الهاتف المصري';
+
+  @override
+  String get artistBioLabel => 'نبذة عن الفنان';
+
+  @override
+  String get artistBioHint => 'عرّف المشترين بأعمالك';
 }

@@ -78,7 +78,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,7 +87,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -275,24 +278,6 @@ abstract class AppLocalizations {
   /// **'Your account details, orders, and saved items will appear here.'**
   String get profilePlaceholderMessage;
 
-  /// No description provided for @loginTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome back'**
-  String get loginTitle;
-
-  /// No description provided for @loginSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in to continue exploring CreateHub.'**
-  String get loginSubtitle;
-
-  /// No description provided for @registerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Create your account'**
-  String get registerTitle;
-
   /// No description provided for @registerSubtitle.
   ///
   /// In en, this message translates to:
@@ -328,12 +313,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm password'**
   String get confirmPassword;
-
-  /// No description provided for @loginAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in'**
-  String get loginAction;
 
   /// No description provided for @registerAction.
   ///
@@ -388,12 +367,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please enter your password.'**
   String get passwordRequired;
-
-  /// No description provided for @passwordTooShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Use at least 6 characters for your password.'**
-  String get passwordTooShort;
 
   /// No description provided for @passwordsDoNotMatch.
   ///
@@ -1376,7 +1349,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Enter a valid 11-digit Egyptian phone number.'**
+  /// **'Enter a valid Egyptian mobile number'**
   String get phoneInvalid;
 
   /// No description provided for @orderPlacedTitle.
@@ -1396,6 +1369,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'EGP {price}'**
   String productPrice(String price);
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue exploring art supplies & local studios.'**
+  String get loginSubtitle;
+
+  /// No description provided for @loginAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get loginAction;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get registerTitle;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters'**
+  String get passwordTooShort;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccount;
+
+  /// No description provided for @newToCreateHub.
+  ///
+  /// In en, this message translates to:
+  /// **'New to CreateHub? '**
+  String get newToCreateHub;
+
+  /// No description provided for @orDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'OR'**
+  String get orDivider;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @signUpWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up with Google'**
+  String get signUpWithGoogle;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'sara.ahmed@example.com'**
+  String get emailHint;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get passwordHint;
+
+  /// No description provided for @passwordHintMin.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get passwordHintMin;
+
+  /// No description provided for @confirmPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter your password'**
+  String get confirmPasswordHint;
+
+  /// No description provided for @joinAs.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to join as'**
+  String get joinAs;
+
+  /// No description provided for @roleBuyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer'**
+  String get roleBuyer;
+
+  /// No description provided for @roleArtistSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Artist-Seller'**
+  String get roleArtistSeller;
+
+  /// No description provided for @fullNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullNameLabel;
+
+  /// No description provided for @fullNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your name'**
+  String get fullNameRequired;
+
+  /// No description provided for @studioDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Studio Details'**
+  String get studioDetails;
+
+  /// No description provided for @shopNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Name'**
+  String get shopNameLabel;
+
+  /// No description provided for @shopNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your shop name'**
+  String get shopNameRequired;
+
+  /// No description provided for @egyptianPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian Phone'**
+  String get egyptianPhoneLabel;
+
+  /// No description provided for @artistBioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Artist Bio'**
+  String get artistBioLabel;
+
+  /// No description provided for @artistBioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell buyers about your work'**
+  String get artistBioHint;
 }
 
 class _AppLocalizationsDelegate

@@ -1,9 +1,27 @@
 import 'package:flutter/material.dart';
 
-import 'dark_theme.dart' as dark;
-import 'light_theme.dart' as light;
+class AppTheme {
+  static final light = ThemeData(
+    useMaterial3: true,
+    colorScheme:
+        ColorScheme.fromSeed(seedColor: const Color(0xFF1C1C1E)).copyWith(
+      primary: const Color(0xFF1C1C1E),
+      onPrimary: Colors.white,
+      surface: const Color(0xFFFAF8F4),
+    ),
+    scaffoldBackgroundColor: const Color(0xFFFAF8F4),
+  );
 
-abstract class AppTheme {
-  static ThemeData get lightTheme => light.lightTheme;
-  static ThemeData get darkTheme => dark.darkTheme;
+  static final dark = ThemeData(
+    useMaterial3: true,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: const Color(0xFFB2D8D4),
+      brightness: Brightness.dark,
+    ).copyWith(
+      primary: const Color(0xFFB2D8D4),
+      onPrimary: const Color(0xFF1C1C1E),
+      surface: const Color(0xFF1C1C1E),
+    ),
+    scaffoldBackgroundColor: const Color(0xFF1C1C1E),
+  );
 }
