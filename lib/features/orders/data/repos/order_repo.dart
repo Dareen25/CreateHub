@@ -61,4 +61,19 @@ class OrderRepo {
       return OrderModel.fromFirestore(doc);
     });
   }
+
+  Stream<List<OrderModel>> watchUserOrders(String userId) {
+    if (userId.isEmpty) {
+      return Stream.value(const []);
+    }
+    return _ordersCollection.where('userId', isEqualTo: userId).snapshots().map(
+      (snapshot) {
+        final orders = snapshot.docs
+            .map(OrderModel.fromFirestore)
+            .toList(growable: false);
+        orders.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+        return orders;
+      },
+    );
+  }
 }
